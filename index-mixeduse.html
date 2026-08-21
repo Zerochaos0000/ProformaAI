@@ -1713,6 +1713,8 @@ function calculate(){
     salePrice,saleCost,finalBal,saleProc,capSpread,exitNOI,
     leaseRem, targetIRR,
     camR, othInc, pctRentRate, salesPSF, bpType,
+    greenCert, utilSavings, greenFinancing, greenDiscount, effRate, rateSavingsPts, annualDSSavings, lifetimeDSSavings,
+    climateRiskTier, climateMult, climateRiskAddCost, insPSF, insPSFAdjusted,
     rows, rentSched,
     capSens:caps.map(c=>{
       const sp=rows[hold-1].noi/(c/100),proc=sp-sp*salesCPct-finalBal;
@@ -1864,6 +1866,40 @@ function exportExcel(){
     if(row[3]) sc(ws1,r,4,row[3],'s',null,{...dat(bg,DGRAY,false,'left'),font:{italic:true,sz:9,color:{rgb:DGRAY},name:'Calibri'}});
     r++;
   });
+  r++;
+
+  // Green & ESG / Climate Risk
+  const RED2='FFB91C1C';
+  const certLabelsXls={none:'None',energystar:'Energy Star',leed_certified:'LEED Certified',leed_silver:'LEED Silver',leed_gold:'LEED Gold',leed_platinum:'LEED Platinum',ngbs:'NGBS Green'};
+  const climateLabelsXls={low:'Low',moderate:'Moderate',high:'High',veryhigh:'Very High'};
+  sc(ws1,r,1,'GREEN & ESG / CLIMATE RISK','s',null,hdr(GREEN,WHITE,true,11,'center'));
+  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}}); r++;
+  ['Metric','Value','Context','Status'].forEach((h,i)=>sc(ws1,r,i+1,h,'s',null,hdr(DBLUE,WHITE,true,9,'center')));  r++;
+  // Each row: [label, value, numberFormat(or null if text value), context, status]
+  const greenRows=[
+    ['Green Certification', certLabelsXls[D.greenCert]||'None', null, 'USGBC/EPA-recognized program', ''],
+    ['Est. Annual Utility Savings', D.utilSavings, FMT_CURR, 'Flows directly into modeled NOI', ''],
+    ['Green Financing Applied', D.greenFinancing?'Yes':'No', null, D.greenFinancing?`Rate discount: ${D.rateSavingsPts.toFixed(2)}%`:'Freddie Mac Green Advantage / Fannie Mae Green Financing', ''],
+    ['Effective Interest Rate', D.greenFinancing?D.effRate/100:null, FMT_PCT, D.greenFinancing?`vs. ${pct(D.effRate+D.rateSavingsPts)} standard rate`:'Not applied', ''],
+    ['Annual Debt Service Savings', D.greenFinancing?D.annualDSSavings:0, FMT_CURR, 'From green financing rate discount', ''],
+    ['Climate / Insurance Risk Tier', climateLabelsXls[D.climateRiskTier]||'Low', null, 'GAO: premiums 58% higher in high vs. medium wind-risk areas', (D.climateRiskTier==='high'||D.climateRiskTier==='veryhigh')?'⚠ Elevated risk':'✅ Standard'],
+    ['Climate Risk Insurance Add-On', D.climateRiskAddCost, FMT_CURR, 'Modeled adjustment applied to base insurance cost', ''],
+  ];
+  greenRows.forEach((row,i)=>{
+    const [label, value, fmt2, context, status] = row;
+    const bg=i%2===0?LGREEN:WHITE;
+    const isWarn=status.startsWith('⚠');
+    const isGood=status.startsWith('✅');
+    sc(ws1,r,1,label,'s',null,{...dat(bg,'FF000000',true,'left'),alignment:{horizontal:'left',vertical:'center',indent:1}});
+    const isNum = typeof value==='number' && !isNaN(value);
+    sc(ws1,r,2,isNum?value:(value==null?'—':value),isNum?'n':'s',fmt2,dat(bg,GREEN,true,'right'));
+    sc(ws1,r,3,context||'','s',null,{...dat(bg,DGRAY,false,'left'),font:{italic:true,sz:9,color:{rgb:DGRAY},name:'Calibri'}});
+    if(status) sc(ws1,r,4,status,'s',null,dat(bg,isWarn?RED2:isGood?GREEN:AMBER,isWarn||isGood,'left'));
+    r++;
+  });
+  r++;
+  sc(ws1,r,1,'Federal residential energy tax credits (Sections 25C/25D) expired for property placed in service after 2025 and are not modeled above.','s',null,{font:{italic:true,sz:8,color:{rgb:DGRAY},name:'Calibri'}});
+  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}}); r++;
 
   ws1['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:r+2,c:4}});
   ws1['!cols']=[{wch:32},{wch:18},{wch:28},{wch:20}];

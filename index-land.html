@@ -2091,6 +2091,7 @@ function calculate(){
     unlevCFs, unlevIRR, unlevEM, unlevProfit, unlevMargin,
     levCFs, levIRR, levEM, equityIn,
     phases,
+    canopyPct, greenLotPremiumPct, greenPremiumAmt, greenInfraCost,
     // Sensitivity rows for export
     ppRows: document.querySelectorAll('#ppSens tr:not(:first-child)').length > 0
       ? Array.from(document.querySelectorAll('#ppSens tbody tr')).map(tr => {
@@ -2416,6 +2417,31 @@ function exportXLS(){
     setCell(ws1,r,i+1,v,i===0||i===3?'s':'n',i===2?FMT_PCT:i===1?FMT_CURR:null,totalStyle(LBLUE,BLUE));
   });
   r+=2;
+
+  // Green Infrastructure & Tree Canopy
+  const RED2 = 'FFB91C1C';
+  setCell(ws1,r,1,'GREEN INFRASTRUCTURE & TREE CANOPY','s',null,hdrStyle('FF15803D',WHITE,true,11,'center'));
+  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}});
+  r++;
+  ['Metric','Value','Context',''].forEach((h,i)=>{
+    setCell(ws1,r,i+1,h,'s',null,hdrStyle(DBLUE,WHITE,true,9,'center'));
+  });
+  r++;
+  const greenLandRows = [
+    ['Tree Canopy / Open Space Preserved', X.canopyPct>0?X.canopyPct/100:null, FMT_PCT, 'Share of site left as preserved canopy/open space'],
+    ['Green Infrastructure Cost', X.greenInfraCost||0, FMT_CURR, 'Bioswales, permeable paving, native landscaping — included in Hard Development Costs above, broken out here'],
+    ['Est. Lot Value Premium', X.greenLotPremiumPct>0?X.greenLotPremiumPct:null, FMT_PCT, 'Applied to buyer-paid lot prices in Net Revenue above'],
+    ['Added Revenue from Green Premium', X.greenPremiumAmt||0, FMT_CURR, 'Portion of Net Revenue attributable to the lot premium'],
+  ];
+  greenLandRows.forEach((row,i)=>{
+    const bg = i%2===0?LGREEN:WHITE;
+    setCell(ws1,r,1,row[0],'s',null,{...dataStyle(bg,'FF000000',true,'left'),font:{bold:true,sz:10,color:{rgb:'FF000000'},name:'Calibri'}});
+    const isNum = typeof row[1]==='number' && !isNaN(row[1]);
+    setCell(ws1,r,2,isNum?row[1]:'Not specified',isNum?'n':'s',row[2],dataStyle(bg,'FF15803D',true,'right'));
+    setCell(ws1,r,3,row[3],'s',null,{...dataStyle(bg,DGRAY,false,'left'),font:{italic:true,sz:9,color:{rgb:DGRAY},name:'Calibri'}});
+    r++;
+  });
+  r++;
 
   // Return summary
   setCell(ws1,r,1,'RETURN SUMMARY','s',null,hdrStyle('FF15803D',WHITE,true,11,'center'));
