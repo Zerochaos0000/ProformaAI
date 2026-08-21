@@ -47,9 +47,9 @@ a{text-decoration:none;color:inherit;}
 .dd-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
 .dd-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
 @media(max-width:900px){.g3{grid-template-columns:1fr 1fr;}.g4{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3,.g4{grid-template-columns:1fr;}}
 .card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
@@ -58,6 +58,7 @@ a{text-decoration:none;color:inherit;}
 .lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
 .hint{font-size:10px;color:#94a3b8;margin-top:2px;line-height:1.3;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;}
+select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
 .s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
@@ -271,7 +272,11 @@ a{text-decoration:none;color:inherit;}
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
           <div class="repro-sep"></div>
-          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
+          <div class="repro-dds">Case Studies</div>
+<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
+          <div class="repro-sep"></div>
+          <div class="repro-dds">Our Approach</div>
+<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -373,6 +378,20 @@ a{text-decoration:none;color:inherit;}
       <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">National avg ~1.0–1.5% · varies by state</p></div>
       <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="ins" type="number" placeholder="1,800"></div></div>
       <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoa" type="number" placeholder="0"></div></div>
+    </div>
+
+    <!-- Green / EEM -->
+    <div class="card" style="grid-column:1/-1;">
+      <div class="sec">🌱 Energy Efficient Mortgage</div>
+      <div class="g3" style="gap:16px;align-items:start;">
+        <div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-bottom:10px;"><input type="checkbox" id="eemToggle" onchange="liveDP()" style="accent-color:#15803d;"> Buying/upgrading an energy-efficient home (EEM eligible)</label>
+          <div class="f"><label class="lb">Est. Monthly Utility Savings ($)</label><div class="p"><span>$</span><input class="inp" id="utilSavingsMo" type="number" placeholder="0" oninput="liveDP()"></div></div>
+        </div>
+        <div style="grid-column:span 2;">
+          <p class="hint" style="margin-top:0;">FHA and VA Energy Efficient Mortgage programs let lenders recognize utility savings by stretching your qualifying DTI ratio by 2 points, and Fannie Mae HomeStyle Energy / Freddie Mac GreenCHOICE let you finance efficiency upgrades into the loan. This can increase how much home you qualify for. (Note: federal residential energy tax credits — Sections 25C/25D — expired for property placed in service after 2025 and are not modeled here.)</p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -503,7 +522,8 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
+          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a href="green-impact">Green &amp; Community Impact</a>
         </div>
       </div>
       <div>
@@ -602,11 +622,21 @@ let _result = null;
 
 function calc(){
   const annInc=num('ai')+num('ci2'), moInc=annInc/12+num('oi');
-  const moDebts=num('car')+num('sl')+num('cc')+num('cs')+num('od');
+  const moDebtsRaw=num('car')+num('sl')+num('cc')+num('cs')+num('od');
   const dp=num('dp'), rate=num('ir')/100, term=parseInt($('lt').value)||30;
   const txRate=num('tr2')/100, insAnn=num('ins'), moHOA=num('hoa');
   const pgm=$('loanPgm').value;
-  const dti=PGM_DTI[pgm];
+
+  // Green / EEM — FHA & VA Energy Efficient Mortgage programs recognize
+  // utility savings by stretching qualifying DTI by 2 points; utility
+  // savings also directly free up budget the way paying down debt would.
+  const eemOn = $('eemToggle')?.checked;
+  const utilSavingsMo = num('utilSavingsMo');
+  const moDebts = Math.max(0, moDebtsRaw - utilSavingsMo);
+  const dtiBase=PGM_DTI[pgm];
+  const dti = eemOn
+    ? {front: dtiBase.front!=null ? dtiBase.front+0.02 : null, back: dtiBase.back+0.02}
+    : dtiBase;
 
   if(!annInc||!rate){alert('Please enter your income and interest rate.');return;}
   const moRate=rate/12, n=term*12, moIns=insAnn/12;
@@ -686,7 +716,18 @@ function calc(){
   const moderate=maxP; // as calculated
   const stretch=pgm==='conv'?solveAtDTI(0.50,0.35):pgm==='fha'?solveAtDTI(0.43,0.31):solveAtDTI(0.41,null);
 
-  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse};
+  // Green boost — how much more home the EEM stretch + utility savings unlock
+  function maxPriceFor(dtiObj, debts){
+    const fBudget=dtiObj.front!=null?moInc*dtiObj.front-moIns-moHOA:Infinity;
+    const bBudget=moInc*dtiObj.back-debts-moIns-moHOA;
+    const mF=dtiObj.front!=null?solveMax(fBudget):Infinity;
+    const mB=solveMax(bBudget);
+    return Math.max(0,Math.min(mF,mB));
+  }
+  const standardMaxP = maxPriceFor(dtiBase, moDebtsRaw);
+  const greenBoost = Math.max(0, maxP-standardMaxP);
+
+  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse,eemOn,utilSavingsMo,standardMaxP,greenBoost};
 
   // ── KPI Cards ───────────────────────────────────────────────────
   const loanSub = pgm==='fha' ? `+${fmt(loan*fhaUpfront)} upfront MIP`
@@ -703,6 +744,22 @@ function calc(){
     <div class="ml">${c.l}</div>
     <div class="ms">${c.s}</div>
   </div>`).join('');
+
+  // ── Green Boost callout ─────────────────────────────────────────
+  let greenEl=$('greenBoostDiv');
+  if(!greenEl){
+    const sc=$('summaryCards'); if(sc){ const d=document.createElement('div'); d.id='greenBoostDiv'; sc.parentNode.insertBefore(d,sc.nextSibling); greenEl=d; }
+  }
+  if(greenEl){
+    if(eemOn||utilSavingsMo>0){
+      greenEl.innerHTML=`<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div><span style="font-weight:700;color:#15803d;">🌱 Green Boost</span> <span style="font-size:12px;color:#64748b;">— Energy Efficient Mortgage stretch + utility savings vs. standard qualification</span></div>
+        <div style="font-size:16px;font-weight:800;color:#15803d;">+${fmt(greenBoost)} home price</div>
+      </div>`;
+    } else {
+      greenEl.innerHTML='';
+    }
+  }
 
   // ── Price Ranges ─────────────────────────────────────────────────
   const ranges=[

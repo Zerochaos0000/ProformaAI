@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Case Study: Underwriting a Single-Tenant NNN Retail Acquisition | REProforma</title>
+<meta name="description" content="A full walkthrough of underwriting a single-tenant triple-net retail acquisition — sources & uses, DSCR and debt yield, 10-year cash flow, and exit IRR — using REProforma's free Commercial/NNN tool.">
+<link rel="canonical" href="https://reproforma.com/case-study-nnn-retail">
+<meta property="og:title" content="Case Study: Underwriting a Single-Tenant NNN Retail Acquisition">
+<meta property="og:description" content="A full walkthrough of underwriting a single-tenant triple-net retail acquisition using REProforma's free Commercial/NNN tool.">
+<meta property="og:url" content="https://reproforma.com/case-study-nnn-retail">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://reproforma.com/favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Case Study: Underwriting a Single-Tenant NNN Retail Acquisition",
+  "description": "A full walkthrough of underwriting a single-tenant triple-net retail acquisition using REProforma's free Commercial/NNN tool.",
+  "url": "https://reproforma.com/case-study-nnn-retail",
+  "dateModified": "2026-08-19",
+  "publisher": {"@type": "Organization", "name": "REProforma", "url": "https://reproforma.com"},
+  "author": {"@type": "Person", "name": "Dhruv Pratapagiri"}
+}
+</script>
+<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#09090b;--ink2:#18181b;--slate:#52525b;--muted:#71717a;
+  --border:#e4e4e7;--bg:#ffffff;--off:#f8f9fb;--off2:#f4f4f5;
+  --blue:#2563eb;--blue-l:#3b82f6;--blue-bg:#eff6ff;--blue-bdr:#bfdbfe;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-bdr:#bbf7d0;
+  --amber:#d97706;
+  --dark:#050d24;--dark2:#080f1e;--dark3:#0d1630;
+  --mono:'Geist Mono',monospace;--sans:'DM Sans',sans-serif;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow:0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.12);
+  --shadow-xl:0 24px 64px rgba(0,0,0,.16);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;}
+@media(max-width:640px){.wrap{padding:0 20px;}}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;height:60px;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,.06);box-shadow:0 1px 0 rgba(0,0,0,.04);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px;}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.logo-wm{font-family:var(--sans);font-size:19px;font-weight:800;letter-spacing:-.5px;}
+.logo-wm .r{color:var(--blue);}.logo-wm .p{color:var(--blue);font-weight:400;}
+.nav-links{display:flex;align-items:center;gap:1px;margin-left:auto;}
+.nl{font-size:13px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:7px;
+  cursor:pointer;border:none;background:none;font-family:var(--sans);
+  display:inline-flex;align-items:center;gap:4px;transition:color .15s,background .15s;white-space:nowrap;}
+.nl:hover{color:var(--ink);background:var(--off2);}
+.nl.on{color:var(--blue);font-weight:600;}
+.nav-cta{background:var(--blue);color:white;font-family:var(--sans);font-size:13px;font-weight:700;
+  padding:8px 18px;border-radius:8px;border:none;cursor:pointer;flex-shrink:0;
+  transition:background .15s,transform .1s;white-space:nowrap;}
+.nav-cta:hover{background:#1d4ed8;transform:translateY(-1px);}
+.ddr{position:relative;}
+.ddp{display:none;position:absolute;top:calc(100%+8px);left:0;background:white;
+  border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-xl);
+  padding:8px;min-width:220px;z-index:300;}
+.ddp.open{display:block;}
+.dds{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);padding:6px 10px 3px;}
+.ddi{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;
+  font-size:13px;color:var(--ink2);transition:background .1s,color .1s;}
+.ddi:hover{background:var(--blue-bg);color:var(--blue);}
+.ddi.cur{background:var(--blue-bg);color:var(--blue);font-weight:600;}
+.ddsep{height:1px;background:var(--border);margin:4px 0;}
+.mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:4px;}
+
+/* ── BUTTONS ── */
+.btn-white{background:var(--blue);color:white;font-family:var(--sans);font-weight:700;font-size:15px;
+  padding:14px 28px;border-radius:10px;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 14px rgba(37,99,235,.35);
+  transition:transform .15s,box-shadow .15s,background .15s;}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.45);background:#1d4ed8;}
+
+/* ── FOOTER ── */
+footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
+.ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.ft-p{font-size:13px;color:rgba(255,255,255,.32);line-height:1.7;max-width:230px;margin-top:14px;}
+.ft-note{font-size:11px;color:rgba(255,255,255,.14);margin-top:10px;line-height:1.6;}
+.ft-lbl{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px;}
+.ft-links{display:flex;flex-direction:column;gap:9px;}
+.ft-links a{font-size:13px;color:rgba(255,255,255,.32);transition:color .15s;}
+.ft-links a:hover{color:rgba(255,255,255,.7);}
+.ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;
+  gap:10px;font-size:12px;color:rgba(255,255,255,.2);}
+.ft-bot a{color:rgba(255,255,255,.2);}.ft-bot a:hover{color:rgba(255,255,255,.5);}
+.erow{display:flex;margin-top:16px;}
+.ei{flex:1;padding:9px 12px;border-radius:8px 0 0 8px;
+  border:1px solid rgba(255,255,255,.12);border-right:none;
+  background:rgba(255,255,255,.06);font-size:13px;color:white;outline:none;
+  min-width:0;font-family:var(--sans);}
+.ei::placeholder{color:rgba(255,255,255,.25);}
+.eb{background:var(--blue);color:white;border:none;padding:9px 14px;
+  border-radius:0 8px 8px 0;font-size:13px;font-weight:600;cursor:pointer;}
+.eb:hover{background:#1d4ed8;}
+
+@media(max-width:960px){.ft-grid{grid-template-columns:1fr 1fr;}.ft-brand-col{grid-column:1/-1;}}
+@media(max-width:640px){
+  .nav-links,.nav-cta{display:none;}
+  .mob-btn{display:flex;}
+  .ft-grid{grid-template-columns:1fr;}
+}
+
+/* ── ARTICLE / CASE STUDY SPECIFIC ── */
+.guide-hero{background:linear-gradient(135deg,#060e27 0%,#0b1840 60%,#0f2060 100%);padding:80px 0 52px;position:relative;overflow:hidden;}
+.guide-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;}
+.guide-article{background:var(--bg);}
+.article-wrap{max-width:780px;margin:0 auto;padding:52px 28px 88px;}
+.article-wrap h2{font-family:var(--sans);font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin:40px 0 14px;color:var(--ink);border-bottom:2px solid var(--border);padding-bottom:8px;}
+.article-wrap h3{font-size:1.05rem;font-weight:700;margin:24px 0 10px;color:var(--ink2);}
+.article-wrap p{font-size:15px;color:#374151;margin-bottom:16px;line-height:1.8;}
+.article-wrap ul,.article-wrap ol{margin:0 0 16px 22px;}
+.article-wrap li{font-size:15px;color:#374151;margin-bottom:8px;line-height:1.75;}
+.article-wrap strong{color:var(--ink);font-weight:700;}
+.article-wrap a{color:var(--blue);text-decoration:underline;text-decoration-color:rgba(37,99,235,.3);}
+.article-wrap a:hover{text-decoration-color:var(--blue);}
+.callout{background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:16px 20px;margin:24px 0;}
+.callout p{margin:0;font-size:14px;line-height:1.7;}
+.callout.note{background:#fef3c7;border-left-color:var(--amber);}
+.callout.note p{color:#92400e;}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0;}
+.metric-box{background:#f8faff;border:1px solid #dbeafe;border-radius:12px;padding:20px 18px;}
+.metric-val{font-family:var(--sans);font-size:1.85rem;font-weight:800;letter-spacing:-.04em;color:#1d4ed8;line-height:1;margin-bottom:6px;}
+.metric-lbl{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:4px;}
+.metric-bench{font-size:11px;color:#64748b;line-height:1.5;}
+.bench{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.bench thead tr{background:var(--off2);}
+.bench th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--border);}
+.bench th.r,.bench td.r{text-align:right;}
+.bench td{padding:10px 14px;border-bottom:1px solid #f4f4f5;color:#374151;}
+.bench tbody tr:last-child td{border-bottom:none;}
+.bench tbody tr:hover{background:#fafafa;}
+.bench tr.tot td{background:var(--blue-bg);font-weight:700;color:#1d4ed8;}
+.score-list{margin:20px 0;}
+.score-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:white;}
+.score-row .lbl{font-size:13px;font-weight:600;color:var(--ink2);}
+.score-row .note{font-size:12px;color:var(--muted);margin-top:2px;}
+.score-pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;flex-shrink:0;}
+.score-pill.g{background:var(--green-bg);color:var(--green);}
+.score-pill.a{background:#fef3c7;color:var(--amber);}
+.verdict-box{background:linear-gradient(135deg,var(--green-bg),#f0fdf4);border:2px solid var(--green-bdr);border-radius:14px;padding:22px 26px;margin:28px 0;}
+.verdict-box .tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+.verdict-box p{margin:0;font-size:14px;color:#166534;line-height:1.7;}
+@media(max-width:768px){.metric-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){.article-wrap{padding:32px 18px 60px;}.metric-grid{grid-template-columns:1fr;}.bench{font-size:12px;}.bench th,.bench td{padding:8px 10px;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index" class="logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+      <span class="logo-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index" class="nl">Home</a>
+      <div class="ddr" id="ddT">
+        <button class="nl" id="ddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="ddp" id="ddTm">
+          <div class="dds">Investment Analysis</div>
+          <a class="ddi" href="index-multifamily">🏢 Multifamily Acquisition</a>
+          <a class="ddi" href="index-mixeduse">🏬 Commercial &amp; NNN Retail</a>
+          <a class="ddi" href="index-land">🗺️ Land Development</a>
+          <div class="ddsep"></div>
+          <div class="dds">Personal Finance</div>
+          <a class="ddi" href="index-affordability">🏠 Home Affordability</a>
+          <a class="ddi" href="index-rentvsbuy">⚖️ Rent vs. Own</a>
+          <a class="ddi" href="index-mortgage-payoff">📅 Mortgage Payoff</a>
+        </div>
+      </div>
+      <div class="ddr" id="ddL">
+        <button class="nl on" id="ddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="ddp" id="ddLm" style="min-width:230px;left:auto;right:0;">
+          <div class="dds">Guides</div>
+          <a class="ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
+          <a class="ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
+          <a class="ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <div class="ddsep"></div>
+          <div class="dds">Case Studies</div>
+          <a class="ddi cur" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
+          <div class="ddsep"></div>
+          <div class="dds">Our Approach</div>
+          <a class="ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+        </div>
+      </div>
+      <a href="about" class="nl">About</a>
+    </div>
+    <a href="about" class="nav-cta">Let's talk</a>
+    <button class="mob-btn" id="mobBtn" aria-label="Menu">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div id="mob-menu" style="display:none;background:white;border-top:1px solid var(--border);padding:14px 18px 18px;box-shadow:var(--shadow);">
+    <a href="index" style="display:block;padding:8px 0;font-size:14px;font-weight:700;color:var(--blue);border-bottom:1px solid var(--border);margin-bottom:10px;">Home</a>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 0 4px;">Tools</div>
+    <a href="index-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏢 Multifamily</a>
+    <a href="index-mixeduse" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏬 Commercial/NNN</a>
+    <a href="index-land" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🗺️ Land Development</a>
+    <a href="index-affordability" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏠 Affordability</a>
+    <a href="index-rentvsbuy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">⚖️ Rent vs. Own</a>
+    <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">📅 Mortgage Payoff</a>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Case Studies</div>
+    <a href="case-study-nnn-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏬 Single-Tenant NNN Retail</a>
+    <a href="green-impact" style="display:block;padding:7px 0;font-size:13px;color:var(--green);font-weight:700;">🌱 Green &amp; Community Impact</a>
+    <a href="about" style="display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;background:var(--blue);border-radius:8px;">Let's talk</a>
+  </div>
+</nav>
+
+<section class="guide-hero">
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <span style="background:rgba(34,197,94,.15);color:#4ade80;font-family:var(--mono);font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;">Case Study</span>
+      <span style="background:rgba(37,99,235,.15);color:#3b82f6;font-family:var(--mono);font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;">Commercial / NNN</span>
+      <span style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);font-family:var(--mono);font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;">6 min read</span>
+    </div>
+    <h1 style="font-family:var(--sans);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:white;letter-spacing:-.04em;line-height:1.15;margin-bottom:14px;max-width:700px;">Underwriting a Single-Tenant NNN Retail Acquisition</h1>
+    <p style="font-size:14px;color:rgba(255,255,255,.5);max-width:600px;line-height:1.7;">A full walkthrough — sources &amp; uses, DSCR and debt yield, a 10-year cash flow with contractual rent bumps, and exit IRR — built entirely with REProforma's free Commercial/NNN tool.</p>
+  </div>
+</section>
+
+<div class="guide-article">
+  <div class="wrap" style="padding:0 28px;">
+    <div class="article-wrap">
+
+      <div class="callout note">
+        <p><strong>About this deal:</strong> this is a representative deal built to reflect realistic 2026 single-tenant NNN market terms — benchmarked against CBRE's 2026 cap rate survey and typical dollar-store ground-lease structures — not a closed transaction. It's used here to show, end to end, how the tool underwrites a real deal.</p>
+      </div>
+
+      <h2>The Question</h2>
+      <p>A small investor is looking at a 9,100 SF single-tenant retail building — the kind of deal a regional bank or private investor evaluates constantly, but where quality underwriting tools usually sit behind a $200+/month subscription or an institutional Excel model. Can a free, browser-based tool produce a bank-grade, defensible answer to: <strong>is this a deal worth doing, and what happens to the equity if it doesn't go perfectly?</strong></p>
+
+      <h2>Deal Snapshot</h2>
+      <table class="bench">
+        <thead><tr><th>Input</th><th class="r">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Property</td><td class="r">9,100 SF single-tenant retail, Milford, DE</td></tr>
+          <tr><td>Lease structure</td><td class="r">Absolute NNN (tenant pays all opex)</td></tr>
+          <tr><td>Tenant credit</td><td class="r">Investment grade</td></tr>
+          <tr><td>Annual base rent</td><td class="r">$78,000 ($8.57/SF)</td></tr>
+          <tr><td>Rent escalations</td><td class="r">10% every 5 years</td></tr>
+          <tr><td>Lease term remaining</td><td class="r">12 yrs + 4 × 5-yr renewal options</td></tr>
+          <tr><td>Purchase price</td><td class="r">$1,115,000 ($122.53/SF)</td></tr>
+          <tr><td>Going-in cap rate</td><td class="r">7.00%</td></tr>
+          <tr><td>Financing</td><td class="r">65% LTV, 6.50%, 25-yr amortization</td></tr>
+          <tr><td>Hold period</td><td class="r">10 years</td></tr>
+          <tr><td>Exit cap rate</td><td class="r">7.25% (25 bps above entry)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Sources &amp; Uses</h2>
+      <table class="bench">
+        <thead><tr><th>Uses</th><th class="r">Amount</th><th>Sources</th><th class="r">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Purchase Price</td><td class="r">$1,115,000</td><td>Loan (65% LTV)</td><td class="r">$724,750</td></tr>
+          <tr><td>Closing Costs (1.5%)</td><td class="r">$16,725</td><td>Equity Required</td><td class="r">$406,975</td></tr>
+          <tr class="tot"><td>Total Uses</td><td class="r">$1,131,725</td><td>Total Sources</td><td class="r">$1,131,725</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Year 1 Operating Snapshot</h2>
+      <div class="metric-grid">
+        <div class="metric-box"><div class="metric-val">$77,090</div><div class="metric-lbl">Net Operating Income</div><div class="metric-bench">Gross rent $78,000, $0 opex (NNN), $910 reserves</div></div>
+        <div class="metric-box"><div class="metric-val">1.31×</div><div class="metric-lbl">DSCR</div><div class="metric-bench">Above the 1.25× typical lender minimum</div></div>
+        <div class="metric-box"><div class="metric-val">10.64%</div><div class="metric-lbl">Debt Yield</div><div class="metric-bench">Above the 8–10% lender stress threshold</div></div>
+      </div>
+
+      <h2>10-Year Hold Results</h2>
+      <p>The scheduled Year 6 rent bump (+10%) is the single biggest driver of return — NOI steps from $77,090 to $84,890 and holds flat until the next bump, which falls just after the modeled exit in Year 10.</p>
+      <table class="bench">
+        <thead><tr><th>Years</th><th class="r">Rent</th><th class="r">NOI</th><th class="r">Debt Service</th><th class="r">Cash Flow</th><th class="r">DSCR</th></tr></thead>
+        <tbody>
+          <tr><td>1–5</td><td class="r">$78,000</td><td class="r">$77,090</td><td class="r">$58,723</td><td class="r">$18,367</td><td class="r">1.31×</td></tr>
+          <tr><td>6–10</td><td class="r">$85,800</td><td class="r">$84,890</td><td class="r">$58,723</td><td class="r">$26,167</td><td class="r">1.45×</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Exit (Year 10)</h3>
+      <table class="bench">
+        <tbody>
+          <tr><td>Exit NOI</td><td class="r">$84,890</td></tr>
+          <tr><td>Sale Price (7.25% exit cap)</td><td class="r">$1,170,897</td></tr>
+          <tr><td>Selling costs (2%)</td><td class="r">–$23,418</td></tr>
+          <tr><td>Loan payoff</td><td class="r">–$561,764</td></tr>
+          <tr class="tot"><td>Net Sale Proceeds</td><td class="r">$585,715</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Return Summary</h2>
+      <div class="metric-grid">
+        <div class="metric-box"><div class="metric-val">8.28%</div><div class="metric-lbl">Levered IRR</div><div class="metric-bench">10-year hold, levered cash flows + exit</div></div>
+        <div class="metric-box"><div class="metric-val">2.99×</div><div class="metric-lbl">Equity Multiple</div><div class="metric-bench">Total distributions ÷ equity invested</div></div>
+        <div class="metric-box"><div class="metric-val">$222,672</div><div class="metric-lbl">Total Cash Distributions</div><div class="metric-bench">Over the 10-year hold, before exit proceeds</div></div>
+      </div>
+
+      <h2>Deal Quality Read</h2>
+      <div class="score-list">
+        <div class="score-row"><div><div class="lbl">Lease Structure — NNN</div><div class="note">Zero landlord expense risk</div></div><span class="score-pill g">5/5</span></div>
+        <div class="score-row"><div><div class="lbl">Tenant Credit — Investment Grade</div><div class="note">Bond-like income</div></div><span class="score-pill g">5/5</span></div>
+        <div class="score-row"><div><div class="lbl">DSCR — 1.31× (Year 1)</div><div class="note">Above the 1.25× typical lender minimum</div></div><span class="score-pill g">4/5</span></div>
+        <div class="score-row"><div><div class="lbl">Debt Yield — 10.64%</div><div class="note">Above the 8–10% lender stress threshold</div></div><span class="score-pill g">5/5</span></div>
+        <div class="score-row"><div><div class="lbl">Cap Rate Spread — –0.25%</div><div class="note">Exit assumption is no better than today's market</div></div><span class="score-pill a">3/5</span></div>
+      </div>
+
+      <div class="verdict-box">
+        <div class="tag">Verdict: Financeable, moderate-return deal</div>
+        <p>This deal comfortably clears typical lender coverage tests in Year 1 and gets safer over the hold as the Year 6 rent bump widens the DSCR cushion. The 8.28% levered IRR sits just above the tool's default 8% target — not an outlier, but a clean, bankable deal, which is realistically what most single-tenant NNN retail underwriting looks like in this rate environment.</p>
+      </div>
+
+      <h2>Why This Matters</h2>
+      <p>This case study is the exact workflow a bank credit analyst or a first-time NNN buyer would run before committing capital: cap rate check → sources &amp; uses → DSCR/debt yield lender tests → 10-year cash flow with contractual rent bumps → exit sensitivity — done for free, in a browser, in under two minutes. That combination of real formulas, real lender thresholds, and zero cost is the specific gap REProforma is built to close, and it's the same workflow a real user (a banker evaluating live deals) described using the tool for.</p>
+
+      <div style="background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe;border-radius:14px;padding:28px;margin:36px 0;text-align:center;">
+        <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;">🏬 Free Commercial / NNN Analysis Tool</div>
+        <h3 style="font-size:1.3rem;font-weight:800;color:#0f172a;margin-bottom:8px;">Run your own deal in under 5 minutes</h3>
+        <p style="font-size:14px;color:var(--muted);max-width:460px;margin:0 auto 20px;">Input your rent schedule, lease structure, and financing terms. Get cap rate, DSCR, debt yield, breakeven occupancy, IRR, and a sensitivity table — with Excel export.</p>
+        <a href="index-mixeduse" class="btn-white">Launch Free NNN Calculator →</a>
+      </div>
+
+      <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--border);">
+        <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">More Guides</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <a href="how-to-analyze-commercial-retail" style="display:block;padding:14px 18px;background:var(--off);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;">Commercial Analysis Guide →</a>
+          <a href="how-to-underwrite-multifamily" style="display:block;padding:14px 18px;background:var(--off);border:1px solid var(--border);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;">Multifamily Underwriting Guide →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand-col">
+        <a href="index" style="display:inline-flex;align-items:center;gap:8px;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+          <span style="font-family:var(--sans);font-size:15px;font-weight:800;color:white;letter-spacing:-.4px;">RE<span style="font-weight:400;">Proforma</span></span>
+        </a>
+        <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p class="ft-note">All calculations run locally. Your data never leaves your device.</p>
+      </div>
+      <div>
+        <div class="ft-lbl">Tools</div>
+        <div class="ft-links">
+          <a href="index-multifamily">Multifamily</a>
+          <a href="index-mixeduse">Commercial/NNN</a>
+          <a href="index-land">Land Dev</a>
+          <a href="index-affordability">Home Affordability</a>
+          <a href="index-rentvsbuy">Rent vs. Own</a>
+          <a href="index-mortgage-payoff">Mortgage Payoff</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-lbl">Learn</div>
+        <div class="ft-links">
+          <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
+          <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
+          <a href="land-development-proforma-guide">Land Dev Guide</a>
+          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a href="green-impact">Green &amp; Community Impact</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-lbl">Company</div>
+        <div class="ft-links" style="margin-bottom:18px;">
+          <a href="about">About</a>
+          <a href="privacy">Privacy</a>
+          <a href="terms">Terms</a>
+        </div>
+        <div class="ft-lbl">Stay updated</div>
+        <div class="erow"><input type="email" class="ei" placeholder="your@email.com"><button class="eb">→</button></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>&copy; 2026 REProforma. Not financial advice.</span>
+      <div style="display:flex;gap:16px;"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.getElementById('mobBtn'),mm=document.getElementById('mob-menu');
+  if(mb&&mm)mb.addEventListener('click',function(){mm.style.display=mm.style.display==='block'?'none':'block';});
+  function closeAll(){document.querySelectorAll('.ddp').forEach(function(p){p.classList.remove('open');});}
+  [['ddT','ddTm','ddTb'],['ddL','ddLm','ddLb']].forEach(function(ids){
+    var w=document.getElementById(ids[0]),p=document.getElementById(ids[1]),b=document.getElementById(ids[2]);
+    if(!w||!p)return;var t;
+    w.addEventListener('mouseenter',function(){clearTimeout(t);p.classList.add('open');});
+    w.addEventListener('mouseleave',function(){t=setTimeout(function(){p.classList.remove('open');},180);});
+    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open');closeAll();if(!o)p.classList.add('open');});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.ddr'))closeAll();});
+})();
+</script>
+</body>
+</html>

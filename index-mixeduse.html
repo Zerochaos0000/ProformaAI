@@ -55,7 +55,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 .tab-panel{display:none;}.tab-panel.active{display:block;}
 
 /* ── Input cards ── */
-.icard{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;}
+.icard{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;break-inside:avoid;margin-bottom:16px;}
 .icard-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;padding-bottom:10px;border-bottom:1px solid var(--bg);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
 .icard-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
@@ -63,6 +63,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 .field{margin-bottom:12px;}
 .lbl{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;text-transform:uppercase;margin-bottom:4px;}
 .inp{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;color:var(--slate);background:white;outline:none;transition:border-color .15s,box-shadow .15s;}
+select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .inp:read-only{background:#f8fafc;color:#94a3b8;cursor:default;}
 .inp-prefix{position:relative;}
@@ -159,10 +160,10 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 .btn-dark{background:#1e293b;color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;}
 
 @media(max-width:1024px){
-  .inputs-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  .inputs-grid{columns:2!important;}
 }
 @media(max-width:640px){
-  .inputs-grid{grid-template-columns:1fr!important;}
+  .inputs-grid{columns:1!important;}
 }
 @media print{
   header,.no-print,button,nav,.tab-bar,.seg,footer,section.py-12{display:none!important;}
@@ -361,7 +362,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
           <div class="repro-sep"></div>
-          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
+          <div class="repro-dds">Case Studies</div>
+<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
+          <div class="repro-sep"></div>
+          <div class="repro-dds">Our Approach</div>
+<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -428,11 +433,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 
 <!-- ══════════════════ TAB: INPUTS ══════════════════ -->
 <div id="tab-inputs" class="tab-panel active">
-  <!-- Use a 12-col grid for precise control: col1=3, col2=3, col3=3, col4=3 -->
-  <div class="inputs-grid grid gap-4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;">
+  <!-- CSS multi-column: auto-balances content height across 4 columns natively -->
+  <div class="inputs-grid" style="columns:4;column-gap:16px;">
 
-    <!-- COL 1: Property + Lease (stacked) -->
-    <div class="space-y-4">
       <div class="icard">
         <div class="icard-title">
           <div class="icard-icon" style="background:#eff6ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0043ce" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1"/></svg></div>
@@ -454,7 +457,74 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
             <select class="inp" id="locationQuality"><option value="A">Class A</option><option value="B" selected>Class B</option><option value="C">Class C</option></select></div>
         </div>
       </div>
-
+      <div class="icard">
+        <div class="icard-title">
+          <div class="icard-icon" style="background:#fefce8;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#a16207" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg></div>
+          Rent Roll &amp; Income
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Annual Base Rent</label><div class="inp-prefix"><span>$</span><input class="inp" id="annualRent" type="number" placeholder="78,000" oninput="liveCalc()"></div></div>
+          <div class="field"><label class="lbl">Rent / SF / Yr</label><div class="inp-prefix"><span>$</span><input class="inp" id="rentPerSF" type="number" readonly></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Occupancy (%)</label><div class="inp-suffix"><input class="inp" id="occupancyRate" type="number" step="0.1" value="100"><span>%</span></div></div>
+          <div class="field"><label class="lbl">Lease Term Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
+        </div>
+        <!-- Multi-tenant only -->
+        <div id="multiTenantIncome" class="hidden">
+          <div class="sdiv"></div>
+          <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+            <div class="field"><label class="lbl">Renewal Probability</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
+            <div class="field"><label class="lbl">Downtime (Months)</label><input class="inp" id="downtimeMonths" type="number" step="0.1" value="4"></div>
+          </div>
+        </div>
+        <div class="sdiv"></div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">CAM Reimb ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="camReimb" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl">Other Income ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherIncome" type="number" value="0"></div></div>
+        </div>
+      </div>
+      <div class="icard">
+        <div class="icard-title">
+          <div class="icard-icon" style="background:#f0f9ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0369a1" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/></svg></div>
+          Acquisition Costs
+        </div>
+        <div class="field"><label class="lbl">Purchase Price</label><div class="inp-prefix"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="1,200,000" oninput="liveCalc()"></div></div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Going-In Cap Rate</label><div class="inp-suffix"><input class="inp" id="goingInCap" type="number" readonly><span>%</span></div></div>
+          <div class="field"><label class="lbl">Closing Costs</label><div class="inp-suffix"><input class="inp" id="closingCosts" type="number" step="0.1" value="1.5"><span>%</span></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">TI Allowance ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tiAllowance" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl">Leasing Comm.</label><div class="inp-suffix"><input class="inp" id="leasingComm" type="number" step="0.1" value="0"><span>%</span></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Cap Reserves ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
+          <div class="field"><label class="lbl">CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalImprovements" type="number" value="0"></div></div>
+        </div>
+      </div>
+      <div class="icard">
+        <div class="icard-title">
+          <div class="icard-icon" style="background:#fdf4ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9333ea" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
+          Financing
+        </div>
+        <div class="field"><label class="lbl">Loan-to-Value</label><div class="inp-suffix"><input class="inp" id="loanToValue" type="number" value="65" oninput="liveCalc()"><span>%</span></div></div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Interest Rate</label><div class="inp-suffix"><input class="inp" id="interestRate" type="number" step="0.01" value="6.75" oninput="liveCalc()"><span>%</span></div></div>
+          <div class="field"><label class="lbl">Amortization (Yrs)</label><input class="inp" id="amortization" type="number" value="25" oninput="liveCalc()"></div>
+        </div>
+        <div class="field"><label class="lbl">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" value="10"></div>
+        <div class="loan-preview">
+          <div class="loan-row"><span>Loan Amount</span><span id="loanAmtDisp">—</span></div>
+          <div class="loan-row"><span>Equity Required</span><span id="equityDisp">—</span></div>
+          <div class="loan-row"><span>Monthly Payment</span><span id="paymentDisp">—</span></div>
+        </div>
+        <div class="loan-preview" style="margin-top:8px;">
+          <div class="loan-row"><span>Price / SF</span><span id="pricePSFDisp">—</span></div>
+          <div class="loan-row"><span>Loan Constant</span><span id="loanConstDisp">—</span></div>
+          <div class="loan-row"><span>GRM</span><span id="grmDisp">—</span></div>
+        </div>
+      </div>
       <div class="icard">
         <div class="icard-title">
           <div class="icard-icon" style="background:#f0fdf4;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
@@ -503,38 +573,48 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
 
         <div class="field"><label class="lbl">Renewal Options</label><input class="inp" id="renewalOptions" type="text" placeholder="4 × 5-year"></div>
       </div>
-    </div>
-
-    <!-- COL 2: Income + Expenses -->
-    <div class="space-y-4">
       <div class="icard">
         <div class="icard-title">
-          <div class="icard-icon" style="background:#fefce8;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#a16207" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg></div>
-          Rent Roll &amp; Income
+          <div class="icard-icon" style="background:#fff7ed;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#c2410c" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/></svg></div>
+          Operating Expenses ($/SF/yr)
+          <span id="expenseNote" class="ml-1 text-xs font-normal normal-case text-gray-400">NNN → $0</span>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Annual Base Rent</label><div class="inp-prefix"><span>$</span><input class="inp" id="annualRent" type="number" placeholder="78,000" oninput="liveCalc()"></div></div>
-          <div class="field"><label class="lbl">Rent / SF / Yr</label><div class="inp-prefix"><span>$</span><input class="inp" id="rentPerSF" type="number" readonly></div></div>
+          <div class="field"><label class="lbl">RE Taxes</label><div class="inp-prefix"><span>$</span><input class="inp" id="realEstateTaxes" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl">Insurance</label><div class="inp-prefix"><span>$</span><input class="inp" id="insurance" type="number" step="0.01" value="0" oninput="applyClimateRisk()"></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Occupancy (%)</label><div class="inp-suffix"><input class="inp" id="occupancyRate" type="number" step="0.1" value="100"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Lease Term Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
+          <div class="field"><label class="lbl">CAM / Maintenance</label><div class="inp-prefix"><span>$</span><input class="inp" id="camExpense" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl">Utilities</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilities" type="number" step="0.01" value="0"></div></div>
         </div>
-        <!-- Multi-tenant only -->
-        <div id="multiTenantIncome" class="hidden">
-          <div class="sdiv"></div>
-          <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-            <div class="field"><label class="lbl">Renewal Probability</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
-            <div class="field"><label class="lbl">Downtime (Months)</label><input class="inp" id="downtimeMonths" type="number" step="0.1" value="4"></div>
-          </div>
-        </div>
-        <div class="sdiv"></div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">CAM Reimb ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="camReimb" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Other Income ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherIncome" type="number" value="0"></div></div>
+          <div class="field"><label class="lbl">Repairs &amp; Maint.</label><div class="inp-prefix"><span>$</span><input class="inp" id="repairsMaint" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl">Other OpEx</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherOpex" type="number" step="0.01" value="0"></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Mgmt Fee (% EGI)</label><div class="inp-suffix"><input class="inp" id="managementFee" type="number" step="0.1" value="0"><span>%</span></div></div>
+          <div class="field"><label class="lbl">Expense Growth</label><div class="inp-suffix"><input class="inp" id="expenseGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
         </div>
       </div>
-
+      <div class="icard">
+        <div class="icard-title">
+          <div class="icard-icon" style="background:#f0fdf4;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+          Investment Parameters
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Hold Period (Yrs)</label><input class="inp" id="holdPeriod" type="number" value="10"></div>
+          <div class="field"><label class="lbl">Exit Cap Rate</label><div class="inp-suffix"><input class="inp" id="terminalCapRate" type="number" step="0.01" value="7.25"><span>%</span></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Sales Costs</label><div class="inp-suffix"><input class="inp" id="salesCosts" type="number" step="0.1" value="2.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl">Mkt Appreciation</label><div class="inp-suffix"><input class="inp" id="marketValueGrowth" type="number" step="0.1" value="0"><span>%</span></div></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+          <div class="field"><label class="lbl">Discount Rate</label><div class="inp-suffix"><input class="inp" id="discountRate" type="number" step="0.1" value="7.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl">Target IRR</label><div class="inp-suffix"><input class="inp" id="targetIRR" type="number" step="0.1" value="8.0"><span>%</span></div></div>
+        </div>
+        <div class="field"><label class="lbl">Year 1 CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="year1Budget" type="number" value="0"></div></div>
+      </div>
       <div class="icard">
         <div class="icard-title">
           <div class="icard-icon" style="background:#fdf2f8;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#be185d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3v-6m-3 6v-9m-2 9h10a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
@@ -560,100 +640,61 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
           <div class="loan-row"><span>Est. Percentage Rent (Yr 1)</span><span id="pctRentYr1Disp">—</span></div>
         </div>
       </div>
-
       <div class="icard">
         <div class="icard-title">
-          <div class="icard-icon" style="background:#fff7ed;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#c2410c" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16"/></svg></div>
-          Operating Expenses ($/SF/yr)
-          <span id="expenseNote" class="ml-1 text-xs font-normal normal-case text-gray-400">NNN → $0</span>
+          <div class="icard-icon" style="background:#f0fdf4;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18C8 3 5 6 5 10s3 7 7 7 7-3 7-7-3-7-7-7z"/></svg></div>
+          🌱 Green &amp; ESG
         </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">RE Taxes</label><div class="inp-prefix"><span>$</span><input class="inp" id="realEstateTaxes" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Insurance</label><div class="inp-prefix"><span>$</span><input class="inp" id="insurance" type="number" step="0.01" value="0"></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">CAM / Maintenance</label><div class="inp-prefix"><span>$</span><input class="inp" id="camExpense" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Utilities</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilities" type="number" step="0.01" value="0"></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Repairs &amp; Maint.</label><div class="inp-prefix"><span>$</span><input class="inp" id="repairsMaint" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Other OpEx</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherOpex" type="number" step="0.01" value="0"></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Mgmt Fee (% EGI)</label><div class="inp-suffix"><input class="inp" id="managementFee" type="number" step="0.1" value="0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Expense Growth</label><div class="inp-suffix"><input class="inp" id="expenseGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
-        </div>
+        <div class="field"><label class="lbl">Green Certification</label>
+          <select class="inp" id="greenCert" onchange="estimateUtilSavings()">
+            <option value="none">None</option>
+            <option value="energystar">Energy Star</option>
+            <option value="leed_certified">LEED Certified (40–49 pts)</option>
+            <option value="leed_silver">LEED Silver (50–59 pts)</option>
+            <option value="leed_gold">LEED Gold (60–79 pts)</option>
+            <option value="leed_platinum">LEED Platinum (80+ pts)</option>
+            <option value="ngbs">NGBS Green</option>
+          </select></div>
+        <details style="margin-bottom:10px;border:1px solid #d1fae5;border-radius:8px;padding:7px 9px;background:#f8fffb;">
+          <summary style="cursor:pointer;font-size:11px;font-weight:600;color:#15803d;">🔍 Estimate my LEED points</summary>
+          <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+            <div><label style="font-size:9.5px;color:#64748b;">Integrative Process (0–1)</label><input class="inp" id="leedIP" type="number" min="0" max="1" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Location &amp; Transport (0–16)</label><input class="inp" id="leedLT" type="number" min="0" max="16" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Sustainable Sites (0–10)</label><input class="inp" id="leedSS" type="number" min="0" max="10" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Water Efficiency (0–11)</label><input class="inp" id="leedWE" type="number" min="0" max="11" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Energy &amp; Atmosphere (0–33)</label><input class="inp" id="leedEA" type="number" min="0" max="33" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Materials &amp; Resources (0–13)</label><input class="inp" id="leedMR" type="number" min="0" max="13" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Indoor Env. Quality (0–16)</label><input class="inp" id="leedIEQ" type="number" min="0" max="16" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Innovation (0–6)</label><input class="inp" id="leedIN" type="number" min="0" max="6" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+            <div><label style="font-size:9.5px;color:#64748b;">Regional Priority (0–4)</label><input class="inp" id="leedRP" type="number" min="0" max="4" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
+          </div>
+          <div id="leedEstimateResult" style="margin-top:8px;font-size:12px;text-align:center;padding:6px;background:white;border-radius:6px;">0/110 points</div>
+          <button type="button" onclick="applyLeedLevel()" style="margin-top:6px;width:100%;background:#15803d;color:white;border:none;border-radius:6px;padding:6px;font-size:11px;font-weight:600;cursor:pointer;">Apply This Level to Green Certification</button>
+          <p style="font-size:9.5px;color:#94a3b8;margin-top:6px;line-height:1.4;">Based on USGBC LEED BD+C v4.1 category structure (110 possible points). Simplified estimate, not an official LEED score. <a href="https://www.usgbc.org/leed-tools/scorecard" target="_blank" style="color:#15803d;">Full scorecard →</a></p>
+        </details>
+        <div class="field"><label class="lbl">Current Annual Utility Cost</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilCostBaseline" type="number" placeholder="e.g. 15,000" oninput="estimateUtilSavings()"></div></div>
+        <button type="button" onclick="estimateUtilSavings()" style="width:100%;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;border-radius:6px;padding:6px;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:6px;">🌱 Estimate Savings from Certification</button>
+        <div id="utilEstimateNote" style="font-size:10px;color:#94a3b8;margin:-2px 0 8px;line-height:1.4;"></div>
+        <div class="field"><label class="lbl">Est. Annual Utility Savings</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilSavingsAnnual" type="number" value="0" oninput="liveCalc()"></div></div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-bottom:8px;"><input type="checkbox" id="greenFinancing" onchange="liveCalc()" style="accent-color:#15803d;"> Eligible for Green Financing (Fannie Mae / Freddie Mac)</label>
+        <div class="field" id="greenDiscountRow"><label class="lbl">Rate Discount</label><div class="inp-suffix"><input class="inp" id="greenRateDiscount" type="number" step="0.05" value="0.25" oninput="liveCalc()"><span>%</span></div></div>
+        <div style="font-size:10.5px;color:#94a3b8;line-height:1.5;margin-top:4px;">Reflects agency green financing programs and modeled utility savings. Federal residential energy tax credits (25C/25D) expired for property placed in service after 2025 and are not modeled.</div>
       </div>
-    </div>
-
-    <!-- COL 3: Acquisition + Financing -->
-    <div class="space-y-4">
       <div class="icard">
         <div class="icard-title">
-          <div class="icard-icon" style="background:#f0f9ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0369a1" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/></svg></div>
-          Acquisition Costs
+          <div class="icard-icon" style="background:#eff6ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#1d4ed8" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div>
+          🌊 Climate &amp; Insurance Risk
         </div>
-        <div class="field"><label class="lbl">Purchase Price</label><div class="inp-prefix"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="1,200,000" oninput="liveCalc()"></div></div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Going-In Cap Rate</label><div class="inp-suffix"><input class="inp" id="goingInCap" type="number" readonly><span>%</span></div></div>
-          <div class="field"><label class="lbl">Closing Costs</label><div class="inp-suffix"><input class="inp" id="closingCosts" type="number" step="0.1" value="1.5"><span>%</span></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">TI Allowance ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tiAllowance" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Leasing Comm.</label><div class="inp-suffix"><input class="inp" id="leasingComm" type="number" step="0.1" value="0"><span>%</span></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Cap Reserves ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
-          <div class="field"><label class="lbl">CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalImprovements" type="number" value="0"></div></div>
-        </div>
+        <div class="field"><label class="lbl">Climate/Insurance Risk Tier</label>
+          <select class="inp" id="climateRiskTier" onchange="applyClimateRisk()">
+            <option value="low">Low</option>
+            <option value="moderate">Moderate</option>
+            <option value="high">High</option>
+            <option value="veryhigh">Very High</option>
+          </select></div>
+        <div id="climateRiskNote" style="font-size:10.5px;color:#94a3b8;line-height:1.5;margin-bottom:8px;"></div>
+        <p style="font-size:10.5px;color:#94a3b8;line-height:1.5;">GAO found premiums 58% higher in high vs. medium wind-risk areas; CRE insurance is up 150%+ since 2017 in climate-exposed markets. Look up your property's actual risk free at <a href="https://firststreet.org/risk-factor" target="_blank" style="color:#1d4ed8;">firststreet.org</a> — this applies a modeled adjustment on top of your entered Insurance cost when you calculate.</p>
       </div>
-
-      <div class="icard">
-        <div class="icard-title">
-          <div class="icard-icon" style="background:#fdf4ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9333ea" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
-          Financing
-        </div>
-        <div class="field"><label class="lbl">Loan-to-Value</label><div class="inp-suffix"><input class="inp" id="loanToValue" type="number" value="65" oninput="liveCalc()"><span>%</span></div></div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Interest Rate</label><div class="inp-suffix"><input class="inp" id="interestRate" type="number" step="0.01" value="6.75" oninput="liveCalc()"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Amortization (Yrs)</label><input class="inp" id="amortization" type="number" value="25" oninput="liveCalc()"></div>
-        </div>
-        <div class="field"><label class="lbl">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" value="10"></div>
-        <div class="loan-preview">
-          <div class="loan-row"><span>Loan Amount</span><span id="loanAmtDisp">—</span></div>
-          <div class="loan-row"><span>Equity Required</span><span id="equityDisp">—</span></div>
-          <div class="loan-row"><span>Monthly Payment</span><span id="paymentDisp">—</span></div>
-        </div>
-        <div class="loan-preview" style="margin-top:8px;">
-          <div class="loan-row"><span>Price / SF</span><span id="pricePSFDisp">—</span></div>
-          <div class="loan-row"><span>Loan Constant</span><span id="loanConstDisp">—</span></div>
-          <div class="loan-row"><span>GRM</span><span id="grmDisp">—</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- COL 4: Exit + Notes + Calculate -->
-    <div class="space-y-4">
-      <div class="icard">
-        <div class="icard-title">
-          <div class="icard-icon" style="background:#f0fdf4;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
-          Investment Parameters
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Hold Period (Yrs)</label><input class="inp" id="holdPeriod" type="number" value="10"></div>
-          <div class="field"><label class="lbl">Exit Cap Rate</label><div class="inp-suffix"><input class="inp" id="terminalCapRate" type="number" step="0.01" value="7.25"><span>%</span></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Sales Costs</label><div class="inp-suffix"><input class="inp" id="salesCosts" type="number" step="0.1" value="2.0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Mkt Appreciation</label><div class="inp-suffix"><input class="inp" id="marketValueGrowth" type="number" step="0.1" value="0"><span>%</span></div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Discount Rate</label><div class="inp-suffix"><input class="inp" id="discountRate" type="number" step="0.1" value="7.0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Target IRR</label><div class="inp-suffix"><input class="inp" id="targetIRR" type="number" step="0.1" value="8.0"><span>%</span></div></div>
-        </div>
-        <div class="field"><label class="lbl">Year 1 CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="year1Budget" type="number" value="0"></div></div>
-      </div>
-
       <div class="icard">
         <div class="icard-title">
           <div class="icard-icon" style="background:#f8fafc;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#64748b" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div>
@@ -666,12 +707,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
         </div>
         <textarea class="inp" id="dealNotes" rows="4" style="resize:vertical;font-size:13px;" placeholder="Corporate NNN guarantee, market context, tenant details, broker notes..."></textarea>
       </div>
+  </div><!-- /inputs-grid -->
 
-      <button onclick="calculate()" class="btn-navy w-full py-3.5 text-base font-semibold no-print" style="border-radius:10px;">
-        Calculate Proforma →
-      </button>
-    </div>
-  </div>
+  <button onclick="calculate()" class="btn-navy w-full py-3.5 text-base font-semibold no-print" style="border-radius:10px;margin-top:16px;">
+    Calculate Proforma →
+  </button>
 </div><!-- /tab-inputs -->
 
 
@@ -705,6 +745,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
     <div class="icard">
       <div class="icard-title">🎯 Deal Quality Scorecard</div>
       <div id="scorecard"></div>
+    </div>
+
+    <!-- Green Impact -->
+    <div class="icard">
+      <div class="icard-title">🌱 Green &amp; ESG Impact</div>
+      <div id="greenImpactDiv"></div>
     </div>
   </div>
 
@@ -801,7 +847,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--slate);marg
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
+          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a href="green-impact">Green &amp; Community Impact</a>
         </div>
       </div>
       <div>
@@ -992,6 +1039,79 @@ function buildRent(base,years,bump,annualPct){
 }
 
 // ── Live preview ───────────────────────────────────────────────────────────────
+// ── LEED point estimator ─────────────────────────────────────────────────
+function updateLeedEstimate(){
+  const cats=[['leedIP',1],['leedLT',16],['leedSS',10],['leedWE',11],['leedEA',33],['leedMR',13],['leedIEQ',16],['leedIN',6],['leedRP',4]];
+  let total=0,max=0;
+  cats.forEach(([id,m])=>{ const v=Math.min(m,Math.max(0,num(id)||0)); total+=v; max+=m; });
+  let level='Not Certified',color='#94a3b8';
+  if(total>=80){level='Platinum';color='#7c3aed';}
+  else if(total>=60){level='Gold';color='#b45309';}
+  else if(total>=50){level='Silver';color='#64748b';}
+  else if(total>=40){level='Certified';color='#15803d';}
+  const el=$('leedEstimateResult');
+  if(el) el.innerHTML=`<strong>${total}/${max} points</strong> — <span style="color:${color};font-weight:700;">${level}</span>`;
+  return {total,level};
+}
+function applyLeedLevel(){
+  const {level}=updateLeedEstimate();
+  const map={Platinum:'leed_platinum',Gold:'leed_gold',Silver:'leed_silver',Certified:'leed_certified'};
+  if(map[level] && $('greenCert')){ $('greenCert').value=map[level]; liveCalc(); }
+  else if(!map[level]){ alert('Points entered so far total below 40 — not enough for LEED Certified. Add more category points to apply a level.'); }
+}
+
+// ── Utility savings estimator — grounded in EPA/USGBC benchmark data ──────
+const UTIL_SAVINGS_PCT = {
+  none: 0,
+  energystar: 0.35,   // EPA: ENERGY STAR certified buildings use 35% less energy than peers (verified average)
+  leed_certified: 0.15,
+  leed_silver: 0.20,
+  leed_gold: 0.25,
+  leed_platinum: 0.30, // USGBC-cited averages by tier — actual results vary significantly by project
+  ngbs: 0.15,
+};
+const UTIL_SAVINGS_SOURCE = {
+  energystar: 'EPA ENERGY STAR verified average (35% less energy than peer buildings)',
+  leed_certified: 'USGBC-cited average — actual energy savings vary significantly by project',
+  leed_silver: 'USGBC-cited average — actual energy savings vary significantly by project',
+  leed_gold: 'USGBC-cited average — actual energy savings vary significantly by project',
+  leed_platinum: 'USGBC-cited average — actual energy savings vary significantly by project',
+  ngbs: 'Typical NGBS Green range',
+};
+function estimateUtilSavings(){
+  const cert=$('greenCert')?.value||'none';
+  const baseline=num('utilCostBaseline');
+  const pct=UTIL_SAVINGS_PCT[cert]||0;
+  const note=$('utilEstimateNote');
+  if(cert==='none'){ if(note) note.textContent='Select a certification above first.'; return; }
+  if(!baseline){ if(note) note.textContent='Enter your current annual utility cost above first.'; return; }
+  const suggested=Math.round(baseline*pct);
+  set('utilSavingsAnnual', suggested);
+  if(note) note.innerHTML=`Applied ${Math.round(pct*100)}% reduction to your ${fmt(baseline)} baseline = ${fmt(suggested)}/yr. Source: ${UTIL_SAVINGS_SOURCE[cert]}. You can still edit the number directly.`;
+  liveCalc();
+}
+
+// ── Climate & Insurance Risk — informational only, doesn't mutate the base
+// insurance field; the adjustment is applied at calculate() time instead.
+const CLIMATE_RISK_MULT_DISPLAY = {low:1.0, moderate:1.15, high:1.58, veryhigh:2.0};
+const CLIMATE_RISK_SOURCE = {
+  low: 'No adjustment applied.',
+  moderate: '+15% modeled — elevated but not extreme exposure.',
+  high: '+58% modeled — GAO (Feb 2026): premiums in high wind-risk areas run 58% higher than medium-risk areas.',
+  veryhigh: '+100% modeled — reflects markets with compounding flood/wind/fire exposure per First Street CRE research.',
+};
+function applyClimateRisk(){
+  const tier=$('climateRiskTier')?.value||'low';
+  const baseline=num('insurance');
+  const bldgSf=num('buildingSize')||9100;
+  const note=$('climateRiskNote');
+  if(!note) return;
+  if(!baseline){ note.textContent='Enter an Insurance cost above to see the modeled adjustment.'; return; }
+  const mult=CLIMATE_RISK_MULT_DISPLAY[tier]||1;
+  const adjusted=baseline*mult;
+  note.innerHTML=`${CLIMATE_RISK_SOURCE[tier]}${tier!=='low'?` Modeled: ${fmt(baseline*bldgSf)} → ${fmt(adjusted*bldgSf)}/yr (applied automatically when you calculate).`:''}`;
+}
+
 function liveCalc(){
   const sf=num('buildingSize'), rent=num('annualRent'), price=num('purchasePrice');
   const ltv=num('loanToValue')/100, rate=num('interestRate'), amort=num('amortization');
@@ -1128,6 +1248,23 @@ function calculate(){
   const taxPSF=num('realEstateTaxes'), insPSF=num('insurance'), camPSF=num('camExpense');
   const utilPSF=num('utilities'), rmPSF=num('repairsMaint'), othPSF=num('otherOpex');
 
+  // Green & ESG — utility savings flow into NOI; green financing lowers the
+  // effective rate used for debt service, reflecting agency programs like
+  // Freddie Mac Green Advantage / Fannie Mae Green Financing.
+  const greenCert       = str('greenCert');
+  const utilSavings     = num('utilSavingsAnnual');
+  const greenFinancing  = $('greenFinancing')?.checked;
+  const greenDiscount   = num('greenRateDiscount')||0;
+  const effRate         = greenFinancing ? Math.max(0, rate-greenDiscount) : rate;
+
+  // Climate & Insurance Risk — applies a modeled premium adjustment on top
+  // of the entered insurance cost, grounded in GAO (Feb 2026): premiums in
+  // high wind-risk areas run ~58% higher than medium-risk areas.
+  const climateRiskTier = str('climateRiskTier')||'low';
+  const CLIMATE_RISK_MULT = {low:1.0, moderate:1.15, high:1.58, veryhigh:2.0};
+  const climateMult = CLIMATE_RISK_MULT[climateRiskTier]||1.0;
+  const insPSFAdjusted = insPSF*climateMult;
+
   // Percentage rent (retail overage) — tenant pays base rent + a % of gross
   // sales above a breakpoint. Common on restaurant/anchor retail leases.
   const salesPSF   = num('tenantSalesPSF');
@@ -1149,13 +1286,13 @@ function calculate(){
   const tiCost  = tiPSF*sf;
   const lcCost  = baseRent*lcPct;
   const equity0 = price-loan+closing+tiCost+lcCost+capex;
-  const annDS   = ads(loan,rate,amort);
+  const annDS   = ads(loan,effRate,amort);
   const loanConst = loan>0 ? annDS/loan*100 : 0;
   const rentSched = buildRent(baseRent,hold,bump,bumpPct);
 
   function opex(y){
     const g=Math.pow(1+expG,y-1);
-    return (taxPSF+insPSF+camPSF+utilPSF+rmPSF+othPSF)*sf*g;
+    return (taxPSF+insPSFAdjusted+camPSF+utilPSF+rmPSF+othPSF)*sf*g;
   }
   function effRent(y,rentY){
     if(currentType==='nnn') return rentY;
@@ -1170,9 +1307,9 @@ function calculate(){
     const egi=effR+camR+othInc+pctRentY;
     const mgmt=egi*mgmtPct;
     const opx=opex(y)+mgmt+capRes;
-    const noi=egi-opx;
+    const noi=egi-opx+utilSavings;
     const levCF=noi-annDS;
-    const b0=loanBal(loan,rate,amort,y-1), b1=loanBal(loan,rate,amort,y);
+    const b0=loanBal(loan,effRate,amort,y-1), b1=loanBal(loan,effRate,amort,y);
     const prin=b0-b1, intPaid=annDS-prin;
     const dscr=annDS>0?noi/annDS:null;
     const capRateYr = price>0 ? noi/price*100 : null;
@@ -1361,6 +1498,29 @@ function calculate(){
     <span style="font-weight:600;font-size:14px;">Overall Deal Score</span>
     <span style="font-size:18px;font-weight:700;color:${tot/mx>=.8?'#15803d':tot/mx>=.6?'#b45309':'#b91c1c'}">${tot}/${mx} · ${Math.round(tot/mx*100)}%</span>
   </div>`;
+
+  // ── Green & ESG Impact Panel ────────────────────────────────────────────
+  const certLabels={none:'None',energystar:'Energy Star',leed_certified:'LEED Certified',leed_silver:'LEED Silver',leed_gold:'LEED Gold',leed_platinum:'LEED Platinum',ngbs:'NGBS Green'};
+  const rateSavingsPts = greenFinancing ? greenDiscount : 0;
+  const annDSStandard = ads(loan,rate,amort);
+  const annualDSSavings = greenFinancing ? (annDSStandard-annDS) : 0;
+  const lifetimeDSSavings = annualDSSavings*Math.min(hold,loanTerm);
+  const totalAnnualBenefit = utilSavings+annualDSSavings;
+  const climateRiskAddCost = (insPSFAdjusted-insPSF)*sf;
+  const climateTierLabels={low:'Low',moderate:'Moderate',high:'High',veryhigh:'Very High'};
+  $('greenImpactDiv').innerHTML = `
+    <div class="ret-row"><div class="ret-label">Certification</div><div class="ret-val">${certLabels[greenCert]||'None'}</div></div>
+    <div class="ret-row"><div class="ret-label">Est. Annual Utility Savings</div><div class="ret-val">${fmt(utilSavings)}</div></div>
+    <div class="ret-row"><div class="ret-label">Green Financing</div><div class="ret-val">${greenFinancing?`Yes (–${rateSavingsPts.toFixed(2)}% rate)`:'Not applied'}</div></div>
+    ${greenFinancing?`<div class="ret-row"><div class="ret-label">Effective Rate</div><div class="ret-val">${pct(effRate)} <span style="color:#94a3b8;font-weight:400;">vs ${pct(rate)} standard</span></div></div>
+    <div class="ret-row"><div class="ret-label">Annual Debt Service Savings</div><div class="ret-val" style="color:#15803d;">${fmt(annualDSSavings)}</div></div>
+    <div class="ret-row"><div class="ret-label">Est. Savings Through Loan Term</div><div class="ret-val" style="color:#15803d;">${fmt(lifetimeDSSavings)}</div></div>`:''}
+    <div class="ret-row"><div class="ret-label">Climate/Insurance Risk</div><div class="ret-val" style="color:${climateRiskTier==='high'||climateRiskTier==='veryhigh'?'#b91c1c':'#1e293b'};">${climateTierLabels[climateRiskTier]}${climateRiskAddCost>0?` (+${fmt(climateRiskAddCost)}/yr modeled)`:''}</div></div>
+    ${(climateRiskTier==='high'||climateRiskTier==='veryhigh')?`<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:11px;color:#b91c1c;line-height:1.5;">⚠️ Elevated climate risk can affect insurability and lender terms, not just cost — some carriers are limiting coverage or non-renewing in high-exposure markets. Confirm actual insurability before underwriting this further.</div>`:''}
+    <div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;margin-top:10px;">
+      <div style="font-size:12px;font-weight:600;color:#15803d;">Total Annual Benefit: ${fmt(totalAnnualBenefit)}</div>
+      <div style="font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.5;">Reflects utility savings and agency green financing (e.g., Freddie Mac Green Advantage, Fannie Mae Green Financing). Federal residential energy tax credits (Sections 25C/25D) expired for property placed in service after 2025 and are not modeled here.</div>
+    </div>`;
 
   // ── Benchmark Guide (inline) ──────────────────────────────────────────
   let guidEl = $('benchmarkGuide');
@@ -1903,6 +2063,8 @@ function resetForm(){
   set('discountRate','7.0'); set('targetIRR','8.0'); set('rentGrowth','2.0');
   set('expenseGrowth','2.0'); set('occupancyRate','100'); set('managementFee','0');
   set('marketValueGrowth','0'); set('customBumpPct','7.5'); set('customBumpInterval','5');
+  set('utilSavingsAnnual','0'); set('greenRateDiscount','0.25'); set('greenCert','none');
+  if($('greenFinancing')) $('greenFinancing').checked=false;
   ['loanAmtDisp','equityDisp','paymentDisp'].forEach(id=>{ if($(id)) $(id).textContent='—'; });
   ['pricePSFDisp','loanConstDisp','grmDisp'].forEach(id=>{ if($(id)) $(id).textContent='—'; });
   _xlsData=null;
