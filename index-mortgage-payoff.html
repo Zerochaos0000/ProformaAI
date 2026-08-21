@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
 <title>Mortgage Payoff Calculator — Early Payoff Savings | REProforma</title>
 <meta name="description" content="Free mortgage payoff calculator. See how extra payments accelerate your payoff date and reduce total interest paid. Compare payoff scenarios side by side.">
 <link rel="canonical" href="https://reproforma.com/index-mortgage-payoff">
@@ -169,7 +169,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -216,6 +216,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
+  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -923,11 +924,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>
