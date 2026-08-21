@@ -535,6 +535,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
+// ── GA4 Event Tracking ────────────────────────────────────────
+function gaEvent(action, params){
+  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
+}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -629,6 +633,17 @@ function calc(){
     sr('Payoff Date',payoffDate(_accel.months),'#15803d')+
     sr('Total Interest',fmt(_accel.totInt),'#15803d')+
     sr('Total Paid',fmt(_accel.totPaid));
+
+  // ── GA4: track every calculation, and a richer event when the green savings redirect is used
+  gaEvent('calculate', {tool:'mortgage_payoff'});
+  if(greenSavings>0){
+    gaEvent('green_calc', {
+      tool:'mortgage_payoff',
+      green_savings_redirected: greenSavings,
+      interest_saved: Math.round(iSaved),
+      months_saved: savedMo,
+    });
+  }
 
   const hasSav=savedMo>0||iSaved>100;
   $('banner').innerHTML=hasSav
@@ -761,6 +776,7 @@ function exportXLS(){
 
 // Demo: $380k loan, 30yr at 6.75%, 24 months paid, $300/mo extra
 function loadDemo(){
+  gaEvent('demo_loaded', {tool:'mortgage_payoff'});
   set('la','380000');set('bal','');set('ir','6.75');$('lt').value='30';
   set('mp','24');set('em','300');set('ea','2000');set('ls','0');set('lm','1');
   livePrev(); calc();
@@ -871,6 +887,7 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
+  gaEvent('deal_saved', {tool:'mortgage_payoff'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}

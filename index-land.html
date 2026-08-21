@@ -1672,6 +1672,17 @@ function calculate(){
   const equityIn = tdcExFin * (1 - ltcPct);  // total developer equity = TDC × (1-LTC)
   const levEM   = equityIn > 0 ? (grossProfit - totalFinance + equityIn) / equityIn : 1;
 
+  // ── GA4: richer event when green infrastructure/canopy features are used
+  const greenUsedLand = canopyPct>0 || greenLotPremiumPct>0 || greenInfraCost>0;
+  if(greenUsedLand){
+    gaEvent('green_calc', {
+      tool: 'land_development',
+      canopy_pct: canopyPct,
+      green_lot_premium_pct: Math.round(greenLotPremiumPct*10000)/100,
+      green_infra_cost: greenInfraCost,
+    });
+  }
+
   // ── Switch to Summary ──────────────────────────────────────────────
   sw('summary', document.querySelectorAll('.tab-btn')[1]);
 

@@ -887,6 +887,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <script>
 // ── Helpers ────────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
+// ── GA4 Event Tracking ────────────────────────────────────────
+function gaEvent(action, params){
+  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
+}
 const num = id => parseFloat($(id)?.value) || 0;
 const str = id => $(id)?.value || '';
 const set = (id,v) => { if($(id)) $(id).value=v; };
@@ -1054,9 +1058,13 @@ function updateLeedEstimate(){
   return {total,level};
 }
 function applyLeedLevel(){
-  const {level}=updateLeedEstimate();
+  const {level,total}=updateLeedEstimate();
   const map={Platinum:'leed_platinum',Gold:'leed_gold',Silver:'leed_silver',Certified:'leed_certified'};
-  if(map[level] && $('greenCert')){ $('greenCert').value=map[level]; liveCalc(); }
+  if(map[level] && $('greenCert')){
+    $('greenCert').value=map[level];
+    liveCalc();
+    gaEvent('leed_estimate_applied', {tool:'commercial_nnn', level, points: total});
+  }
   else if(!map[level]){ alert('Points entered so far total below 40 — not enough for LEED Certified. Add more category points to apply a level.'); }
 }
 
@@ -1348,6 +1356,19 @@ function calculate(){
   uf[hold] += salePrice-saleCost;
   const uirrRaw = safeIRR(uf);
   const uirr = uirrRaw!=null ? uirrRaw : NaN;
+
+  // ── GA4: track every calculation, and a richer event when green features are used
+  gaEvent('calculate', {tool:'commercial_nnn'});
+  const greenUsed = greenCert!=='none' || utilSavings>0 || greenFinancing || climateRiskTier!=='low';
+  if(greenUsed){
+    gaEvent('green_calc', {
+      tool:'commercial_nnn',
+      cert: greenCert,
+      green_financing: !!greenFinancing,
+      utility_savings: utilSavings,
+      climate_risk_tier: climateRiskTier,
+    });
+  }
 
   // ── Switch to results ─────────────────────────────────────────────────
   switchTab('results');
@@ -2031,6 +2052,7 @@ function exportExcel(){
 // DEMO & RESET
 // ══════════════════════════════════════════════════════════════════════════════
 function loadDemo(){
+  gaEvent('demo_loaded', {tool:'commercial_nnn'});
   setType('nnn');
   set('propName','Dollar General – Milford, DE');
   set('buildingSize','9100'); set('landSize','43560'); set('yearBuilt','2019'); set('tenantCount','1');
@@ -2089,6 +2111,7 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
+  gaEvent('deal_saved', {tool:'commercial_nnn'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}

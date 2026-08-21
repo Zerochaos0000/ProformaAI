@@ -560,6 +560,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
+// ── GA4 Event Tracking ────────────────────────────────────────
+function gaEvent(action, params){
+  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
+}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -728,6 +732,17 @@ function calc(){
   const greenBoost = Math.max(0, maxP-standardMaxP);
 
   _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse,eemOn,utilSavingsMo,standardMaxP,greenBoost};
+
+  // ── GA4: track every calculation, and a richer event when EEM/utility savings are used
+  gaEvent('calculate', {tool:'affordability'});
+  if(eemOn || utilSavingsMo>0){
+    gaEvent('green_calc', {
+      tool:'affordability',
+      eem_used: !!eemOn,
+      utility_savings_mo: utilSavingsMo,
+      green_boost: Math.round(greenBoost),
+    });
+  }
 
   // ── KPI Cards ───────────────────────────────────────────────────
   const loanSub = pgm==='fha' ? `+${fmt(loan*fhaUpfront)} upfront MIP`
@@ -910,6 +925,7 @@ function exportXLS(){
 
 // ── Demo & Reset ────────────────────────────────────────────────
 function loadDemo(){
+  gaEvent('demo_loaded', {tool:'affordability'});
   // Charlotte NC couple: dual income $130k, moderate debt
   set('ai','88000');set('ci2','42000');set('oi','0');
   set('car','480');set('sl','320');set('cc','150');set('cs','0');set('od','0');
@@ -937,6 +953,7 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
+  gaEvent('deal_saved', {tool:'affordability'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}

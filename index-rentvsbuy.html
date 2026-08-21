@@ -532,6 +532,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
+// ── GA4 Event Tracking ────────────────────────────────────────
+function gaEvent(action, params){
+  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
+}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -653,6 +657,18 @@ function calc(){
   const sellCostsPct=0.055; // 5.5% typical (3% buyer agent + 2.5% seller costs)
   const exitSellCosts=Math.round(hd.homeVal*sellCostsPct);
   const netOwnAfterSale=hd.netOwn+exitSellCosts; // selling costs added to total own cost
+
+  // ── GA4: track every calculation, and a richer event when green/utility features are used
+  gaEvent('calculate', {tool:'rent_vs_buy'});
+  if(greenHomeOn || utilRentMo>0 || utilOwnMo>0){
+    gaEvent('green_calc', {
+      tool:'rent_vs_buy',
+      green_home_used: !!greenHomeOn,
+      utility_reduction_pct: Math.round(greenReductionPct*100),
+      util_rent_mo: utilRentMo,
+      util_own_mo: utilOwnMo,
+    });
+  }
 
   const diff=hd.netRent-netOwnAfterSale;
   const ownWins=diff>0;
@@ -799,6 +815,7 @@ function exportXLS(){
 
 // Demo: Denver CO, 2024 — renter considering buying a townhome
 function loadDemo(){
+  gaEvent('demo_loaded', {tool:'rent_vs_buy'});
   set('rent','2400'); set('ri','3.5'); set('rins','28'); set('inv','7');
   set('hp','480000'); set('dpv','96000'); set('mr','6.875'); $('mt').value='30';
   set('ptax','0.52'); set('hins','2200'); set('hoav','250'); set('mnt','1.0');
@@ -882,6 +899,7 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
+  gaEvent('deal_saved', {tool:'rent_vs_buy'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}

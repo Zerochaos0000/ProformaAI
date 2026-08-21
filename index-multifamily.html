@@ -694,6 +694,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <script>
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
+// ── GA4 Event Tracking ────────────────────────────────────────
+function gaEvent(action, params){
+  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
+}
 const num = id => parseFloat($(id)?.value) || 0;
 const set = (id,v) => { if($(id)) $(id).value = v; };
 const fmt = v => (v==null||isNaN(v)||!isFinite(v)) ? '—' : '$'+Math.round(v).toLocaleString();
@@ -839,9 +843,12 @@ function updateLeedEstimate(){
   return {total,level};
 }
 function applyLeedLevel(){
-  const {level}=updateLeedEstimate();
+  const {level,total}=updateLeedEstimate();
   const map={Platinum:'leed_platinum',Gold:'leed_gold',Silver:'leed_silver',Certified:'leed_certified'};
-  if(map[level] && $('greenCert')){ $('greenCert').value=map[level]; }
+  if(map[level] && $('greenCert')){
+    $('greenCert').value=map[level];
+    gaEvent('leed_estimate_applied', {tool:'multifamily', level, points: total});
+  }
   else if(!map[level]){ alert('Points entered so far total below 40 — not enough for LEED Certified. Add more category points to apply a level.'); }
 }
 
@@ -1037,6 +1044,19 @@ function calculate(switchToResults=true){
   ufCFs[hold]+=salePrice-saleCost;
   const unlevIRR=calcIRR(ufCFs);
   const unlevEM=(ufCFs.slice(1).reduce((a,b)=>a+b,0)+(price+closing+capex))/(price+closing+capex);
+
+  // ── GA4: track every calculation, and a richer event when green features are used
+  gaEvent('calculate', {tool:'multifamily'});
+  const greenUsed = greenCert!=='none' || utilSavings>0 || greenFinancing || climateRiskTier!=='low';
+  if(greenUsed){
+    gaEvent('green_calc', {
+      tool:'multifamily',
+      cert: greenCert,
+      green_financing: !!greenFinancing,
+      utility_savings: utilSavings,
+      climate_risk_tier: climateRiskTier,
+    });
+  }
 
   // ── Switch to results ──────────────────────────────────────────────────────
   if(switchToResults){ switchTab('results', document.querySelectorAll('.tab-btn')[1]); }
@@ -1672,6 +1692,7 @@ function exportXLS(){
 // DEMO & RESET
 // ══════════════════════════════════════════════════════════════════════════════
 function loadDemo(){
+  gaEvent('demo_loaded', {tool:'multifamily'});
   // Austin TX value-add: 72-unit Class B, 24×1BR@$1,250 | 36×2BR@$1,600 | 12×3BR@$2,000
   // $9.6M purchase, 65% LTV, 6.5% rate, 30yr amort — realistic 2025 value-add deal
   [
@@ -1729,7 +1750,8 @@ function confirmSave(){
   var name = document.getElementById('dealName')?.value || 'Untitled Deal';
   var address = document.getElementById('dealAddress')?.value || '';
   if(!_xls){closeModal();return;}
-  
+  gaEvent('deal_saved', {tool:'multifamily'});
+
   try{
     var deals = [];
     try{ var raw=localStorage.getItem('reproforma_deals'); if(raw) deals=JSON.parse(raw); }catch(e){}
