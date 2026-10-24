@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rent vs. Buy Calculator — Should You Rent or Own? | REProforma</title>
 <meta name="description" content="Free rent vs. buy calculator. Compare the true cost of renting vs. owning a home over time, including equity buildup, opportunity cost, and break-even year.">
 <link rel="canonical" href="https://reproforma.com/index-rentvsbuy">
@@ -46,8 +46,8 @@ a{text-decoration:none;color:inherit;}
 .nav-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
 .nav-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 @media(max-width:860px){.g3{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
 .card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
@@ -57,7 +57,6 @@ a{text-decoration:none;color:inherit;}
 .f{margin-bottom:10px;}
 .lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;}
-select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
 .s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
@@ -173,7 +172,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -220,7 +219,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
-  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -272,12 +270,9 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Case Studies</div>
-<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Our Approach</div>
-<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -296,6 +291,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
+    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -354,7 +350,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
       <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div></div>
     </div>
 
-    <!-- Green / Utility Comparison -->
     <!-- Analysis Parameters -->
     <div class="card">
       <div class="ch"><div class="ci" style="background:#fef3c7;">📊</div><span class="ct">Analysis Parameters</span></div>
@@ -376,16 +371,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12px;color:#64748b;">
         The longer you stay, the more owning tends to win. Break-even is typically 4–7 years nationally (2025). In high price-to-rent markets (NYC, SF, LA), renting often wins for shorter holds.
       </div>
-    </div>
-
-    <!-- Green / Utility Comparison -->
-    <div class="card" style="border-top:3px solid #15803d;">
-      <div class="ch"><div class="ci" style="background:#dcfce7;">🌱</div><span class="ct" style="color:#15803d;">Green &amp; Utility Costs</span></div>
-      <div class="f"><label class="lb">Monthly Utilities — Renting ($)</label><div class="p"><span>$</span><input class="inp" id="utilRent" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lb">Monthly Utilities — Owning ($)</label><div class="p"><span>$</span><input class="inp" id="utilOwn" type="number" placeholder="0"></div></div>
-      <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-bottom:6px;"><input type="checkbox" id="greenHomeToggle" style="accent-color:#15803d;"> Energy-efficient home (lower utility costs)</label>
-      <div class="f"><label class="lb">Utility Reduction (%)</label><div class="s"><input class="inp" id="greenUtilReduction" type="number" step="5" placeholder="20"><span>%</span></div></div>
-      <p class="hint">Owned homes are often larger and cost more to heat/cool than a rental unit. Utility costs are usually excluded from rent-vs-buy comparisons but are real out-of-pocket costs — include them here for a more accurate total.</p>
     </div>
   </div>
 
@@ -495,8 +480,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>
@@ -533,10 +518,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
-// ── GA4 Event Tracking ────────────────────────────────────────
-function gaEvent(action, params){
-  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
-}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -562,13 +543,6 @@ function calc(){
   const maintPct=num('mnt')/100, closingPct=num('cc')/100;
   const appreciation=num('app')/100, taxBracket=num('txbkt')/100;
   const holdYears=Math.max(1,Math.min(30,num('hold')||10));
-
-  // Green & utility costs — often excluded from rent-vs-buy comparisons but
-  // real out-of-pocket costs. Green home toggle reduces the "owning" side.
-  const greenHomeOn=$('greenHomeToggle')?.checked;
-  const greenReductionPct=num('greenUtilReduction')/100||0;
-  const utilRentMo=num('utilRent');
-  const utilOwnMo=greenHomeOn?num('utilOwn')*(1-greenReductionPct):num('utilOwn');
 
   if(!monthlyRent||!homePrice||!rate){alert('Please fill in rent, home price, and mortgage rate.');return;}
 
@@ -599,7 +573,7 @@ function calc(){
   for(let yr=1;yr<=Math.max(holdYears,30);yr++){
     // ── RENT side ─────────────────────────────────────────────────
     let yrRent=0;
-    for(let m=0;m<12;m++){yrRent+=curRent+rIns+utilRentMo;curRent*=(1+rentInc/12);}
+    for(let m=0;m<12;m++){yrRent+=curRent+rIns;curRent*=(1+rentInc/12);}
     cumRent+=yrRent;
 
     // ── OWN side — mortgage ────────────────────────────────────────
@@ -625,7 +599,7 @@ function calc(){
     cumTaxSave+=itemizingBenefit;
 
     const yrMaintAmt=homeVal*maintPct;
-    const yrOwnBase=moPI*12+homeVal*txRate+homeIns*12+hoaM*12+yrMaintAmt+(loanBal/homePrice>0.80?pmi*12:0)+utilOwnMo*12;
+    const yrOwnBase=moPI*12+homeVal*txRate+homeIns*12+hoaM*12+yrMaintAmt+(loanBal/homePrice>0.80?pmi*12:0);
     const yrOwnNet=yrOwnBase-itemizingBenefit;
     cumOwn+=yrOwnNet;
 
@@ -659,18 +633,6 @@ function calc(){
   const exitSellCosts=Math.round(hd.homeVal*sellCostsPct);
   const netOwnAfterSale=hd.netOwn+exitSellCosts; // selling costs added to total own cost
 
-  // ── GA4: track every calculation, and a richer event when green/utility features are used
-  gaEvent('calculate', {tool:'rent_vs_buy'});
-  if(greenHomeOn || utilRentMo>0 || utilOwnMo>0){
-    gaEvent('green_calc', {
-      tool:'rent_vs_buy',
-      green_home_used: !!greenHomeOn,
-      utility_reduction_pct: Math.round(greenReductionPct*100),
-      util_rent_mo: utilRentMo,
-      util_own_mo: utilOwnMo,
-    });
-  }
-
   const diff=hd.netRent-netOwnAfterSale;
   const ownWins=diff>0;
   const isTie=Math.abs(diff)<hd.cumRent*0.03;
@@ -692,7 +654,6 @@ function calc(){
   $('rentCost').innerHTML=
     crr('Total Rent Paid',fmt(hd.cumRent))+
     crr('Renter\'s Insurance',fmt(Math.round(rIns*12*holdYears)))+
-    (utilRentMo>0?crr('Utilities',fmt(Math.round(utilRentMo*12*holdYears))):'')+
     crr('Initial Investment (DP + Closing Costs, $'+Math.round(initialRenterCash/1000)+'k @ '+pct(invRet*100)+')',fmt(initialRenterCash))+
     (hd.cumCashFlowInvested>0?crr('+ Monthly Savings Invested (years owning cost more)',fmt(hd.cumCashFlowInvested)):'')+
     crr('Total Investment Gains',`+${fmt(hd.rentInvest-hd.renterContrib)}`,false,'#15803d')+
@@ -703,7 +664,6 @@ function calc(){
     crr('Total Mortgage Payments',fmt(Math.round(moPI*12*holdYears)))+
     crr('Property Taxes',fmt(Math.round(homePrice*txRate*holdYears)))+
     crr('Maintenance + Insurance + HOA',fmt(Math.round((homeIns*12+hoaM*12+homePrice*maintPct)*holdYears)))+
-    (utilOwnMo>0?crr('Utilities'+(greenHomeOn?' 🌱 (efficient home)':''),fmt(Math.round(utilOwnMo*12*holdYears)),false,greenHomeOn?'#15803d':''):'')+
     `<div class="cr" style="background:#f0fdf4;border-radius:6px;"><span style="color:#15803d;font-weight:600;">✅ Tax Savings (itemized deductions)</span><span style="color:#15803d;font-weight:700;">-${fmt(hd.cumTaxSave)}</span></div>`+
     `<div class="cr" style="background:#fef3c7;border-radius:6px;"><span style="color:#b45309;">⚠️ Selling Costs at Exit (~5.5%)</span><span style="color:#b45309;">+${fmt(exitSellCosts)}</span></div>`+
     crr('Equity Built',`+${fmt(hd.equity)}`,false,'#15803d')+
@@ -816,7 +776,6 @@ function exportXLS(){
 
 // Demo: Denver CO, 2024 — renter considering buying a townhome
 function loadDemo(){
-  gaEvent('demo_loaded', {tool:'rent_vs_buy'});
   set('rent','2400'); set('ri','3.5'); set('rins','28'); set('inv','7');
   set('hp','480000'); set('dpv','96000'); set('mr','6.875'); $('mt').value='30';
   set('ptax','0.52'); set('hins','2200'); set('hoav','250'); set('mnt','1.0');
@@ -900,7 +859,6 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
-  gaEvent('deal_saved', {tool:'rent_vs_buy'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}
@@ -937,11 +895,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>

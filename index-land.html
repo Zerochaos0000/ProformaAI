@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Land Development Proforma Calculator | REProforma</title>
 <meta name="description" content="Free land development proforma calculator. Model lot absorption, phasing, construction financing, and equity returns for residential subdivision and land deals.">
 <link rel="canonical" href="https://reproforma.com/index-land">
@@ -49,9 +49,9 @@ a{text-decoration:none;color:inherit;}
 .dd-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 /* Layout */
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 .g3r{display:grid;grid-template-columns:320px 1fr 1fr;gap:16px;}
 @media(max-width:960px){.g3,.g3r{grid-template-columns:1fr 1fr;}.g4{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3,.g3r,.g4{grid-template-columns:1fr;}}
@@ -66,7 +66,6 @@ a{text-decoration:none;color:inherit;}
 .f{margin-bottom:10px;}
 .lbl{font-size:10px;font-weight:700;color:#64748b;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:3px;line-height:1.3;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;transition:border-color .15s,box-shadow .15s;}
-select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .inp-p{position:relative;}.inp-p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-p .inp{padding-left:17px;}
 .inp-s{position:relative;}.inp-s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-s .inp{padding-right:24px;}
@@ -277,7 +276,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -324,7 +323,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
-  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -377,11 +375,10 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Case Studies</div>
-<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
+          <div class="repro-dds">Checklists</div>
+          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Our Approach</div>
-<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -400,6 +397,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
+    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -592,6 +590,16 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     </div>
   </div>
 
+  <!-- ── CROSS-LINK: Land Development Checklist ── -->
+  <div class="no-print" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <div style="font-size:22px;">🧩</div>
+    <div style="flex:1;min-width:200px;font-size:12.5px;color:#1e3a8a;line-height:1.5;">
+      <strong style="display:block;font-size:13px;margin-bottom:2px;">Not sure what to diligence before you price this out?</strong>
+      The Land Development Checklist walks through site diligence, entitlements, and financing — with a printable, trackable list.
+    </div>
+    <a href="land-development-checklist" style="font-size:12.5px;font-weight:700;color:#2563eb;white-space:nowrap;">Open the checklist →</a>
+  </div>
+
   <!-- ── SECTION 3: Hard Costs ── -->
   <div class="g2" style="margin-bottom:16px;">
     <div class="card">
@@ -631,19 +639,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     </div>
   </div>
 
-  <!-- Green Infrastructure & Tree Canopy -->
-  <div style="margin-bottom:16px;">
-    <div class="card">
-      <p class="sec">🌱 Green Infrastructure &amp; Tree Canopy</p>
-      <p style="font-size:11px;color:#94a3b8;margin-bottom:12px;">Preserved canopy and green infrastructure affect stormwater compliance costs and buyer-paid lot premiums.</p>
-      <div class="g3" style="gap:10px;">
-        <div><div class="f"><label class="lbl">Tree Canopy / Open Space Preserved (%)</label><div class="inp-s"><input class="inp" id="canopyPct" type="number" step="1" placeholder="20"><span>%</span></div></div><p class="hint">Share of the site left as preserved canopy or open space</p></div>
-        <div><div class="f"><label class="lbl">Est. Lot Value Premium (%)</label><div class="inp-s"><input class="inp" id="greenLotPremium" type="number" step="0.5" placeholder="0"><span>%</span></div></div><p class="hint">Buyers often pay a premium for tree-lined/green-designed lots</p></div>
-        <div><div class="f"><label class="lbl">Green Infrastructure Cost ($ total)</label><div class="inp-p"><span>$</span><input class="inp" id="greenInfraCost" type="number" placeholder="0"></div></div><p class="hint">Bioswales, permeable paving, native landscaping — added to hard dev costs</p></div>
-      </div>
-    </div>
-  </div>
-
   <div style="text-align:center;margin:18px 0 10px;">
     <button class="btn-primary" onclick="calculate()" style="padding:13px 44px;font-size:15px;">Calculate Proforma →</button>
     <p style="font-size:11px;color:#94a3b8;margin-top:8px;">Results open in the Summary Dashboard tab automatically.</p>
@@ -665,13 +660,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <div class="card">
       <p class="sec">📈 Return Analysis vs. Industry Benchmarks</p>
       <div id="returnsDiv"></div>
-    </div>
-  </div>
-
-  <div class="g2" style="margin-bottom:16px;">
-    <div class="card">
-      <p class="sec">🌱 Green Infrastructure &amp; Tree Canopy Impact</p>
-      <div id="greenImpactDiv"></div>
     </div>
   </div>
 
@@ -1036,8 +1024,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>
@@ -1408,12 +1396,7 @@ function calculate(){
     const avgPrice = t.lots > 0 ? rev / t.lots : t.price;
     return { ...t, avgPrice, rev };
   });
-  const lotRevenueBase = monthlyRev.reduce((a,b) => a+b, 0);
-
-  // Green lot premium — buyers often pay more for tree-lined/green-designed lots
-  const greenLotPremiumPct = num('greenLotPremium')/100||0;
-  const greenPremiumAmt = lotRevenueBase*greenLotPremiumPct;
-  const lotRevenue = lotRevenueBase+greenPremiumAmt;
+  const lotRevenue = monthlyRev.reduce((a,b) => a+b, 0);
 
   // Sale closing costs (transfer tax, title, commissions)
   const saleCostsPct = $('saleCostsP')?.value.trim()==='' ? 0.025 : parseFloat($('saleCostsP').value)/100;
@@ -1442,9 +1425,7 @@ function calculate(){
   const stormwater = num('stormwater');
   const lighting   = num('lighting');
   const demo       = num('demo');
-  const greenInfraCost = num('greenInfraCost');
-  const canopyPct  = num('canopyPct');
-  const hardBase   = grading+wetUtil+dryUtil+paving+curb+landscape+amenity+offSite+stormwater+lighting+demo+greenInfraCost;
+  const hardBase   = grading+wetUtil+dryUtil+paving+curb+landscape+amenity+offSite+stormwater+lighting+demo;
 
   const costEscRate = $('costEsc')?.value.trim()==='' ? 0.03 : parseFloat($('costEsc').value||0)/100;
   const contPct     = $('contPct')?.value.trim()==='' ? 0.10 : parseFloat($('contPct').value||0)/100;
@@ -1673,17 +1654,6 @@ function calculate(){
   const equityIn = tdcExFin * (1 - ltcPct);  // total developer equity = TDC × (1-LTC)
   const levEM   = equityIn > 0 ? (grossProfit - totalFinance + equityIn) / equityIn : 1;
 
-  // ── GA4: richer event when green infrastructure/canopy features are used
-  const greenUsedLand = canopyPct>0 || greenLotPremiumPct>0 || greenInfraCost>0;
-  if(greenUsedLand){
-    gaEvent('green_calc', {
-      tool: 'land_development',
-      canopy_pct: canopyPct,
-      green_lot_premium_pct: Math.round(greenLotPremiumPct*10000)/100,
-      green_infra_cost: greenInfraCost,
-    });
-  }
-
   // ── Switch to Summary ──────────────────────────────────────────────
   sw('summary', document.querySelectorAll('.tab-btn')[1]);
 
@@ -1748,17 +1718,6 @@ function calculate(){
     rpR('Sellout Period',    `${Math.round(selloutMo)} months`, `${totalAbsPerMo.toFixed(1)} lots/mo pace`, '#475569') +
     rpR('Profit / Lot',      fmt(grossProfit/totalLots), 'Target: $25k–$60k/lot', bC(grossProfit/totalLots,20000,40000)) +
     rpR('Land % of TDC',     fpct(totalAcq/totalCosts*100), 'Rule of thumb: 20–30% of TDC', '');
-
-  // ── Green Infrastructure & Tree Canopy Impact ──────────────────
-  const gpR = (l,v,c) => `<div class="qs"><span style="font-size:12px;color:#475569;">${l}</span><strong style="color:${c||'#1e293b'};">${v}</strong></div>`;
-  $('greenImpactDiv').innerHTML =
-    gpR('Tree Canopy / Open Space Preserved', canopyPct?canopyPct+'%':'Not specified') +
-    gpR('Green Infrastructure Cost', fmt(greenInfraCost)) +
-    gpR('Lot Value Premium', greenLotPremiumPct?fpct(greenLotPremiumPct*100):'Not applied') +
-    (greenPremiumAmt>0?gpR('Added Revenue from Premium', fmt(greenPremiumAmt), '#15803d'):'') +
-    `<div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;margin-top:10px;">
-      <div style="font-size:10.5px;color:#64748b;line-height:1.6;">Preserved canopy and green infrastructure (bioswales, permeable paving, native landscaping) can reduce stormwater compliance costs and support buyer-paid lot premiums. Figures here are modeled from your inputs, not guaranteed outcomes.</div>
-    </div>`;
 
   // ── Unlevered vs Levered panels ────────────────────────────────
   const pR = (l,v) => `<div class="qs"><span style="color:#475569;font-size:12px;">${l}</span><strong>${v}</strong></div>`;
@@ -2092,7 +2051,6 @@ function calculate(){
     unlevCFs, unlevIRR, unlevEM, unlevProfit, unlevMargin,
     levCFs, levIRR, levEM, equityIn,
     phases,
-    canopyPct, greenLotPremiumPct, greenPremiumAmt, greenInfraCost,
     // Sensitivity rows for export
     ppRows: document.querySelectorAll('#ppSens tr:not(:first-child)').length > 0
       ? Array.from(document.querySelectorAll('#ppSens tbody tr')).map(tr => {
@@ -2418,31 +2376,6 @@ function exportXLS(){
     setCell(ws1,r,i+1,v,i===0||i===3?'s':'n',i===2?FMT_PCT:i===1?FMT_CURR:null,totalStyle(LBLUE,BLUE));
   });
   r+=2;
-
-  // Green Infrastructure & Tree Canopy
-  const RED2 = 'FFB91C1C';
-  setCell(ws1,r,1,'GREEN INFRASTRUCTURE & TREE CANOPY','s',null,hdrStyle('FF15803D',WHITE,true,11,'center'));
-  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}});
-  r++;
-  ['Metric','Value','Context',''].forEach((h,i)=>{
-    setCell(ws1,r,i+1,h,'s',null,hdrStyle(DBLUE,WHITE,true,9,'center'));
-  });
-  r++;
-  const greenLandRows = [
-    ['Tree Canopy / Open Space Preserved', X.canopyPct>0?X.canopyPct/100:null, FMT_PCT, 'Share of site left as preserved canopy/open space'],
-    ['Green Infrastructure Cost', X.greenInfraCost||0, FMT_CURR, 'Bioswales, permeable paving, native landscaping — included in Hard Development Costs above, broken out here'],
-    ['Est. Lot Value Premium', X.greenLotPremiumPct>0?X.greenLotPremiumPct:null, FMT_PCT, 'Applied to buyer-paid lot prices in Net Revenue above'],
-    ['Added Revenue from Green Premium', X.greenPremiumAmt||0, FMT_CURR, 'Portion of Net Revenue attributable to the lot premium'],
-  ];
-  greenLandRows.forEach((row,i)=>{
-    const bg = i%2===0?LGREEN:WHITE;
-    setCell(ws1,r,1,row[0],'s',null,{...dataStyle(bg,'FF000000',true,'left'),font:{bold:true,sz:10,color:{rgb:'FF000000'},name:'Calibri'}});
-    const isNum = typeof row[1]==='number' && !isNaN(row[1]);
-    setCell(ws1,r,2,isNum?row[1]:'Not specified',isNum?'n':'s',row[2],dataStyle(bg,'FF15803D',true,'right'));
-    setCell(ws1,r,3,row[3],'s',null,{...dataStyle(bg,DGRAY,false,'left'),font:{italic:true,sz:9,color:{rgb:DGRAY},name:'Calibri'}});
-    r++;
-  });
-  r++;
 
   // Return summary
   setCell(ws1,r,1,'RETURN SUMMARY','s',null,hdrStyle('FF15803D',WHITE,true,11,'center'));
@@ -3188,11 +3121,11 @@ function showToast(msg){
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>

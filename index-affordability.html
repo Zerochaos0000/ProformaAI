@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Home Affordability Calculator — How Much House Can You Afford? | REProforma</title>
 <meta name="description" content="Free home affordability calculator. Find out how much house you can afford based on income, debt, down payment, and interest rate. Instant results, no sign-up.">
 <link rel="canonical" href="https://reproforma.com/index-affordability">
@@ -47,9 +47,9 @@ a{text-decoration:none;color:inherit;}
 .dd-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
 .dd-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
 @media(max-width:900px){.g3{grid-template-columns:1fr 1fr;}.g4{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3,.g4{grid-template-columns:1fr;}}
 .card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
@@ -58,7 +58,6 @@ a{text-decoration:none;color:inherit;}
 .lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
 .hint{font-size:10px;color:#94a3b8;margin-top:2px;line-height:1.3;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;}
-select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
 .s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
@@ -173,7 +172,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -220,7 +219,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
-  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -272,12 +270,9 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Case Studies</div>
-<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Our Approach</div>
-<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -296,6 +291,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
+    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -379,20 +375,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
       <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">National avg ~1.0–1.5% · varies by state</p></div>
       <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="ins" type="number" placeholder="1,800"></div></div>
       <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoa" type="number" placeholder="0"></div></div>
-    </div>
-
-    <!-- Green / EEM -->
-    <div class="card" style="grid-column:1/-1;">
-      <div class="sec">🌱 Energy Efficient Mortgage</div>
-      <div class="g3" style="gap:16px;align-items:start;">
-        <div>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-bottom:10px;"><input type="checkbox" id="eemToggle" onchange="liveDP()" style="accent-color:#15803d;"> Buying/upgrading an energy-efficient home (EEM eligible)</label>
-          <div class="f"><label class="lb">Est. Monthly Utility Savings ($)</label><div class="p"><span>$</span><input class="inp" id="utilSavingsMo" type="number" placeholder="0" oninput="liveDP()"></div></div>
-        </div>
-        <div style="grid-column:span 2;">
-          <p class="hint" style="margin-top:0;">FHA and VA Energy Efficient Mortgage programs let lenders recognize utility savings by stretching your qualifying DTI ratio by 2 points, and Fannie Mae HomeStyle Energy / Freddie Mac GreenCHOICE let you finance efficiency upgrades into the loan. This can increase how much home you qualify for. (Note: federal residential energy tax credits — Sections 25C/25D — expired for property placed in service after 2025 and are not modeled here.)</p>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -523,8 +505,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>
@@ -561,10 +543,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
-// ── GA4 Event Tracking ────────────────────────────────────────
-function gaEvent(action, params){
-  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
-}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -627,21 +605,11 @@ let _result = null;
 
 function calc(){
   const annInc=num('ai')+num('ci2'), moInc=annInc/12+num('oi');
-  const moDebtsRaw=num('car')+num('sl')+num('cc')+num('cs')+num('od');
+  const moDebts=num('car')+num('sl')+num('cc')+num('cs')+num('od');
   const dp=num('dp'), rate=num('ir')/100, term=parseInt($('lt').value)||30;
   const txRate=num('tr2')/100, insAnn=num('ins'), moHOA=num('hoa');
   const pgm=$('loanPgm').value;
-
-  // Green / EEM — FHA & VA Energy Efficient Mortgage programs recognize
-  // utility savings by stretching qualifying DTI by 2 points; utility
-  // savings also directly free up budget the way paying down debt would.
-  const eemOn = $('eemToggle')?.checked;
-  const utilSavingsMo = num('utilSavingsMo');
-  const moDebts = Math.max(0, moDebtsRaw - utilSavingsMo);
-  const dtiBase=PGM_DTI[pgm];
-  const dti = eemOn
-    ? {front: dtiBase.front!=null ? dtiBase.front+0.02 : null, back: dtiBase.back+0.02}
-    : dtiBase;
+  const dti=PGM_DTI[pgm];
 
   if(!annInc||!rate){alert('Please enter your income and interest rate.');return;}
   const moRate=rate/12, n=term*12, moIns=insAnn/12;
@@ -721,29 +689,7 @@ function calc(){
   const moderate=maxP; // as calculated
   const stretch=pgm==='conv'?solveAtDTI(0.50,0.35):pgm==='fha'?solveAtDTI(0.43,0.31):solveAtDTI(0.41,null);
 
-  // Green boost — how much more home the EEM stretch + utility savings unlock
-  function maxPriceFor(dtiObj, debts){
-    const fBudget=dtiObj.front!=null?moInc*dtiObj.front-moIns-moHOA:Infinity;
-    const bBudget=moInc*dtiObj.back-debts-moIns-moHOA;
-    const mF=dtiObj.front!=null?solveMax(fBudget):Infinity;
-    const mB=solveMax(bBudget);
-    return Math.max(0,Math.min(mF,mB));
-  }
-  const standardMaxP = maxPriceFor(dtiBase, moDebtsRaw);
-  const greenBoost = Math.max(0, maxP-standardMaxP);
-
-  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse,eemOn,utilSavingsMo,standardMaxP,greenBoost};
-
-  // ── GA4: track every calculation, and a richer event when EEM/utility savings are used
-  gaEvent('calculate', {tool:'affordability'});
-  if(eemOn || utilSavingsMo>0){
-    gaEvent('green_calc', {
-      tool:'affordability',
-      eem_used: !!eemOn,
-      utility_savings_mo: utilSavingsMo,
-      green_boost: Math.round(greenBoost),
-    });
-  }
+  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse};
 
   // ── KPI Cards ───────────────────────────────────────────────────
   const loanSub = pgm==='fha' ? `+${fmt(loan*fhaUpfront)} upfront MIP`
@@ -760,22 +706,6 @@ function calc(){
     <div class="ml">${c.l}</div>
     <div class="ms">${c.s}</div>
   </div>`).join('');
-
-  // ── Green Boost callout ─────────────────────────────────────────
-  let greenEl=$('greenBoostDiv');
-  if(!greenEl){
-    const sc=$('summaryCards'); if(sc){ const d=document.createElement('div'); d.id='greenBoostDiv'; sc.parentNode.insertBefore(d,sc.nextSibling); greenEl=d; }
-  }
-  if(greenEl){
-    if(eemOn||utilSavingsMo>0){
-      greenEl.innerHTML=`<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:14px 18px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div><span style="font-weight:700;color:#15803d;">🌱 Green Boost</span> <span style="font-size:12px;color:#64748b;">— Energy Efficient Mortgage stretch + utility savings vs. standard qualification</span></div>
-        <div style="font-size:16px;font-weight:800;color:#15803d;">+${fmt(greenBoost)} home price</div>
-      </div>`;
-    } else {
-      greenEl.innerHTML='';
-    }
-  }
 
   // ── Price Ranges ─────────────────────────────────────────────────
   const ranges=[
@@ -926,7 +856,6 @@ function exportXLS(){
 
 // ── Demo & Reset ────────────────────────────────────────────────
 function loadDemo(){
-  gaEvent('demo_loaded', {tool:'affordability'});
   // Charlotte NC couple: dual income $130k, moderate debt
   set('ai','88000');set('ci2','42000');set('oi','0');
   set('car','480');set('sl','320');set('cc','150');set('cs','0');set('od','0');
@@ -954,7 +883,6 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
-  gaEvent('deal_saved', {tool:'affordability'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}
@@ -991,11 +919,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>

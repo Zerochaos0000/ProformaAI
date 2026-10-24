@@ -9,7 +9,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mortgage Payoff Calculator — Early Payoff Savings | REProforma</title>
 <meta name="description" content="Free mortgage payoff calculator. See how extra payments accelerate your payoff date and reduce total interest paid. Compare payoff scenarios side by side.">
 <link rel="canonical" href="https://reproforma.com/index-mortgage-payoff">
@@ -46,8 +46,8 @@ a{text-decoration:none;color:inherit;}
 .nav-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
 .nav-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 @media(max-width:860px){.g3{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
 .card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
@@ -57,7 +57,6 @@ a{text-decoration:none;color:inherit;}
 .f{margin-bottom:10px;}
 .lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;}
-select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
 .s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
@@ -169,7 +168,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -216,7 +215,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
-  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -268,12 +266,9 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Case Studies</div>
-<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Our Approach</div>
-<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -292,6 +287,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
+    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -350,13 +346,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
       <div class="f"><label class="lb">Extra Annual Payment ($) <span style="font-weight:400;text-transform:none;font-size:10px;">e.g. year-end bonus</span></label><div class="p"><span>$</span><input class="inp" id="ea" type="number" placeholder="0"></div></div>
       <div class="f"><label class="lb">One-Time Lump Sum ($)</label><div class="p"><span>$</span><input class="inp" id="ls" type="number" placeholder="0"></div></div>
       <div class="f"><label class="lb">Apply Lump Sum in Month #</label><input class="inp" id="lm" type="number" placeholder="1" value="1"></div>
-      <!-- Green utility savings redirect -->
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-top:12px;">
-        <p style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">🌱 Redirect Green Savings</p>
-        <div class="f" style="margin-bottom:6px;"><label class="lb">Monthly Utility Savings from Efficiency ($)</label><div class="p"><span>$</span><input class="inp" id="greenUtilSavings" type="number" placeholder="0" oninput="livePrev()"></div></div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="redirectGreenSavings" onchange="livePrev()" style="accent-color:#15803d;"> Redirect this toward extra principal</label>
-        <p style="font-size:10.5px;color:#64748b;margin-top:6px;line-height:1.5;">If an efficiency upgrade lowers your utility bill, applying that same amount as extra principal each month can meaningfully shorten your payoff — without changing your budget.</p>
-      </div>
       <!-- Biweekly option -->
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-top:12px;">
         <p style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">📅 Biweekly Payment Simulation</p>
@@ -498,8 +487,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>
@@ -536,10 +525,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <script>
 const $=id=>document.getElementById(id);
-// ── GA4 Event Tracking ────────────────────────────────────────
-function gaEvent(action, params){
-  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
-}
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -598,8 +583,7 @@ function livePrev(){
 function calc(){
   const la=num('la'), bal=num('bal')||la, rate=num('ir')/100;
   const term=parseInt($('lt').value)||30, mp=num('mp');
-  const greenSavings=$('redirectGreenSavings')?.checked?num('greenUtilSavings'):0;
-  const em=num('em')+greenSavings, ea=num('ea'), ls=num('ls'), lm=Math.max(1,num('lm')||1);
+  const em=num('em'), ea=num('ea'), ls=num('ls'), lm=Math.max(1,num('lm')||1);
   const bw=$("biweekly")?.checked;
   if(!la||!rate){alert('Please enter loan amount and interest rate.');return;}
   const remTerm=term*12-mp;
@@ -629,22 +613,10 @@ function calc(){
 
   $('accelStats').innerHTML=
     sr('Monthly Payment',fmt(_accel.std+em),'#15803d')+
-    (greenSavings>0?sr('  incl. 🌱 Green Savings Redirect',fmt(greenSavings),'#15803d'):'')+
     sr('Payoff In',aY+'y '+aM+'m','#15803d')+
     sr('Payoff Date',payoffDate(_accel.months),'#15803d')+
     sr('Total Interest',fmt(_accel.totInt),'#15803d')+
     sr('Total Paid',fmt(_accel.totPaid));
-
-  // ── GA4: track every calculation, and a richer event when the green savings redirect is used
-  gaEvent('calculate', {tool:'mortgage_payoff'});
-  if(greenSavings>0){
-    gaEvent('green_calc', {
-      tool:'mortgage_payoff',
-      green_savings_redirected: greenSavings,
-      interest_saved: Math.round(iSaved),
-      months_saved: savedMo,
-    });
-  }
 
   const hasSav=savedMo>0||iSaved>100;
   $('banner').innerHTML=hasSav
@@ -777,7 +749,6 @@ function exportXLS(){
 
 // Demo: $380k loan, 30yr at 6.75%, 24 months paid, $300/mo extra
 function loadDemo(){
-  gaEvent('demo_loaded', {tool:'mortgage_payoff'});
   set('la','380000');set('bal','');set('ir','6.75');$('lt').value='30';
   set('mp','24');set('em','300');set('ea','2000');set('ls','0');set('lm','1');
   livePrev(); calc();
@@ -888,7 +859,6 @@ function saveDeal(){
 function confirmSave(){
   var name=document.getElementById('dealName')?.value||'Untitled Deal';
   var address=document.getElementById('dealAddress')?.value||'';
-  gaEvent('deal_saved', {tool:'mortgage_payoff'});
   try{
     var deals=[];
     try{var raw=localStorage.getItem('reproforma_deals');if(raw)deals=JSON.parse(raw);}catch(e){}
@@ -924,11 +894,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>

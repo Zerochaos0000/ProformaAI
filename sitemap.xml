@@ -64,6 +64,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Checklists -->
+  <url>
+    <loc>https://reproforma.com/land-development-checklist</loc>
+    <lastmod>2026-10-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Case Studies & Impact (new) -->
   <url>
     <loc>https://reproforma.com/case-study-nnn-retail</loc>

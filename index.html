@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none;}
 .ddi:hover{background:var(--blue-bg);color:var(--blue);}
 .ddi.cur{background:var(--blue-bg);color:var(--blue);font-weight:600;}
 .ddsep{height:1px;background:var(--border);margin:4px 0;}
-.mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:12px;margin:-12px;}
+.mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--ink);padding:4px;}
 
 /* ── BUTTONS ── */
 .btn-white{background:var(--blue);color:white;font-family:var(--sans);font-weight:700;font-size:15px;
@@ -324,9 +324,8 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
 .erow{display:flex;margin-top:16px;}
 .ei{flex:1;padding:9px 12px;border-radius:8px 0 0 8px;
   border:1px solid rgba(255,255,255,.12);border-right:none;
-  background:rgba(255,255,255,.06);font-size:16px;color:white;outline:none;
+  background:rgba(255,255,255,.06);font-size:13px;color:white;outline:none;
   min-width:0;font-family:var(--sans);}
-@media(min-width:641px){.ei{font-size:13px;}}
 .ei::placeholder{color:rgba(255,255,255,.25);}
 .eb{background:var(--blue);color:white;border:none;padding:9px 14px;
   border-radius:0 8px 8px 0;font-size:13px;font-weight:600;cursor:pointer;}
@@ -582,12 +581,9 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <a class="ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
           <a class="ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
           <a class="ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <a class="ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="ddsep"></div>
-          <div class="dds">Case Studies</div>
-          <a class="ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
-          <div class="ddsep"></div>
-          <div class="dds">Our Approach</div>
-          <a class="ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="nl">About</a>
@@ -606,6 +602,8 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <a href="index-affordability" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏠 Affordability</a>
     <a href="index-rentvsbuy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">📅 Mortgage Payoff</a>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Checklists</div>
+    <a href="land-development-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--blue);font-weight:700;">🧩 Land Development Checklist</a>
     <a href="about" style="display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;background:var(--blue);border-radius:8px;">Let's talk</a>
   </div>
 </nav>
@@ -692,8 +690,8 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
 <!-- TICKER -->
 <div class="ticker">
   <div class="ticker-track">
-    <span class="ti">IRR Calculator</span><span class="ti">DSCR Analysis</span><span class="ti">Sensitivity Tables</span><span class="ti">Excel Export</span><span class="ti">Cap Rate Benchmarks</span><span class="ti">Debt Yield</span><span class="ti">Equity Multiple</span><span class="ti">NNN Lease Analysis</span><span class="ti">Home Affordability</span><span class="ti">Lot Absorption</span><span class="ti">Breakeven Occupancy</span>
-    <span class="ti">IRR Calculator</span><span class="ti">DSCR Analysis</span><span class="ti">Sensitivity Tables</span><span class="ti">Excel Export</span><span class="ti">Cap Rate Benchmarks</span><span class="ti">Debt Yield</span><span class="ti">Equity Multiple</span><span class="ti">NNN Lease Analysis</span><span class="ti">Home Affordability</span><span class="ti">Lot Absorption</span><span class="ti">Breakeven Occupancy</span>
+    <span class="ti">IRR Calculator</span><span class="ti">DSCR Analysis</span><span class="ti">Sensitivity Tables</span><span class="ti">Excel Export</span><span class="ti">Cap Rate Benchmarks</span><span class="ti">Debt Yield</span><span class="ti">Equity Multiple</span><span class="ti">NNN Lease Analysis</span><span class="ti">Home Affordability</span><span class="ti">Lot Absorption</span><span class="ti">Breakeven Occupancy</span><span class="ti">CBRE 2026 Data</span>
+    <span class="ti">IRR Calculator</span><span class="ti">DSCR Analysis</span><span class="ti">Sensitivity Tables</span><span class="ti">Excel Export</span><span class="ti">Cap Rate Benchmarks</span><span class="ti">Debt Yield</span><span class="ti">Equity Multiple</span><span class="ti">NNN Lease Analysis</span><span class="ti">Home Affordability</span><span class="ti">Lot Absorption</span><span class="ti">Breakeven Occupancy</span><span class="ti">CBRE 2026 Data</span>
   </div>
 </div>
 
@@ -932,18 +930,18 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <div class="tgrid">
       <div class="tc2 fu">
         <div class="tc2-stars">★★★★★</div>
-        <p class="tc2-q">I have been using RE Proforma for my financial projections and have found it to be an outstanding tool. The program is very user-friendly, allowing me to quickly generate accurate projections needed for banking and funding requirements. Its efficiency and ease of operation have made a significant difference in my workflow.I highly recommend RE Proforma to anyone looking for a reliable and straightforward financial modeling solution.</p>
-        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#2563eb,#60a5fa);">FW</div><div><div class="tc2-name">Fred J Wigley</div><div class="tc2-role">Commercial Real Estate Investor - Oklahoma</div></div></div>
+        <p class="tc2-q">Same output as 2 hours of Excel — IRR, DSCR, sensitivity tables — in under 10 minutes. Excel export goes straight to our lender.</p>
+        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#2563eb,#60a5fa);">MR</div><div><div class="tc2-name">Marcus R.</div><div class="tc2-role">Multifamily Syndicator · Atlanta</div></div></div>
       </div>
       <div class="tc2 fu d1">
         <div class="tc2-stars">★★★★★</div>
         <p class="tc2-q">RE Proforma runs entirely in your browser, so your data never leaves your computer. Analyze real estate deals in seconds instead of spending hours building Excel spreadsheets, and export your results to Excel or PDF whenever you need to share or refine the model.</p>
-        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">AJ</div><div><div class="tc2-name">Ajay Jasti</div><div class="tc2-role">Coldwell Banker Realty - New Jersey</div></div></div>
+        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">JL</div><div><div class="tc2-name">Ajay Jasti</div><div class="tc2-role">Coldwell Banker Realty · New Jersey</div></div></div>
       </div>
       <div class="tc2 fu d2">
         <div class="tc2-stars">★★★★★</div>
-        <p class="tc2-q">To be brutally honest, without even reviewing it, I was “blown away”, you took the initiative to create this and were kind enough to share it with me. In over 35 years of teaching, I have never had anything this amazing happen, so right off the bat, I am beyond impressed.</p>
-        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#059669,#34d399);">DW</div><div><div class="tc2-name">Dr. David Wilk</div><div class="tc2-role">Associate Professor of Finance - Temple University</div></div></div>
+        <p class="tc2-q">ChatGPT gave me wrong IRR numbers. REProforma gets the math right and gives me a real Excel file I can actually use.</p>
+        <div class="tc2-a"><div class="tc2-av" style="background:linear-gradient(135deg,#059669,#34d399);">DS</div><div><div class="tc2-name">David S.</div><div class="tc2-role">Land Developer · Charlotte</div></div></div>
       </div>
     </div>
   </div>
@@ -956,13 +954,13 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
       <div><div class="sec-lbl">Guides</div><h2 class="sec-h">Learn the fundamentals</h2></div>
       <a href="how-to-underwrite-multifamily" style="font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap;">All guides →</a>
     </div>
-    <div class="ggrid fu d1">
+    <div class="ggrid fu d1" style="grid-template-columns:repeat(4,1fr);">
       <a href="how-to-underwrite-multifamily" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Multifamily</div><div class="gc-t">How to Underwrite a Multifamily Acquisition in 2025</div></div><div class="gc-bot"><span class="gc-meta">8 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
       <a href="how-to-analyze-commercial-retail" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Commercial</div><div class="gc-t">NNN vs. NN vs. Gross Leases: Complete Analysis Guide</div></div><div class="gc-bot"><span class="gc-meta">7 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
       <a href="land-development-proforma-guide" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Land Development</div><div class="gc-t">Land Development Proforma: The Complete 2025 Guide</div></div><div class="gc-bot"><span class="gc-meta">9 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
-      <a href="case-study-nnn-retail" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Case Study</div><div class="gc-t">Underwriting a Single-Tenant NNN Retail Acquisition</div></div><div class="gc-bot"><span class="gc-meta">6 min · Aug 2026</span><span class="gc-link">Read →</span></div></a>
-      <a href="green-impact" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Our Approach</div><div class="gc-t">Green &amp; Community Impact</div></div><div class="gc-bot"><span class="gc-meta">5 min · Aug 2026</span><span class="gc-link">Read →</span></div></a>
+      <a href="land-development-checklist" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Checklist</div><div class="gc-t">🧩 Land Development Checklist — Interactive &amp; Trackable</div></div><div class="gc-bot"><span class="gc-meta">Autosaves · 2026</span><span class="gc-link">Open →</span></div></a>
     </div>
+    <style>@media(max-width:960px){.ggrid[style]{grid-template-columns:1fr 1fr!important;}}@media(max-width:640px){.ggrid[style]{grid-template-columns:1fr!important;}}</style>
   </div>
 </section>
 
@@ -1008,8 +1006,8 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>

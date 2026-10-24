@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://reproforma.com/index-multifamily">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Multifamily Acquisition Proforma Calculator | REProforma</title>
 <meta name="description" content="Free multifamily acquisition proforma calculator. Model rent roll, NOI, DSCR, levered IRR, and 10-year cash flows for apartment deals. 2026 cap rate benchmarks included.">
 <meta property="og:title" content="Multifamily Acquisition Proforma Calculator | REProforma">
@@ -47,14 +47,10 @@ a{text-decoration:none;color:inherit;}
 .dd-div{height:1px;background:#f1f5f9;margin:4px 16px;}
 /* ── Layout ── */
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px;}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
 .g8{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;}
-.inputs-col4{columns:4;column-gap:14px;}
-.inputs-col4>.card{break-inside:avoid;margin-bottom:14px;}
-@media(max-width:1024px){.inputs-col4{columns:2!important;}}
-@media(max-width:640px){.inputs-col4{columns:1!important;}.inp{font-size:16px!important;}.leed-grid{grid-template-columns:1fr!important;}}
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr);}.g8{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:700px){.g2,.g3,.g4,.g8{grid-template-columns:1fr;}}
 /* ── Cards ── */
@@ -63,8 +59,7 @@ a{text-decoration:none;color:inherit;}
 /* ── Form ── */
 .f{margin-bottom:10px;}
 .lbl{font-size:10px;font-weight:700;color:#64748b;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:3px;}
-.inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;transition:border-color .15s;}
-select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;line-height:normal;}
+.inp{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;transition:border-color .15s;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .inp-p{position:relative;}.inp-p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-p .inp{padding-left:18px;}
 .inp-s{position:relative;}.inp-s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-s .inp{padding-right:24px;}
@@ -218,7 +213,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
-.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:12px;margin:-12px;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
 
 /* FOOTER */
 .repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
@@ -265,7 +260,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   .repro-mob-btn{display:flex;}
   .repro-ft-grid{grid-template-columns:1fr;}
   .repro-other-grid{grid-template-columns:1fr 1fr;}
-  .inp{font-size:16px!important;}
 }
 @media(max-width:900px){
   .repro-ft-grid{grid-template-columns:1fr 1fr;}
@@ -317,12 +311,9 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
 <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
 <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
           <div class="repro-sep"></div>
-          <div class="repro-dds">Case Studies</div>
-<a class="repro-ddi" href="case-study-nnn-retail">🏬 Single-Tenant NNN Retail</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Our Approach</div>
-<a class="repro-ddi" href="green-impact">🌱 Green &amp; Community Impact</a>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -341,6 +332,7 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
     <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
+    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -380,8 +372,9 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 
 <!-- ══ INPUTS ══ -->
 <div id="tab-inputs" class="tab-panel active">
-  <div class="inputs-col4">
+  <div class="g4">
 
+    <!-- Unit Mix -->
     <div class="card">
       <p class="sec">🏠 Unit Mix &amp; Rents</p>
       <div id="unitMixLive" style="background:#eff6ff;border-radius:7px;padding:10px;margin-bottom:12px;font-size:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
@@ -422,6 +415,35 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
       <div class="f"><label class="lbl">Property Name / Address</label><input class="inp" id="propName" type="text" placeholder="e.g. Riverside Apartments – Austin, TX"></div>
       <div class="f"><label class="lbl">Other Income ($/yr) <span style="font-weight:400;text-transform:none;font-size:9px;">parking, laundry, storage</span></label><div class="inp-p"><span>$</span><input class="inp" id="otherIncome" type="number" placeholder="0"></div></div>
     </div>
+
+    <!-- Income, Vacancy & Hold -->
+    <div class="card">
+      <p class="sec">💰 Income &amp; Hold Assumptions</p>
+      <div class="f"><label class="lbl">Vacancy Rate (%)</label><div class="inp-s"><input class="inp" id="vacancyRate" type="number" step="0.5" placeholder="5.0"><span>%</span></div><p class="hint">5–7% stabilized · 10–15% value-add</p></div>
+      <div class="f"><label class="lbl">Annual Rent Growth (%)</label><div class="inp-s"><input class="inp" id="rentGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">Yardi Matrix 2025 forecast: 2.4% A/B, 1.7% C</p></div>
+      <div class="f"><label class="lbl">Annual Expense Growth (%)</label><div class="inp-s"><input class="inp" id="expGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">2025: insurance &amp; taxes driving costs up</p></div>
+      <div class="f"><label class="lbl">Hold Period (Years)</label><input class="inp" id="holdPeriod" type="number" placeholder="5"></div>
+      <div class="f"><label class="lbl">Exit Cap Rate (%)</label><div class="inp-s"><input class="inp" id="exitCap" type="number" step="0.25" placeholder="5.50"><span>%</span></div><p class="hint">Usually 25–50 bps above going-in</p></div>
+      <div class="f"><label class="lbl">Selling Costs at Exit (%)</label><div class="inp-s"><input class="inp" id="sellCosts" type="number" step="0.25" placeholder="2.0"><span>%</span></div></div>
+      <div class="f"><label class="lbl">Discount Rate (NPV) (%)</label><div class="inp-s"><input class="inp" id="discRate" type="number" step="0.25" placeholder="7.0"><span>%</span></div></div>
+      <div class="f"><label class="lbl">Target IRR (%)</label><div class="inp-s"><input class="inp" id="targetIRR" type="number" step="0.5" placeholder="15.0"><span>%</span></div><p class="hint">Value-add: 12–18% · Core: 8–12%</p></div>
+    </div>
+
+    <!-- Operating Expenses -->
+    <div class="card">
+      <p class="sec">📋 Operating Expenses ($/yr)</p>
+      <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Total annual amounts. Per-unit benchmarks shown in results. Target OER: 40–55% of EGI.</p>
+      <div class="f"><label class="lbl">Property Taxes</label><div class="inp-p"><span>$</span><input class="inp" id="propertyTaxes" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Insurance</label><div class="inp-p"><span>$</span><input class="inp" id="insurance" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Utilities (Common Area)</label><div class="inp-p"><span>$</span><input class="inp" id="utilities" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Repairs &amp; Maintenance</label><div class="inp-p"><span>$</span><input class="inp" id="maintenance" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Property Management</label><div class="inp-p"><span>$</span><input class="inp" id="management" type="number" placeholder="0"></div><p class="hint">Or use 6–10% of EGI as guideline</p></div>
+      <div class="f"><label class="lbl">Payroll / Staff</label><div class="inp-p"><span>$</span><input class="inp" id="staff" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Supplies / Marketing</label><div class="inp-p"><span>$</span><input class="inp" id="supplies" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl">Reserves &amp; Misc</label><div class="inp-p"><span>$</span><input class="inp" id="misc" type="number" placeholder="0"></div><p class="hint">~$250–500/unit/yr for older properties</p></div>
+    </div>
+
+    <!-- Acquisition & Financing -->
     <div class="card">
       <p class="sec">🏦 Acquisition &amp; Financing</p>
       <div class="f"><label class="lbl">Purchase Price ($)</label><div class="inp-p"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="0"></div></div>
@@ -444,29 +466,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
         <div class="lpv-row"><span>Loan Constant</span><span id="loanConstDisp">—</span></div>
       </div>
     </div>
-    <div class="card">
-      <p class="sec">💰 Income &amp; Hold Assumptions</p>
-      <div class="f"><label class="lbl">Vacancy Rate (%)</label><div class="inp-s"><input class="inp" id="vacancyRate" type="number" step="0.5" placeholder="5.0"><span>%</span></div><p class="hint">5–7% stabilized · 10–15% value-add</p></div>
-      <div class="f"><label class="lbl">Annual Rent Growth (%)</label><div class="inp-s"><input class="inp" id="rentGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">Yardi Matrix 2025 forecast: 2.4% A/B, 1.7% C</p></div>
-      <div class="f"><label class="lbl">Annual Expense Growth (%)</label><div class="inp-s"><input class="inp" id="expGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">2025: insurance &amp; taxes driving costs up</p></div>
-      <div class="f"><label class="lbl">Hold Period (Years)</label><input class="inp" id="holdPeriod" type="number" placeholder="5"></div>
-      <div class="f"><label class="lbl">Exit Cap Rate (%)</label><div class="inp-s"><input class="inp" id="exitCap" type="number" step="0.25" placeholder="5.50"><span>%</span></div><p class="hint">Usually 25–50 bps above going-in</p></div>
-      <div class="f"><label class="lbl">Selling Costs at Exit (%)</label><div class="inp-s"><input class="inp" id="sellCosts" type="number" step="0.25" placeholder="2.0"><span>%</span></div></div>
-      <div class="f"><label class="lbl">Discount Rate (NPV) (%)</label><div class="inp-s"><input class="inp" id="discRate" type="number" step="0.25" placeholder="7.0"><span>%</span></div></div>
-      <div class="f"><label class="lbl">Target IRR (%)</label><div class="inp-s"><input class="inp" id="targetIRR" type="number" step="0.5" placeholder="15.0"><span>%</span></div><p class="hint">Value-add: 12–18% · Core: 8–12%</p></div>
-    </div>
-    <div class="card">
-      <p class="sec">📋 Operating Expenses ($/yr)</p>
-      <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Total annual amounts. Per-unit benchmarks shown in results. Target OER: 40–55% of EGI.</p>
-      <div class="f"><label class="lbl">Property Taxes</label><div class="inp-p"><span>$</span><input class="inp" id="propertyTaxes" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Insurance</label><div class="inp-p"><span>$</span><input class="inp" id="insurance" type="number" placeholder="0" oninput="applyClimateRisk()"></div></div>
-      <div class="f"><label class="lbl">Utilities (Common Area)</label><div class="inp-p"><span>$</span><input class="inp" id="utilities" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Repairs &amp; Maintenance</label><div class="inp-p"><span>$</span><input class="inp" id="maintenance" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Property Management</label><div class="inp-p"><span>$</span><input class="inp" id="management" type="number" placeholder="0"></div><p class="hint">Or use 6–10% of EGI as guideline</p></div>
-      <div class="f"><label class="lbl">Payroll / Staff</label><div class="inp-p"><span>$</span><input class="inp" id="staff" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Supplies / Marketing</label><div class="inp-p"><span>$</span><input class="inp" id="supplies" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Reserves &amp; Misc</label><div class="inp-p"><span>$</span><input class="inp" id="misc" type="number" placeholder="0"></div><p class="hint">~$250–500/unit/yr for older properties</p></div>
-    </div>
+
+    <!-- Value-Add Renovation Program -->
     <div class="card">
       <p class="sec">🔨 Value-Add Renovation Program</p>
       <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Optional. Leave Units to Renovate at 0 for a stabilized/no-renovation deal.</p>
@@ -479,59 +480,11 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
         <div class="f"><label class="lbl">Rent Premium ($/mo/unit)</label><div class="inp-p"><span>$</span><input class="inp" id="renoPremium" type="number" placeholder="150"></div></div>
       </div>
       <p class="hint">Typical value-add: $8k–15k/unit for a light interior renovation (flooring, counters, fixtures, appliances), targeting $100–250/mo premium. Renovation cost is spent as cash flow during the years the work happens — not added to Day-1 equity.</p>
+      <div style="margin-top:14px;text-align:center;">
+        <button class="btn-p" onclick="calculate()" style="padding:12px 36px;font-size:14px;width:100%;">Calculate Proforma →</button>
+      </div>
     </div>
-    <div class="card">
-      <p class="sec">🌱 Green &amp; ESG</p>
-      <div class="f"><label class="lbl">Green Certification</label>
-        <select class="inp" id="greenCert" onchange="estimateUtilSavings()">
-          <option value="none">None</option>
-          <option value="energystar">Energy Star</option>
-          <option value="leed_certified">LEED Certified (40–49 pts)</option>
-          <option value="leed_silver">LEED Silver (50–59 pts)</option>
-          <option value="leed_gold">LEED Gold (60–79 pts)</option>
-          <option value="leed_platinum">LEED Platinum (80+ pts)</option>
-          <option value="ngbs">NGBS Green</option>
-        </select></div>
-      <details style="margin-bottom:10px;border:1px solid #d1fae5;border-radius:8px;padding:7px 9px;background:#f8fffb;">
-        <summary style="cursor:pointer;font-size:11px;font-weight:600;color:#15803d;">🔍 Estimate my LEED points</summary>
-        <div class="leed-grid" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-          <div><label style="font-size:9.5px;color:#64748b;">Integrative Process (0–1)</label><input class="inp" id="leedIP" type="number" min="0" max="1" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Location &amp; Transport (0–16)</label><input class="inp" id="leedLT" type="number" min="0" max="16" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Sustainable Sites (0–10)</label><input class="inp" id="leedSS" type="number" min="0" max="10" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Water Efficiency (0–11)</label><input class="inp" id="leedWE" type="number" min="0" max="11" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Energy &amp; Atmosphere (0–33)</label><input class="inp" id="leedEA" type="number" min="0" max="33" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Materials &amp; Resources (0–13)</label><input class="inp" id="leedMR" type="number" min="0" max="13" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Indoor Env. Quality (0–16)</label><input class="inp" id="leedIEQ" type="number" min="0" max="16" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Innovation (0–6)</label><input class="inp" id="leedIN" type="number" min="0" max="6" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-          <div><label style="font-size:9.5px;color:#64748b;">Regional Priority (0–4)</label><input class="inp" id="leedRP" type="number" min="0" max="4" placeholder="0" oninput="updateLeedEstimate()" style="padding:4px 6px;font-size:11px;"></div>
-        </div>
-        <div id="leedEstimateResult" style="margin-top:8px;font-size:12px;text-align:center;padding:6px;background:white;border-radius:6px;">0/110 points</div>
-        <button type="button" onclick="applyLeedLevel()" style="margin-top:6px;width:100%;background:#15803d;color:white;border:none;border-radius:6px;padding:6px;font-size:11px;font-weight:600;cursor:pointer;">Apply This Level to Green Certification</button>
-        <p style="font-size:9.5px;color:#94a3b8;margin-top:6px;line-height:1.4;">Based on USGBC LEED BD+C v4.1 category structure (110 possible points). Simplified estimate, not an official LEED score. <a href="https://www.usgbc.org/leed-tools/scorecard" target="_blank" style="color:#15803d;">Full scorecard →</a></p>
-      </details>
-      <div class="f"><label class="lbl">Current Annual Utility Cost ($)</label><div class="inp-p"><span>$</span><input class="inp" id="utilCostBaseline" type="number" placeholder="e.g. 15,000" oninput="estimateUtilSavings()"></div></div>
-      <button type="button" onclick="estimateUtilSavings()" style="width:100%;background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;border-radius:6px;padding:6px;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:6px;">🌱 Estimate Savings from Certification</button>
-      <div id="utilEstimateNote" style="font-size:10px;color:#94a3b8;margin:-2px 0 8px;line-height:1.4;"></div>
-      <div class="f"><label class="lbl">Est. Annual Utility Savings ($)</label><div class="inp-p"><span>$</span><input class="inp" id="utilSavingsAnnual" type="number" placeholder="0"></div></div>
-      <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;margin-bottom:8px;"><input type="checkbox" id="greenFinancing" style="accent-color:#15803d;"> Eligible for Green Financing (Fannie Mae / Freddie Mac)</label>
-      <div class="f"><label class="lbl">Rate Discount (%)</label><div class="inp-s"><input class="inp" id="greenRateDiscount" type="number" step="0.05" placeholder="0.25"><span>%</span></div></div>
-      <p class="hint">Freddie Mac Green Advantage and Fannie Mae Green Financing offer lower rates and higher loan proceeds for multifamily properties that cut energy/water use 15%+ or hold a green certification — this is the program these agency loans were actually built for.</p>
-    </div>
-    <div class="card">
-      <p class="sec">🌊 Climate &amp; Insurance Risk</p>
-      <div class="f"><label class="lbl">Climate/Insurance Risk Tier</label>
-        <select class="inp" id="climateRiskTier" onchange="applyClimateRisk()">
-          <option value="low">Low</option>
-          <option value="moderate">Moderate</option>
-          <option value="high">High</option>
-          <option value="veryhigh">Very High</option>
-        </select></div>
-      <div id="climateRiskNote" style="font-size:10.5px;color:#94a3b8;line-height:1.5;margin-bottom:8px;"></div>
-      <p class="hint">GAO (Feb 2026) found premiums 58% higher in high vs. medium wind-risk areas; CRE insurance is up 150%+ since 2017 in climate-exposed markets. Look up your property's actual risk free at <a href="https://firststreet.org/risk-factor" target="_blank">firststreet.org</a>, then select the closest tier — applied on top of your entered Insurance cost at calculation time.</p>
-    </div>
-  </div><!-- /inputs-col4 -->
-
-  <button class="btn-p" onclick="calculate()" style="padding:12px 36px;font-size:14px;width:100%;margin-top:14px;">Calculate Proforma →</button>
+  </div><!-- /g4 -->
 </div><!-- /inputs -->
 
 <!-- ══ RESULTS ══ -->
@@ -544,9 +497,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
   <div class="g2" style="margin-bottom:16px;">
     <div class="card"><p class="sec">💧 Year 1 Cash Flow Waterfall</p><div id="waterfallDiv"></div></div>
     <div class="card"><p class="sec">🎯 Deal Quality Scorecard</p><div id="scorecard"></div></div>
-  </div>
-  <div class="g2" style="margin-bottom:16px;">
-    <div class="card"><p class="sec">🌱 Green &amp; ESG Impact</p><div id="greenImpactDiv"></div></div>
   </div>
   <!-- Returns + Debt side by side -->
   <div class="g2" style="margin-bottom:16px;">
@@ -656,8 +606,8 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
-          <a href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a href="green-impact">Green &amp; Community Impact</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
         </div>
       </div>
       <div>
@@ -695,10 +645,6 @@ select.inp{appearance:none;-webkit-appearance:none;-moz-appearance:none;backgrou
 <script>
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
-// ── GA4 Event Tracking ────────────────────────────────────────
-function gaEvent(action, params){
-  try{ if(window.gtag) gtag('event', action, params||{}); }catch(e){}
-}
 const num = id => parseFloat($(id)?.value) || 0;
 const set = (id,v) => { if($(id)) $(id).value = v; };
 const fmt = v => (v==null||isNaN(v)||!isFinite(v)) ? '—' : '$'+Math.round(v).toLocaleString();
@@ -829,80 +775,6 @@ function liveCalc(){
 // ══════════════════════════════════════════════════════════════════════════════
 // MAIN CALCULATE
 // ══════════════════════════════════════════════════════════════════════════════
-// ── LEED point estimator ─────────────────────────────────────────────────
-function updateLeedEstimate(){
-  const cats=[['leedIP',1],['leedLT',16],['leedSS',10],['leedWE',11],['leedEA',33],['leedMR',13],['leedIEQ',16],['leedIN',6],['leedRP',4]];
-  let total=0,max=0;
-  cats.forEach(([id,m])=>{ const v=Math.min(m,Math.max(0,num(id)||0)); total+=v; max+=m; });
-  let level='Not Certified',color='#94a3b8';
-  if(total>=80){level='Platinum';color='#7c3aed';}
-  else if(total>=60){level='Gold';color='#b45309';}
-  else if(total>=50){level='Silver';color='#64748b';}
-  else if(total>=40){level='Certified';color='#15803d';}
-  const el=$('leedEstimateResult');
-  if(el) el.innerHTML=`<strong>${total}/${max} points</strong> — <span style="color:${color};font-weight:700;">${level}</span>`;
-  return {total,level};
-}
-function applyLeedLevel(){
-  const {level,total}=updateLeedEstimate();
-  const map={Platinum:'leed_platinum',Gold:'leed_gold',Silver:'leed_silver',Certified:'leed_certified'};
-  if(map[level] && $('greenCert')){
-    $('greenCert').value=map[level];
-    gaEvent('leed_estimate_applied', {tool:'multifamily', level, points: total});
-  }
-  else if(!map[level]){ alert('Points entered so far total below 40 — not enough for LEED Certified. Add more category points to apply a level.'); }
-}
-
-// ── Utility savings estimator — grounded in EPA/USGBC benchmark data ──────
-const UTIL_SAVINGS_PCT = {
-  none: 0,
-  energystar: 0.35,
-  leed_certified: 0.15,
-  leed_silver: 0.20,
-  leed_gold: 0.25,
-  leed_platinum: 0.30,
-  ngbs: 0.15,
-};
-const UTIL_SAVINGS_SOURCE = {
-  energystar: 'EPA ENERGY STAR verified average (35% less energy than peer buildings)',
-  leed_certified: 'USGBC-cited average — actual energy savings vary significantly by project',
-  leed_silver: 'USGBC-cited average — actual energy savings vary significantly by project',
-  leed_gold: 'USGBC-cited average — actual energy savings vary significantly by project',
-  leed_platinum: 'USGBC-cited average — actual energy savings vary significantly by project',
-  ngbs: 'Typical NGBS Green range',
-};
-function estimateUtilSavings(){
-  const cert=$('greenCert')?.value||'none';
-  const baseline=num('utilCostBaseline');
-  const pct=UTIL_SAVINGS_PCT[cert]||0;
-  const note=$('utilEstimateNote');
-  if(cert==='none'){ if(note) note.textContent='Select a certification above first.'; return; }
-  if(!baseline){ if(note) note.textContent='Enter your current annual utility cost above first.'; return; }
-  const suggested=Math.round(baseline*pct);
-  set('utilSavingsAnnual', suggested);
-  if(note) note.innerHTML=`Applied ${Math.round(pct*100)}% reduction to your ${fmt(baseline)} baseline = ${fmt(suggested)}/yr. Source: ${UTIL_SAVINGS_SOURCE[cert]}. You can still edit the number directly.`;
-}
-
-// ── Climate & Insurance Risk — informational only; adjustment applied at
-// calculate() time, doesn't mutate the base insurance field.
-const CLIMATE_RISK_MULT_DISPLAY = {low:1.0, moderate:1.15, high:1.58, veryhigh:2.0};
-const CLIMATE_RISK_SOURCE = {
-  low: 'No adjustment applied.',
-  moderate: '+15% modeled — elevated but not extreme exposure.',
-  high: '+58% modeled — GAO (Feb 2026): premiums in high wind-risk areas run 58% higher than medium-risk areas.',
-  veryhigh: '+100% modeled — reflects markets with compounding flood/wind/fire exposure per First Street CRE research.',
-};
-function applyClimateRisk(){
-  const tier=$('climateRiskTier')?.value||'low';
-  const baseline=num('insurance');
-  const note=$('climateRiskNote');
-  if(!note) return;
-  if(!baseline){ note.textContent='Enter an Insurance cost above to see the modeled adjustment.'; return; }
-  const mult=CLIMATE_RISK_MULT_DISPLAY[tier]||1;
-  const adjusted=baseline*mult;
-  note.innerHTML=`${CLIMATE_RISK_SOURCE[tier]}${tier!=='low'?` Modeled: ${fmt(baseline)} → ${fmt(adjusted)}/yr (applied automatically when you calculate).`:''}`;
-}
-
 function calculate(switchToResults=true){
   // Unit mix
   const s0=num('studioUnits'), rs=num('studioRent');
@@ -919,19 +791,10 @@ function calculate(switchToResults=true){
   const otherInc=num('otherIncome');
   const EGI0=GPR-vacancyLoss+otherInc;
 
-  // Climate & Insurance Risk — applies a modeled premium adjustment on top
-  // of the entered insurance cost, grounded in GAO (Feb 2026): premiums in
-  // high wind-risk areas run ~58% higher than medium-risk areas.
-  const climateRiskTier = $('climateRiskTier')?.value||'low';
-  const CLIMATE_RISK_MULT = {low:1.0, moderate:1.15, high:1.58, veryhigh:2.0};
-  const climateMult = CLIMATE_RISK_MULT[climateRiskTier]||1.0;
-  const insuranceBase = num('insurance');
-  const insuranceAdjusted = insuranceBase*climateMult;
-
   // Expenses
   const expItems={
     'Property Taxes':num('propertyTaxes'),
-    'Insurance':insuranceAdjusted,
+    'Insurance':num('insurance'),
     'Utilities':num('utilities'),
     'Repairs & Maintenance':num('maintenance'),
     'Property Management':num('management'),
@@ -964,16 +827,7 @@ function calculate(switchToResults=true){
   const reno1=renoForYear(1);
   const GPR1=GPR+reno1.incomeY;
   const EGI=EGI0+reno1.incomeY;
-
-  // Green / ESG — utility savings add to NOI; green financing lowers the
-  // effective rate used for debt service (Fannie Mae Green Financing /
-  // Freddie Mac Green Advantage).
-  const greenCert=$('greenCert')?.value||'none';
-  const utilSavings=num('utilSavingsAnnual');
-  const greenFinancing=$('greenFinancing')?.checked;
-  const greenDiscount=num('greenRateDiscount')||0;
-
-  const NOI=EGI-totalExp+utilSavings;
+  const NOI=EGI-totalExp;
 
   // Financing
   const price=num('purchasePrice'); if(!price) return;
@@ -985,9 +839,7 @@ function calculate(switchToResults=true){
   const capex=num('capexBudget');
   const closing=price*closingPct;
   const equityOut=price-loan+closing+capex;
-  const effRate=greenFinancing?Math.max(0,rate-greenDiscount):rate;
-
-  const ADS=annualDS(loan,effRate,amort);
+  const ADS=annualDS(loan,rate,amort);
   const loanConst=loan>0?ADS/loan*100:0;
   const levCF=NOI-ADS-reno1.capexY;
   const capRate=price>0?NOI/price*100:0;
@@ -1018,9 +870,9 @@ function calculate(switchToResults=true){
     const yGPR=GPR*g+renoY.incomeY, yVac=(GPR*g)*vacRate, yOther=otherInc;
     const yEGI=yGPR-yVac+yOther;
     const yExp=totalExp*eg;
-    const yNOI=yEGI-yExp+utilSavings;
+    const yNOI=yEGI-yExp;
     const yLevCF=yNOI-ADS-renoY.capexY;
-    const b0=loanBal(loan,effRate,amort,y-1), b1=loanBal(loan,effRate,amort,y);
+    const b0=loanBal(loan,rate,amort,y-1), b1=loanBal(loan,rate,amort,y);
     const prin=b0-b1, intPaid=ADS-prin;
     const dscr_y=ADS>0?yNOI/ADS:null;
     const capRateY=price>0?yNOI/price*100:null;
@@ -1045,19 +897,6 @@ function calculate(switchToResults=true){
   ufCFs[hold]+=salePrice-saleCost;
   const unlevIRR=calcIRR(ufCFs);
   const unlevEM=(ufCFs.slice(1).reduce((a,b)=>a+b,0)+(price+closing+capex))/(price+closing+capex);
-
-  // ── GA4: track every calculation, and a richer event when green features are used
-  gaEvent('calculate', {tool:'multifamily'});
-  const greenUsed = greenCert!=='none' || utilSavings>0 || greenFinancing || climateRiskTier!=='low';
-  if(greenUsed){
-    gaEvent('green_calc', {
-      tool:'multifamily',
-      cert: greenCert,
-      green_financing: !!greenFinancing,
-      utility_savings: utilSavings,
-      climate_risk_tier: climateRiskTier,
-    });
-  }
 
   // ── Switch to results ──────────────────────────────────────────────────────
   if(switchToResults){ switchTab('results', document.querySelectorAll('.tab-btn')[1]); }
@@ -1134,29 +973,6 @@ function calculate(switchToResults=true){
     <span style="font-weight:600;font-size:14px;">Overall Score</span>
     <span style="font-size:18px;font-weight:700;color:${totS/mxS>=.8?'#15803d':totS/mxS>=.6?'#b45309':'#b91c1c'}">${totS}/${mxS} · ${Math.round(totS/mxS*100)}%</span>
   </div>`;
-
-  // ── Green & ESG Impact Panel ─────────────────────────────────────────────
-  const certLabels={none:'None',energystar:'Energy Star',leed_certified:'LEED Certified',leed_silver:'LEED Silver',leed_gold:'LEED Gold',leed_platinum:'LEED Platinum',ngbs:'NGBS Green'};
-  const standardADS=annualDS(loan,rate,amort);
-  const annualDSSavings=greenFinancing?(standardADS-ADS):0;
-  const lifetimeDSSavings=annualDSSavings*Math.min(hold,loanTerm);
-  const totalAnnualBenefit=utilSavings+annualDSSavings;
-  const climateRiskAddCost=insuranceAdjusted-insuranceBase;
-  const climateTierLabels={low:'Low',moderate:'Moderate',high:'High',veryhigh:'Very High'};
-  const gRow=(l,v,c)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f8fafc;"><span style="font-size:12px;color:#475569;">${l}</span><strong style="color:${c||'#1e293b'};">${v}</strong></div>`;
-  $('greenImpactDiv').innerHTML =
-    gRow('Certification', certLabels[greenCert]||'None')+
-    gRow('Est. Annual Utility Savings', fmt(utilSavings))+
-    gRow('Green Financing', greenFinancing?`Yes (–${greenDiscount.toFixed(2)}% rate)`:'Not applied')+
-    (greenFinancing? gRow('Effective Rate', `${pct(effRate)} vs ${pct(rate)} standard`)+
-      gRow('Annual Debt Service Savings', fmt(annualDSSavings),'#15803d')+
-      gRow('Est. Savings Through Loan Term', fmt(lifetimeDSSavings),'#15803d') : '')+
-    gRow('Climate/Insurance Risk', `${climateTierLabels[climateRiskTier]}${climateRiskAddCost>0?` (+${fmt(climateRiskAddCost)}/yr modeled)`:''}`, (climateRiskTier==='high'||climateRiskTier==='veryhigh')?'#b91c1c':'#1e293b')+
-    ((climateRiskTier==='high'||climateRiskTier==='veryhigh')?`<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:11px;color:#b91c1c;line-height:1.5;">⚠️ Elevated climate risk can affect insurability and lender terms, not just cost — some carriers are limiting coverage or non-renewing in high-exposure markets. Confirm actual insurability before underwriting this further.</div>`:'')+
-    `<div style="background:#f0fdf4;border-radius:8px;padding:10px 12px;margin-top:10px;">
-      <div style="font-size:12px;font-weight:600;color:#15803d;">Total Annual Benefit: ${fmt(totalAnnualBenefit)}</div>
-      <div style="font-size:10.5px;color:#64748b;margin-top:4px;line-height:1.5;">Reflects utility savings and agency green financing (Freddie Mac Green Advantage, Fannie Mae Green Financing). Federal residential energy tax credits (25C/25D) expired for property placed in service after 2025 and are not modeled here.</div>
-    </div>`;
 
   // ── Returns Grid ───────────────────────────────────────────────────────────
   const rRow=(l,v,bench,c)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f8fafc;">
@@ -1461,8 +1277,6 @@ function calculate(switchToResults=true){
     salePrice,saleCost,finalBal,saleProc,exitNOI,
     rows,cashFlowsLev,unitTypes,
     renoUnitsTotal,renoCostPerUnit,renoPace,renoPremium,renoTotalCost,
-    greenCert,utilSavings,greenFinancing,greenDiscount,effRate,annualDSSavings,lifetimeDSSavings,
-    climateRiskTier,climateRiskAddCost,insuranceBase,insuranceAdjusted,
   };
 }
 
@@ -1566,41 +1380,6 @@ function exportXLS(){
   ['TOTAL',D.totalUnits,D.GPR/D.totalUnits/12,D.GPR].forEach((v,i)=>{
     sc(ws1,r,i+1,v,i===0?'s':'n',i===0?null:i===2?FMT_C:i===3?FMT_C:FMT_N,tot(LBLUE,BLUE));
   });
-  r+=2;
-
-  // Green & ESG / Climate Risk
-  const RED2='FFB91C1C';
-  const certLabelsXls={none:'None',energystar:'Energy Star',leed_certified:'LEED Certified',leed_silver:'LEED Silver',leed_gold:'LEED Gold',leed_platinum:'LEED Platinum',ngbs:'NGBS Green'};
-  const climateLabelsXls={low:'Low',moderate:'Moderate',high:'High',veryhigh:'Very High'};
-  sc(ws1,r,1,'GREEN & ESG / CLIMATE RISK','s',null,hdr(GREEN,WHITE,true,11,'center'));
-  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}}); r++;
-  ['Metric','Value','Context','Status'].forEach((h,i)=>sc(ws1,r,i+1,h,'s',null,hdr(DBLUE,WHITE,true,9,'center')));  r++;
-  const rateSavingsPtsX = D.greenFinancing ? D.greenDiscount : 0;
-  const greenRows=[
-    ['Green Certification', certLabelsXls[D.greenCert]||'None', null, 'USGBC/EPA-recognized program', ''],
-    ['Est. Annual Utility Savings', D.utilSavings, FMT_C, 'Flows directly into modeled NOI', ''],
-    ['Green Financing Applied', D.greenFinancing?'Yes':'No', null, D.greenFinancing?`Rate discount: ${rateSavingsPtsX.toFixed(2)}%`:'Freddie Mac Green Advantage / Fannie Mae Green Financing', ''],
-    ['Effective Interest Rate', D.greenFinancing?D.effRate/100:null, FMT_P, D.greenFinancing?`vs. ${(D.effRate+rateSavingsPtsX).toFixed(2)}% standard rate`:'Not applied', ''],
-    ['Annual Debt Service Savings', D.greenFinancing?D.annualDSSavings:0, FMT_C, 'From green financing rate discount', ''],
-    ['Climate / Insurance Risk Tier', climateLabelsXls[D.climateRiskTier]||'Low', null, 'GAO: premiums 58% higher in high vs. medium wind-risk areas', (D.climateRiskTier==='high'||D.climateRiskTier==='veryhigh')?'⚠ Elevated risk':'✅ Standard'],
-    ['Climate Risk Insurance Add-On', D.climateRiskAddCost, FMT_C, 'Modeled adjustment applied to base insurance cost', ''],
-  ];
-  greenRows.forEach((row,i)=>{
-    const [label, value, fmt2, context, status] = row;
-    const bg=i%2===0?LGREEN:WHITE;
-    const isWarn=status.startsWith('⚠');
-    const isGood=status.startsWith('✅');
-    sc(ws1,r,1,label,'s',null,{...dat(bg,'FF000000',true,'left'),alignment:{horizontal:'left',vertical:'center',indent:1}});
-    const isNum = typeof value==='number' && !isNaN(value);
-    sc(ws1,r,2,isNum?value:(value==null?'—':value),isNum?'n':'s',fmt2,dat(bg,GREEN,true,'right'));
-    sc(ws1,r,3,context||'','s',null,{...dat(bg,DGRAY,false,'left'),font:{italic:true,sz:9,color:{rgb:DGRAY},name:'Calibri'}});
-    if(status) sc(ws1,r,4,status,'s',null,dat(bg,isWarn?RED2:isGood?GREEN:AMBER,isWarn||isGood,'left'));
-    r++;
-  });
-  r++;
-  sc(ws1,r,1,'Federal residential energy tax credits (Sections 25C/25D) expired for property placed in service after 2025 and are not modeled above.','s',null,{font:{italic:true,sz:8,color:{rgb:DGRAY},name:'Calibri'}});
-  ws1['!merges'].push({s:{r:r-1,c:0},e:{r:r-1,c:3}}); r++;
-
   ws1['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:r+2,c:4}});
   ws1['!cols']=[{wch:32},{wch:18},{wch:24},{wch:24}];
   XLSX.utils.book_append_sheet(wb,ws1,'Summary');
@@ -1730,7 +1509,6 @@ function exportXLS(){
 // DEMO & RESET
 // ══════════════════════════════════════════════════════════════════════════════
 function loadDemo(){
-  gaEvent('demo_loaded', {tool:'multifamily'});
   // Austin TX value-add: 72-unit Class B, 24×1BR@$1,250 | 36×2BR@$1,600 | 12×3BR@$2,000
   // $9.6M purchase, 65% LTV, 6.5% rate, 30yr amort — realistic 2025 value-add deal
   [
@@ -1788,8 +1566,7 @@ function confirmSave(){
   var name = document.getElementById('dealName')?.value || 'Untitled Deal';
   var address = document.getElementById('dealAddress')?.value || '';
   if(!_xls){closeModal();return;}
-  gaEvent('deal_saved', {tool:'multifamily'});
-
+  
   try{
     var deals = [];
     try{ var raw=localStorage.getItem('reproforma_deals'); if(raw) deals=JSON.parse(raw); }catch(e){}
@@ -1914,11 +1691,11 @@ document.getElementById('saveModal')?.addEventListener('click', function(e){
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give this deal a name to find it later. Saved locally in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
-      <input id="dealName" type="text" placeholder="e.g. Austin 72-Unit Value-Add" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealName" type="text" placeholder="e.g. Austin 72-Unit Value-Add" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
       <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
-      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;font-family:Inter,sans-serif;outline:none;">
+      <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">
       <button onclick="confirmSave()" style="flex:1;background:#0043ce;color:white;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Save Deal</button>
