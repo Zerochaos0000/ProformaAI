@@ -1,0 +1,9 @@
+REProforma - final site files (validated 19 Nov 2026)
+
+Upload ALL files in this folder to the ROOT of your GitHub Pages repo (replace existing files):
+  - 16 .html pages
+  - site-theme.css + site-theme.js  (REQUIRED: shared by every page except the homepage/calculators' own inline styles)
+  - favicon.ico, favicon.png
+  - sitemap.xml (unchanged, already lists every page)
+
+Do not rename files: links use clean URLs such as /index-land and /about.

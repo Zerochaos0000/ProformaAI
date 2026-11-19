@@ -3,10 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Land Development Checklist: Interactive Due-Diligence Tool | REProforma</title>
-<meta name="description" content="A free, interactive land development checklist covering site diligence, entitlements, financing, site plan, and construction sequencing — with progress tracking and a printable export.">
+<script>
+(function(){var t;try{t=localStorage.getItem('reproforma_theme');}catch(e){}
+if(t!=='dark'){t='light';}
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<title>Land Development Checklist &amp; Subdivision Cost Worksheet | REProforma</title>
+<meta name="description" content="A free interactive land development checklist (135 items) plus a subdivision cost worksheet that calculates finished lot cost and exports to a land development proforma.">
 <link rel="canonical" href="https://reproforma.com/land-development-checklist">
-<meta property="og:title" content="Land Development Checklist: Interactive Due-Diligence Tool | REProforma">
+<meta property="og:title" content="Land Development Checklist &amp; Subdivision Cost Worksheet | REProforma">
 <meta property="og:description" content="Work a residential land deal from raw site to recorded plat with a checklist that tracks your progress and saves itself in your browser.">
 <meta property="og:url" content="https://reproforma.com/land-development-checklist">
 <meta property="og:type" content="article">
@@ -15,7 +20,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Land Development Checklist: Interactive Due-Diligence Tool",
+  "headline": "Land Development Checklist & Subdivision Cost Worksheet",
   "description": "A free, interactive land development checklist covering site diligence, entitlements, financing, site plan, and construction sequencing.",
   "url": "https://reproforma.com/land-development-checklist",
   "dateModified": "2026-10-23",
@@ -23,10 +28,12 @@
   "author": { "@type": "Person", "name": "Dhruv Pratapagiri" }
 }
 </script>
-<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -36,7 +43,7 @@
   --green:#16a34a;--green-bg:#f0fdf4;--green-bdr:#bbf7d0;
   --amber:#d97706;
   --dark:#050d24;--dark2:#080f1e;--dark3:#0d1630;
-  --mono:'Geist Mono',monospace;--sans:'DM Sans',sans-serif;
+  --mono:'Geist Mono',monospace;--sans:'Geist',sans-serif;
   --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
   --shadow:0 4px 16px rgba(0,0,0,.08);
   --shadow-lg:0 12px 40px rgba(0,0,0,.12);
@@ -210,22 +217,67 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
   .cl-article{padding:32px 16px 20px;}
 }
 
+
+/* details-based stages */
+details.cl-block>summary{list-style:none;}
+details.cl-block>summary::-webkit-details-marker{display:none;}
+details.cl-block[open] .cl-chevron{transform:rotate(180deg);}
+.cl-body{display:block;}
+h2.cl-head-t{margin:0;}
+.cl-grp{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--blue);padding:14px 4px 4px;}
+/* worksheet */
+.ws-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1100px;margin:0 auto 22px;}
+.ws-body{display:grid;grid-template-columns:1fr 340px;gap:24px;max-width:1100px;margin:0 auto;align-items:start;}
+.ws-lines{min-width:0;}
+.wsg{background:white;border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm);}
+.wsg-t{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}
+.wsg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;}
+.wsr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--slate);}
+.wsr>span:first-child{flex:1;line-height:1.35;}
+.wsr.big{flex-direction:column;align-items:stretch;background:white;border:1px solid var(--border);border-radius:12px;padding:12px 14px;gap:6px;font-weight:600;color:var(--ink2);}
+.wsi{position:relative;display:inline-flex;align-items:center;flex-shrink:0;width:128px;}
+.wsr.big .wsi{width:100%;}
+.wsi i{position:absolute;left:10px;font-style:normal;color:var(--muted);font-size:12px;}
+.wsi input{width:100%;padding:7px 8px 7px 22px;border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--off);outline:none;text-align:right;}
+.wsi input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+.ws-res{position:sticky;top:76px;background:white;border:1px solid var(--blue-bdr);border-radius:16px;padding:20px;box-shadow:var(--shadow);}
+.ws-res-t{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--off2);font-size:13px;color:var(--slate);}
+.rr b{font-family:var(--mono);font-weight:600;color:var(--ink);text-align:right;}
+.rr.strong span,.rr.strong b{color:var(--ink);font-weight:700;}
+.rr.hi{background:var(--blue-bg);margin:4px -10px;padding:9px 10px;border-radius:8px;border-bottom:none;}
+.rr.hi b{color:var(--blue);font-size:15px;}
+.ws-note{font-size:12px;color:var(--amber);min-height:16px;margin-top:8px;line-height:1.4;}
+.ws-fine{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px;}
+@media(max-width:960px){.ws-body{grid-template-columns:1fr;}.ws-res{position:static;order:-1;}.ws-top{grid-template-columns:1fr;}}
+@media(max-width:640px){.wsg-grid{grid-template-columns:1fr;}}
+
 /* PRINT */
 @media print{
-  .nav,.mob-btn,footer,.ws-sec,.chk-hero-cta,.prog-wrap,.cl-chevron,.no-print{display:none!important;}
+  .nav,.mob-btn,footer,.ws-res button,.chk-hero-cta,.prog-wrap,.cl-chevron,.no-print{display:none!important;}
   .cl-body{display:block!important;}
   .cl-head{cursor:default;}
   .cl-cb{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body{color:#000;}
 }
 </style>
+<link rel="stylesheet" href="site-theme.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LH8SQ9TVZ8', {
+    page_title: document.title,
+    page_location: window.location.href
+  });
+</script>
 </head>
-<body>
+<body class="doc">
 <nav class="nav">
   <div class="wrap nav-inner">
     <a href="index" class="logo">
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
       <span class="logo-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
     </a>
     <div class="nav-links" id="nav-links">
@@ -234,49 +286,56 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
         <button class="nl" id="ddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
         <div class="ddp" id="ddTm">
           <div class="dds">Investment Analysis</div>
-          <a class="ddi" href="index-multifamily">🏢 Multifamily Acquisition</a>
-          <a class="ddi" href="index-mixeduse">🏬 Commercial &amp; NNN Retail</a>
-          <a class="ddi" href="index-land">🗺️ Land Development</a>
+          <a class="ddi" href="index-multifamily">Multifamily Acquisition</a>
+          <a class="ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
+          <a class="ddi" href="index-land">Land Development</a>
           <div class="ddsep"></div>
           <div class="dds">Personal Finance</div>
-          <a class="ddi" href="index-affordability">🏠 Home Affordability</a>
-          <a class="ddi" href="index-rentvsbuy">⚖️ Rent vs. Own</a>
-          <a class="ddi" href="index-mortgage-payoff">📅 Mortgage Payoff</a>
+          <a class="ddi" href="index-affordability">Home Affordability</a>
+          <a class="ddi" href="index-rentvsbuy">Rent vs. Own</a>
+          <a class="ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
         </div>
       </div>
       <div class="ddr" id="ddL">
-        <button class="nl" id="ddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
-        <div class="ddp" id="ddLm" style="min-width:250px;left:auto;right:0;">
+        <button class="nl on" id="ddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="ddp" id="ddLm" style="min-width:240px;left:auto;right:0;">
           <div class="dds">Guides</div>
-          <a class="ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2026</a>
+          <a class="ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
           <a class="ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
           <a class="ddi" href="land-development-proforma-guide">Land Development Guide</a>
           <div class="ddsep"></div>
-          <div class="dds">Checklists</div>
-          <a class="ddi cur" href="land-development-checklist">🧩 Land Development Checklist</a>
+          <div class="dds">Resources</div>
+          <a class="ddi cur" href="land-development-checklist">Land Development Checklist</a>
+          <a class="ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a class="ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="ddsep"></div>
-          <a class="ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
+          <a class="ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="nl">About</a>
     </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Toggle light / dark"><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <a href="about" class="nav-cta">Let's talk</a>
-    <button class="mob-btn" id="mobBtn" aria-label="Menu">
-      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <button class="mob-btn" id="mobBtn" aria-label="Menu"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
-  <div id="mob-menu" style="display:none;background:white;border-top:1px solid var(--border);padding:14px 18px 18px;box-shadow:var(--shadow);">
+  <div id="mob-menu" style="display:none;background:var(--surface);border-top:1px solid var(--border);padding:14px 18px 18px;box-shadow:var(--shadow);">
     <a href="index" style="display:block;padding:8px 0;font-size:14px;font-weight:700;color:var(--blue);border-bottom:1px solid var(--border);margin-bottom:10px;">Home</a>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 0 4px;">Tools</div>
-    <a href="index-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏢 Multifamily</a>
-    <a href="index-mixeduse" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏬 Commercial/NNN</a>
-    <a href="index-land" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🗺️ Land Development</a>
-    <a href="index-affordability" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">🏠 Affordability</a>
-    <a href="index-rentvsbuy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">⚖️ Rent vs. Own</a>
-    <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">📅 Mortgage Payoff</a>
-    <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Checklists</div>
-    <a href="land-development-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--blue);font-weight:700;">🧩 Land Development Checklist</a>
-    <a href="about" style="display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;background:var(--blue);border-radius:8px;">Let's talk</a>
+    <a href="index-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Multifamily</a>
+    <a href="index-mixeduse" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Commercial/NNN</a>
+    <a href="index-land" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Development</a>
+    <a href="index-affordability" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Affordability</a>
+    <a href="index-rentvsbuy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Rent vs. Own</a>
+    <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Mortgage Payoff</a>
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Learn</div>
+    <a href="how-to-underwrite-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Multifamily Underwriting Guide</a>
+    <a href="how-to-analyze-commercial-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Commercial Analysis Guide</a>
+    <a href="land-development-proforma-guide" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Development Guide</a>
+    <a href="land-development-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Dev Checklist</a>
+    <a href="case-study-nnn-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Case Study: NNN Retail</a>
+    <a href="green-impact" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Green &amp; Community Impact</a>
+    <a href="about" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">About</a>
+    <a href="about" style="display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;background:var(--btn);border-radius:10px;">Let's talk</a>
   </div>
 </nav>
 
@@ -285,12 +344,13 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <div class="chk-badges">
       <span class="chk-badge" style="background:rgba(37,99,235,.15);color:#3b82f6;">Land Development</span>
       <span class="chk-badge" style="background:rgba(34,197,94,.12);color:#22c55e;">Interactive · Autosaves</span>
-      <span class="chk-badge" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">6 stages · 50+ items</span>
+      <span class="chk-badge" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.5);">9 stages · 135 items · 1 worksheet</span>
     </div>
     <h1 class="chk-h1">Land Development Checklist</h1>
-    <p class="chk-sub">A working due-diligence checklist for taking a parcel from raw land to recorded plat — site diligence, entitlements, financing, site plan, and construction sequencing in one place. Check items off as you go; your progress saves automatically in your browser, and you can print or export a clean copy any time.</p>
+    <p class="chk-sub">A working due-diligence checklist for taking a parcel from first look to finished lots: property screening, site and environmental investigations, entitlements and approvals, financing, site plan, construction sequencing, and the sale to a builder. Check items off as you go (progress saves in your browser), price the job in the subdivision cost worksheet, then send it to the Land Development Proforma.</p>
     <div class="chk-hero-cta no-print">
       <button class="btn-white" onclick="window.print()">🖨️ Print / Export PDF</button>
+      <a href="#worksheet" class="btn-ghost-dark" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.2);">🧮 Cost Worksheet ↓</a>
       <a href="index-land" class="btn-ghost-dark" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.2);">🗺️ Open Land Development Proforma →</a>
       <button class="btn-ghost-dark" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.2);" onclick="resetChecklist()">↺ Reset</button>
     </div>
@@ -310,9 +370,9 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
       <div class="stat-src">Permitting, platting, impact fees &amp; development standards — before a single house is built</div>
     </div>
     <div class="stat">
-      <div class="stat-n">6</div>
-      <div class="stat-l">Stages from raw land to recorded plat</div>
-      <div class="stat-src">Framework below, organized the way a developer actually moves through a deal</div>
+      <div class="stat-n">135</div>
+      <div class="stat-l">Checklist items across 9 stages</div>
+      <div class="stat-src">Plus a 59-line subdivision cost worksheet that feeds the proforma</div>
     </div>
   </div>
 </div>
@@ -328,51 +388,129 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
   </div>
 </div>
 
-<div class="cl-sec">
-  <div class="cl-article" id="checklistRoot"></div>
-</div>
+<div class="cl-sec"><div class="cl-article" id="checklistRoot">
+<details class="cl-block" id="block_screen" data-total="14" open><summary class="cl-head"><div class="cl-num">1</div><div class="cl-head-txt"><h2 class="cl-head-t">🔎 Screen the Property</h2><div class="cl-head-s">The first-pass questions before you spend money on diligence</div></div><div class="cl-head-pct" id="pct_screen">0/14</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_0" data-key="screen_0" data-stage="screen"><label class="cl-txt" for="cb_screen_0">Write down why this parcel interests you and which buyer segment it is meant to serve</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_1" data-key="screen_1" data-stage="screen"><label class="cl-txt" for="cb_screen_1">Identify every government body with jurisdiction over the site (city, county, special districts, state agencies)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_2" data-key="screen_2" data-stage="screen"><label class="cl-txt" for="cb_screen_2">Ask whether a recent boundary survey exists and who holds it</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_3" data-key="screen_3" data-stage="screen"><label class="cl-txt" for="cb_screen_3">Separate gross acreage from net developable acreage once unusable land is removed</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_4" data-key="screen_4" data-stage="screen"><label class="cl-txt" for="cb_screen_4">Learn the asking price and the seller&#x27;s terms (cash, seller financing, contingencies, closing timeline)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_5" data-key="screen_5" data-stage="screen"><label class="cl-txt" for="cb_screen_5">Inventory existing buildings and improvements, their condition, and whether they add value or cost to remove</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_6" data-key="screen_6" data-stage="screen"><label class="cl-txt" for="cb_screen_6">Confirm current zoning and the zoning and land use of every neighboring parcel</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_7" data-key="screen_7" data-stage="screen"><label class="cl-txt" for="cb_screen_7">Check for neighbors&#x27; encroachments onto the property (fences, drives, structures)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_8" data-key="screen_8" data-stage="screen"><label class="cl-txt" for="cb_screen_8">Look for recorded easements, deed restrictions, or covenants and any conditions the seller wants to impose</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_9" data-key="screen_9" data-stage="screen"><label class="cl-txt" for="cb_screen_9">Ask whether road right-of-way dedication will be demanded as part of development</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_10" data-key="screen_10" data-stage="screen"><label class="cl-txt" for="cb_screen_10">Note any overhead power or transmission lines, pipelines, or utility corridors crossing the site</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_11" data-key="screen_11" data-stage="screen"><label class="cl-txt" for="cb_screen_11">Find out whether utilities are already at the site or must be extended, and who pays for extensions</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_12" data-key="screen_12" data-stage="screen"><label class="cl-txt" for="cb_screen_12">Rate the location for your intended market, and form a first view of the site&#x27;s highest and best use</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_screen_13" data-key="screen_13" data-stage="screen"><label class="cl-txt" for="cb_screen_13">Confirm the owner will sign an option or extended-closing agreement so you can diligence before committing</label></div></div></details>
+<details class="cl-block" id="block_walk" data-total="16"><summary class="cl-head"><div class="cl-num">2</div><div class="cl-head-txt"><h2 class="cl-head-t">🥾 Walk the Site &amp; Inventory Resources</h2><div class="cl-head-s">Boots-on-the-ground work once the property still looks promising</div></div><div class="cl-head-pct" id="pct_walk">0/16</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-grp">Field work</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_0" data-key="walk_0" data-stage="walk"><label class="cl-txt" for="cb_walk_0">Order a full land title survey to the national standard lenders and title companies expect (ALTA/NSPS)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_1" data-key="walk_1" data-stage="walk"><label class="cl-txt" for="cb_walk_1">Walk the entire parcel and photograph it, including boundaries, low spots, and access points</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_2" data-key="walk_2" data-stage="walk"><label class="cl-txt" for="cb_walk_2">Note rock outcrops, low areas, slopes, ridgelines, and standout natural features</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_3" data-key="walk_3" data-stage="walk"><label class="cl-txt" for="cb_walk_3">Record views, sounds, and smells that will help or hurt the product you plan to build</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_4" data-key="walk_4" data-stage="walk"><label class="cl-txt" for="cb_walk_4">Look for cultural or historic resources: old foundations, cemeteries, historic structures</label></div><div class="cl-grp">Hazards and exposures to rule in or out</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_5" data-key="walk_5" data-stage="walk"><label class="cl-txt" for="cb_walk_5">Poor, expansive, or unstable soils; erosion; subsidence; other geologic hazards</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_6" data-key="walk_6" data-stage="walk"><label class="cl-txt" for="cb_walk_6">Poor surface drainage, a high water table, or a dam upstream of the site</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_7" data-key="walk_7" data-stage="walk"><label class="cl-txt" for="cb_walk_7">Noise, vibration, or odors from nearby industry, rail lines, airports, or heavy roads</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_8" data-key="walk_8" data-stage="walk"><label class="cl-txt" for="cb_walk_8">Limited or unsafe ingress and egress, and any other visible safety concern</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_9" data-key="walk_9" data-stage="walk"><label class="cl-txt" for="cb_walk_9">Decide whether specialist consultants are needed (geotechnical, environmental, traffic, wetlands)</label></div><div class="cl-grp">Natural resource inventory</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_10" data-key="walk_10" data-stage="walk"><label class="cl-txt" for="cb_walk_10">Topography and slope map of the whole parcel</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_11" data-key="walk_11" data-stage="walk"><label class="cl-txt" for="cb_walk_11">Forest cover, plant communities, and notable species</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_12" data-key="walk_12" data-stage="walk"><label class="cl-txt" for="cb_walk_12">Streams, ponds, and other bodies of water, natural or man-made</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_13" data-key="walk_13" data-stage="walk"><label class="cl-txt" for="cb_walk_13">Formal wetlands delineation by a qualified professional</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_14" data-key="walk_14" data-stage="walk"><label class="cl-txt" for="cb_walk_14">Floodplain boundaries and wildlife presence</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_walk_15" data-key="walk_15" data-stage="walk"><label class="cl-txt" for="cb_walk_15">Soils and depth to rock</label></div></div></details>
+<details class="cl-block" id="block_invest" data-total="15"><summary class="cl-head"><div class="cl-num">3</div><div class="cl-head-txt"><h2 class="cl-head-t">🧪 Additional Investigations</h2><div class="cl-head-s">The deeper checks that surface deal-killers and hidden costs</div></div><div class="cl-head-pct" id="pct_invest">0/15</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-grp">Water, soil &amp; environment</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_0" data-key="invest_0" data-stage="invest"><label class="cl-txt" for="cb_invest_0">Determine whether any federally regulated waters cross or touch the site</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_1" data-key="invest_1" data-stage="invest"><label class="cl-txt" for="cb_invest_1">Commission soil borings to learn depth to bedrock and soil quality</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_2" data-key="invest_2" data-stage="invest"><label class="cl-txt" for="cb_invest_2">Order a Phase I Environmental Site Assessment</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_3" data-key="invest_3" data-stage="invest"><label class="cl-txt" for="cb_invest_3">Identify any hazardous materials that would need cleanup or disposal, and who bears that cost</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_4" data-key="invest_4" data-stage="invest"><label class="cl-txt" for="cb_invest_4">Run preliminary percolation tests if septic could be part of the plan</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_5" data-key="invest_5" data-stage="invest"><label class="cl-txt" for="cb_invest_5">Check local environmental overlays such as critical-area or water-quality-protection districts</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_6" data-key="invest_6" data-stage="invest"><label class="cl-txt" for="cb_invest_6">Screen for threatened or endangered species and any wildlife agency rules that apply</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_7" data-key="invest_7" data-stage="invest"><label class="cl-txt" for="cb_invest_7">Check whether any part of the site is classified as historic or archaeologically significant</label></div><div class="cl-grp">Access, drainage &amp; utilities</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_8" data-key="invest_8" data-stage="invest"><label class="cl-txt" for="cb_invest_8">Map potential access points and routes, and measure frontage and depth against the adjoining roads</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_9" data-key="invest_9" data-stage="invest"><label class="cl-txt" for="cb_invest_9">Confirm adequate stormwater outfalls exist downstream</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_10" data-key="invest_10" data-stage="invest"><label class="cl-txt" for="cb_invest_10">Find out whether existing utilities would need to be relocated</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_11" data-key="invest_11" data-stage="invest"><label class="cl-txt" for="cb_invest_11">Locate any wells on the land and record their depth</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_12" data-key="invest_12" data-stage="invest"><label class="cl-txt" for="cb_invest_12">Decide whether the site needs septic, and whether a community system could work</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_13" data-key="invest_13" data-stage="invest"><label class="cl-txt" for="cb_invest_13">Confirm utility capacity (water, sewer, power) is actually available to serve the project, not just nearby</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_invest_14" data-key="invest_14" data-stage="invest"><label class="cl-txt" for="cb_invest_14">Verify that police, fire, and trash services reach the site</label></div></div></details>
+<details class="cl-block" id="block_gov" data-total="15"><summary class="cl-head"><div class="cl-num">4</div><div class="cl-head-txt"><h2 class="cl-head-t">🏛️ Government Constraints &amp; Opportunities</h2><div class="cl-head-s">What the rules let you build, and how long approval will take</div></div><div class="cl-head-pct" id="pct_gov">0/15</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_0" data-key="gov_0" data-stage="gov"><label class="cl-txt" for="cb_gov_0">Learn the local development review and approval procedure from start to finish</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_1" data-key="gov_1" data-stage="gov"><label class="cl-txt" for="cb_gov_1">Gauge the community&#x27;s appetite for new development by talking to staff and attending a meeting</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_2" data-key="gov_2" data-stage="gov"><label class="cl-txt" for="cb_gov_2">Read the comprehensive plan, master plan, growth-management plan, and any neighborhood plan for this area</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_3" data-key="gov_3" data-stage="gov"><label class="cl-txt" for="cb_gov_3">Collect every relevant code and ordinance: subdivision, zoning, energy, and building</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_4" data-key="gov_4" data-stage="gov"><label class="cl-txt" for="cb_gov_4">Confirm the existing zoning and whether it matches what the comprehensive plan envisions</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_5" data-key="gov_5" data-stage="gov"><label class="cl-txt" for="cb_gov_5">Check whether an overlay district sits on top of the base zoning</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_6" data-key="gov_6" data-stage="gov"><label class="cl-txt" for="cb_gov_6">Get a realistic timetable for subdivision approval</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_7" data-key="gov_7" data-stage="gov"><label class="cl-txt" for="cb_gov_7">Ask whether the jurisdiction requires land donation or a fee in lieu for open space, parks, or schools</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_8" data-key="gov_8" data-stage="gov"><label class="cl-txt" for="cb_gov_8">Find out if inclusionary zoning or another special housing requirement applies</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_9" data-key="gov_9" data-stage="gov"><label class="cl-txt" for="cb_gov_9">Determine whether an archaeological study will be required</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_10" data-key="gov_10" data-stage="gov"><label class="cl-txt" for="cb_gov_10">Determine whether a threatened-and-endangered-species study will be required</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_11" data-key="gov_11" data-stage="gov"><label class="cl-txt" for="cb_gov_11">Determine whether a traffic capacity or impact study will be required</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_12" data-key="gov_12" data-stage="gov"><label class="cl-txt" for="cb_gov_12">Check for protected natural or historic areas that shrink the buildable footprint</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_13" data-key="gov_13" data-stage="gov"><label class="cl-txt" for="cb_gov_13">From net buildable area, estimate how many units you can realistically build</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_gov_14" data-key="gov_14" data-stage="gov"><label class="cl-txt" for="cb_gov_14">Test whether that unit count still produces an acceptable profit</label></div></div></details>
+<details class="cl-block" id="block_approval" data-total="18"><summary class="cl-head"><div class="cl-num">5</div><div class="cl-head-txt"><h2 class="cl-head-t">🗂️ Approval Path: Permits, Plans &amp; Fees</h2><div class="cl-head-s">A typical three-step path; your jurisdiction will vary, so confirm each step locally</div></div><div class="cl-head-pct" id="pct_approval">0/18</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-grp">Step 1: Federal and environmental review</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_0" data-key="approval_0" data-stage="approval"><label class="cl-txt" for="cb_approval_0">Decide whether any federal permit applies (wetlands, waters, endangered species, federal funding)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_1" data-key="approval_1" data-stage="approval"><label class="cl-txt" for="cb_approval_1">If federal review is triggered, plan for environmental review and, where required, an environmental impact statement</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_2" data-key="approval_2" data-stage="approval"><label class="cl-txt" for="cb_approval_2">Obtain the federal permits before relying on local approvals</label></div><div class="cl-grp">Step 2: Local approvals</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_3" data-key="approval_3" data-stage="approval"><label class="cl-txt" for="cb_approval_3">Settle whether you need a rezoning, a variance, or a special exception</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_4" data-key="approval_4" data-stage="approval"><label class="cl-txt" for="cb_approval_4">Check whether an adequate-public-facilities ordinance applies and what capacity it demands</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_5" data-key="approval_5" data-stage="approval"><label class="cl-txt" for="cb_approval_5">If subdividing, prepare and submit a sketch plan for early feedback</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_6" data-key="approval_6" data-stage="approval"><label class="cl-txt" for="cb_approval_6">Work through staff review and resolve comments</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_7" data-key="approval_7" data-stage="approval"><label class="cl-txt" for="cb_approval_7">Submit the preliminary subdivision plan</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_8" data-key="approval_8" data-stage="approval"><label class="cl-txt" for="cb_approval_8">Prepare for and attend the planning commission hearing</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_9" data-key="approval_9" data-stage="approval"><label class="cl-txt" for="cb_approval_9">Submit the final subdivision plan</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_10" data-key="approval_10" data-stage="approval"><label class="cl-txt" for="cb_approval_10">Obtain planning commission approval of the final plan</label></div><div class="cl-grp">Step 3: Permits and fees</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_11" data-key="approval_11" data-stage="approval"><label class="cl-txt" for="cb_approval_11">Submit the site development plan, in conventional or alternative-concept form as the code allows</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_12" data-key="approval_12" data-stage="approval"><label class="cl-txt" for="cb_approval_12">Attend planning and zoning commission hearings on the site plan and secure approval</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_13" data-key="approval_13" data-stage="approval"><label class="cl-txt" for="cb_approval_13">Post any construction bonds or other required guarantees</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_14" data-key="approval_14" data-stage="approval"><label class="cl-txt" for="cb_approval_14">Find out whether an impact fee ordinance applies, and consider an independent fee determination if the code allows one</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_15" data-key="approval_15" data-stage="approval"><label class="cl-txt" for="cb_approval_15">Pay impact and other fees</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_16" data-key="approval_16" data-stage="approval"><label class="cl-txt" for="cb_approval_16">Obtain grading and other site permits</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_approval_17" data-key="approval_17" data-stage="approval"><label class="cl-txt" for="cb_approval_17">Obtain building permits (or hand this step to the builder at lot sale)</label></div></div></details>
+<details class="cl-block" id="block_fin" data-total="14"><summary class="cl-head"><div class="cl-num">6</div><div class="cl-head-txt"><h2 class="cl-head-t">💰 Project Financing</h2><div class="cl-head-s">Does the project pencil out, and who will fund it</div></div><div class="cl-head-pct" id="pct_fin">0/14</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_0" data-key="fin_0" data-stage="fin"><label class="cl-txt" for="cb_fin_0">Run a full cash flow for the intended use</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_1" data-key="fin_1" data-stage="fin"><label class="cl-txt" for="cb_fin_1">Test lot prices and sales pace against total development cost and timing, then back into what you can pay for the land</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_2" data-key="fin_2" data-stage="fin"><label class="cl-txt" for="cb_fin_2">Include soft costs, fees, and carrying costs, not just site work</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_3" data-key="fin_3" data-stage="fin"><label class="cl-txt" for="cb_fin_3">Calculate loan-to-value (and loan-to-cost) under realistic lender guidelines</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_4" data-key="fin_4" data-stage="fin"><label class="cl-txt" for="cb_fin_4">Learn lender parameters up front so the structure fits what banks will actually fund</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_5" data-key="fin_5" data-stage="fin"><label class="cl-txt" for="cb_fin_5">Assemble documentation that proves financial capacity and project feasibility</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_6" data-key="fin_6" data-stage="fin"><label class="cl-txt" for="cb_fin_6">Confirm availability of acquisition, development and construction financing, and ask about gap and permanent financing</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_7" data-key="fin_7" data-stage="fin"><label class="cl-txt" for="cb_fin_7">Ask whether the municipality requires performance guarantees, and in what form (bond, cash, letter of credit, escrow)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_8" data-key="fin_8" data-stage="fin"><label class="cl-txt" for="cb_fin_8">Research local financing tools, such as tax increment financing or special districts</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_9" data-key="fin_9" data-stage="fin"><label class="cl-txt" for="cb_fin_9">Commission or review a market analysis</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_10" data-key="fin_10" data-stage="fin"><label class="cl-txt" for="cb_fin_10">Commission or review a feasibility study</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_11" data-key="fin_11" data-stage="fin"><label class="cl-txt" for="cb_fin_11">Budget for delay: time in the approval process is a real cost</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_12" data-key="fin_12" data-stage="fin"><label class="cl-txt" for="cb_fin_12">Budget for costs that arrive after approval but before construction (impact fees, mitigation)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_fin_13" data-key="fin_13" data-stage="fin"><label class="cl-txt" for="cb_fin_13">Account for land you must dedicate or leave unbuilt, and for changes in development standards (setbacks, road widths)</label></div><div class="cl-link-card"><div class="ic">🗺️</div><div class="tx"><b>Run this stage in the Land Development Proforma</b>Cash flow, loan-to-cost, lot absorption, and builder takedown milestones are already built. Enter your numbers and see whether the deal clears your target return.</div><a class="go" href="index-land">Open →</a></div></div></details>
+<details class="cl-block" id="block_plan" data-total="12"><summary class="cl-head"><div class="cl-num">7</div><div class="cl-head-txt"><h2 class="cl-head-t">📐 Site Plan &amp; Community</h2><div class="cl-head-s">You have decided to buy; now design something that can be approved</div></div><div class="cl-head-pct" id="pct_plan">0/12</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_0" data-key="plan_0" data-stage="plan"><label class="cl-txt" for="cb_plan_0">Learn the rules thoroughly, then look for creative ways to meet them</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_1" data-key="plan_1" data-stage="plan"><label class="cl-txt" for="cb_plan_1">Check whether the design will require a zoning change, special exception, or variance</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_2" data-key="plan_2" data-stage="plan"><label class="cl-txt" for="cb_plan_2">Find out whether a design or architectural review board, fire district, or public works department must also review the plan</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_3" data-key="plan_3" data-stage="plan"><label class="cl-txt" for="cb_plan_3">Define the vision and overall design concept</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_4" data-key="plan_4" data-stage="plan"><label class="cl-txt" for="cb_plan_4">Choose product types and lot sizes</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_5" data-key="plan_5" data-stage="plan"><label class="cl-txt" for="cb_plan_5">Decide on amenities and green-space requirements</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_6" data-key="plan_6" data-stage="plan"><label class="cl-txt" for="cb_plan_6">Consider a green certification path for land development (for example, the National Green Building Standard)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_7" data-key="plan_7" data-stage="plan"><label class="cl-txt" for="cb_plan_7">Contact the planning department early and request pre-application meetings</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_8" data-key="plan_8" data-stage="plan"><label class="cl-txt" for="cb_plan_8">Write a public outreach plan and learn the notification requirements</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_9" data-key="plan_9" data-stage="plan"><label class="cl-txt" for="cb_plan_9">Meet with civic associations, neighborhood groups, nearby homeowner associations, and adjacent owners</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_10" data-key="plan_10" data-stage="plan"><label class="cl-txt" for="cb_plan_10">Present the project&#x27;s benefits, but listen for local concerns and address them in the plan</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_plan_11" data-key="plan_11" data-stage="plan"><label class="cl-txt" for="cb_plan_11">Develop conceptual layouts before committing to a detailed engineering plan</label></div></div></details>
+<details class="cl-block" id="block_const" data-total="22"><summary class="cl-head"><div class="cl-num">8</div><div class="cl-head-txt"><h2 class="cl-head-t">🚜 Construction Sequencing</h2><div class="cl-head-s">Permits first, then the build-out in roughly the order it happens</div></div><div class="cl-head-pct" id="pct_const">0/22</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-grp">Permits and approvals to pull</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_0" data-key="const_0" data-stage="const"><label class="cl-txt" for="cb_const_0">Land use, zoning, and subdivision approvals in hand</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_1" data-key="const_1" data-stage="const"><label class="cl-txt" for="cb_const_1">Wetlands permits (if applicable)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_2" data-key="const_2" data-stage="const"><label class="cl-txt" for="cb_const_2">Demolition permits (if applicable)</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_3" data-key="const_3" data-stage="const"><label class="cl-txt" for="cb_const_3">Grading permits, plus right-of-way grading and sediment control</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_4" data-key="const_4" data-stage="const"><label class="cl-txt" for="cb_const_4">Stormwater management approval</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_5" data-key="const_5" data-stage="const"><label class="cl-txt" for="cb_const_5">Federal/state pollutant discharge elimination permit (NPDES) for land disturbance</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_6" data-key="const_6" data-stage="const"><label class="cl-txt" for="cb_const_6">Storm drain and paving permits</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_7" data-key="const_7" data-stage="const"><label class="cl-txt" for="cb_const_7">Tree removal and tree protection approvals</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_8" data-key="const_8" data-stage="const"><label class="cl-txt" for="cb_const_8">Sanitary sewer main construction permit</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_9" data-key="const_9" data-stage="const"><label class="cl-txt" for="cb_const_9">Maintenance-of-traffic approval for work in the right-of-way</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_10" data-key="const_10" data-stage="const"><label class="cl-txt" for="cb_const_10">Permits for construction and sales trailers, model homes, driveways, temporary access, and signage</label></div><div class="cl-grp">Build-out</div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_11" data-key="const_11" data-stage="const"><label class="cl-txt" for="cb_const_11">Install construction entrances and sediment controls</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_12" data-key="const_12" data-stage="const"><label class="cl-txt" for="cb_const_12">Clearing, demolition, and topsoil removal</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_13" data-key="const_13" data-stage="const"><label class="cl-txt" for="cb_const_13">Relocate utilities and extend off-site water and sewer where needed</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_14" data-key="const_14" data-stage="const"><label class="cl-txt" for="cb_const_14">Cut-and-fill earthwork, with interim grading for future roads and lots</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_15" data-key="const_15" data-stage="const"><label class="cl-txt" for="cb_const_15">Install sanitary sewer, storm drain, and water systems</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_16" data-key="const_16" data-stage="const"><label class="cl-txt" for="cb_const_16">Install curb and gutter</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_17" data-key="const_17" data-stage="const"><label class="cl-txt" for="cb_const_17">Build streets, parking, and sidewalks</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_18" data-key="const_18" data-stage="const"><label class="cl-txt" for="cb_const_18">Install dry utilities</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_19" data-key="const_19" data-stage="const"><label class="cl-txt" for="cb_const_19">Install street lights</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_20" data-key="const_20" data-stage="const"><label class="cl-txt" for="cb_const_20">Plant trees and finish landscaping</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_const_21" data-key="const_21" data-stage="const"><label class="cl-txt" for="cb_const_21">Confirm lots are finished and ready to sell</label></div></div></details>
+<details class="cl-block" id="block_builder" data-total="9"><summary class="cl-head"><div class="cl-num">9</div><div class="cl-head-txt"><h2 class="cl-head-t">🤝 If Selling Lots to a Builder</h2><div class="cl-head-s">Where the developer&#x27;s job ends and the homebuilder&#x27;s begins</div></div><div class="cl-head-pct" id="pct_builder">0/9</div><svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></summary><div class="cl-body"><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_0" data-key="builder_0" data-stage="builder"><label class="cl-txt" for="cb_builder_0">Sign a letter of intent and sales contract before construction starts, if you can</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_1" data-key="builder_1" data-stage="builder"><label class="cl-txt" for="cb_builder_1">Add a clause requiring the builder to protect existing infrastructure, tree-conservation areas, and stormwater practices from damage during house construction</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_2" data-key="builder_2" data-stage="builder"><label class="cl-txt" for="cb_builder_2">Review architectural guidelines with the builder</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_3" data-key="builder_3" data-stage="builder"><label class="cl-txt" for="cb_builder_3">Transfer responsibility for governmental and regulatory obligations in writing</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_4" data-key="builder_4" data-stage="builder"><label class="cl-txt" for="cb_builder_4">Transfer the developer&#x27;s grading and sediment control permits at the right time</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_5" data-key="builder_5" data-stage="builder"><label class="cl-txt" for="cb_builder_5">Inspect the site and obtain a partial or final release of the municipality&#x27;s performance guarantee</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_6" data-key="builder_6" data-stage="builder"><label class="cl-txt" for="cb_builder_6">Obtain a replacement bond or letter of credit for builder-related items</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_7" data-key="builder_7" data-stage="builder"><label class="cl-txt" for="cb_builder_7">Transfer land-disturbance permits only after all lots are developed</label></div><div class="cl-item"><input type="checkbox" class="cl-cb" id="cb_builder_8" data-key="builder_8" data-stage="builder"><label class="cl-txt" for="cb_builder_8">Provide homeowner or HOA transition and education materials</label></div><div class="cl-link-card"><div class="ic">🗺️</div><div class="tx"><b>Builder deposits and takedowns are already modeled</b>The Land Development Proforma models builder deposit milestones and takedown pacing. Use it to pressure-test the schedule you negotiate.</div><a class="go" href="index-land">Open →</a></div></div></details>
+</div></div>
 
-<section class="ws-sec">
+<section class="ws-sec" id="worksheet">
   <div class="wrap">
     <div class="ws-head">
-      <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Project Financing ↔ Subdivision Costs</div>
-      <h2 style="font-family:var(--sans);font-size:1.7rem;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:10px;">Every line item here already has a home in the Land Development Proforma</h2>
-      <p style="font-size:13.5px;color:var(--slate);line-height:1.7;">This checklist tells you <em>what</em> to diligence and <em>when</em>. The <a href="index-land" style="color:var(--blue);text-decoration:underline;">Land Development Proforma tool</a> tells you what it costs and whether the deal still works once you've priced it — model the numbers below directly in its Hard Costs and Soft Costs cards.</p>
+      <div style="font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Interactive worksheet</div>
+      <h2 style="font-family:var(--sans);font-size:1.7rem;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:10px;">Subdivision Costs Worksheet</h2>
+      <p style="font-size:13.5px;color:var(--slate);line-height:1.7;">Enter what you expect to spend on each line; leave the rest blank. The worksheet totals your costs, spreads them over your lot count, and shows your raw lot cost, finished lot cost, and margin against an expected lot price. Then send the results straight into the <a href="index-land" style="color:var(--blue);text-decoration:underline;">Land Development Proforma</a>. Everything saves in your browser.</p>
     </div>
-    <div class="ws-grid">
-      <div class="ws-card">
-        <h4 style="color:var(--blue);">🏗️ Hard development costs</h4>
-        <ul>
-          <li>Mass grading &amp; erosion control</li>
-          <li>Roads, curb, gutter &amp; paving</li>
-          <li>Water, sewer &amp; storm trunk lines</li>
-          <li>Dry utilities (electric, gas, telecom)</li>
-          <li>Landscaping, signage &amp; amenities</li>
-        </ul>
-      </div>
-      <div class="ws-card">
-        <h4 style="color:#16a34a;">📋 Soft costs</h4>
-        <ul>
-          <li>Civil engineering &amp; surveying</li>
-          <li>Entitlement &amp; permitting fees</li>
-          <li>Impact / capacity fees (school, traffic, utility)</li>
-          <li>Legal, title &amp; closing costs</li>
-          <li>Taxes &amp; insurance during development</li>
-        </ul>
-      </div>
-      <div class="ws-card">
-        <h4 style="color:var(--amber);">💰 Financing &amp; takedown</h4>
-        <ul>
-          <li>A&amp;D loan terms, LTC / LTV</li>
-          <li>Equity requirement &amp; return target</li>
-          <li>Lot absorption &amp; cash flow timing</li>
-          <li>Builder deposit &amp; takedown milestones</li>
-          <li>Contingency reserve</li>
-        </ul>
-      </div>
+    <div class="ws-top">
+      <label class="wsr big"><span>Raw land purchase price</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" id="ws_land" placeholder="0"></span></label>
+      <label class="wsr big"><span>Estimated number of lots</span><span class="wsi"><input type="number" min="0" step="1" id="ws_lots" placeholder="0" style="padding-left:12px"></span></label>
+      <label class="wsr big"><span>Expected finished-lot sale price</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" id="ws_retail" placeholder="0"></span></label>
     </div>
-    <div class="ws-cta no-print">
-      <a href="index-land" class="btn-blue">Open the Land Development Proforma tool →</a>
+    <div class="ws-body">
+      <div class="ws-lines">
+<div class="wsg"><div class="wsg-t">Site preparation &amp; earthwork</div><div class="wsg-grid">
+<label class="wsr"><span>Engineering and surveying</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="0" id="ws_0" placeholder="0"></span></label>
+<label class="wsr"><span>Soil and geotechnical testing</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="1" id="ws_1" placeholder="0"></span></label>
+<label class="wsr"><span>Rock removal</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="2" id="ws_2" placeholder="0"></span></label>
+<label class="wsr"><span>Structure and debris removal</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="3" id="ws_3" placeholder="0"></span></label>
+<label class="wsr"><span>Relocating existing water lines</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="4" id="ws_4" placeholder="0"></span></label>
+<label class="wsr"><span>Removing contaminated, expansive, or unsuitable soil</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="5" id="ws_5" placeholder="0"></span></label>
+<label class="wsr"><span>Hard-soil excavation</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="6" id="ws_6" placeholder="0"></span></label>
+<label class="wsr"><span>Soil import / export</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="7" id="ws_7" placeholder="0"></span></label>
+<label class="wsr"><span>Rough and finish grading</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="8" id="ws_8" placeholder="0"></span></label>
+<label class="wsr"><span>Slope stabilization</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="9" id="ws_9" placeholder="0"></span></label>
+<label class="wsr"><span>Retaining walls</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="10" id="ws_10" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Drainage</div><div class="wsg-grid">
+<label class="wsr"><span>Drainage lines</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="11" id="ws_11" placeholder="0"></span></label>
+<label class="wsr"><span>Bridges, culverts, and other structures</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="12" id="ws_12" placeholder="0"></span></label>
+<label class="wsr"><span>Storm drain system</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="13" id="ws_13" placeholder="0"></span></label>
+<label class="wsr"><span>Storm drain fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="14" id="ws_14" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Streets &amp; hardscape</div><div class="wsg-grid">
+<label class="wsr"><span>Curbs and gutters</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="15" id="ws_15" placeholder="0"></span></label>
+<label class="wsr"><span>Street paving</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="16" id="ws_16" placeholder="0"></span></label>
+<label class="wsr"><span>Sidewalks</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="17" id="ws_17" placeholder="0"></span></label>
+<label class="wsr"><span>Driveway aprons</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="18" id="ws_18" placeholder="0"></span></label>
+<label class="wsr"><span>Median islands</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="19" id="ws_19" placeholder="0"></span></label>
+<label class="wsr"><span>Traffic signals</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="20" id="ws_20" placeholder="0"></span></label>
+<label class="wsr"><span>Street lights</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="21" id="ws_21" placeholder="0"></span></label>
+<label class="wsr"><span>Street signs</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="22" id="ws_22" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Landscape &amp; open space</div><div class="wsg-grid">
+<label class="wsr"><span>Landscaping</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="23" id="ws_23" placeholder="0"></span></label>
+<label class="wsr"><span>Trees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="24" id="ws_24" placeholder="0"></span></label>
+<label class="wsr"><span>Walls and fences</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="25" id="ws_25" placeholder="0"></span></label>
+<label class="wsr"><span>Trails and bike paths</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="26" id="ws_26" placeholder="0"></span></label>
+<label class="wsr"><span>Park improvements</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="27" id="ws_27" placeholder="0"></span></label>
+<label class="wsr"><span>Park dedication: land / cash equivalent</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="28" id="ws_28" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Dry utilities</div><div class="wsg-grid">
+<label class="wsr"><span>Electricity</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="29" id="ws_29" placeholder="0"></span></label>
+<label class="wsr"><span>Phone / cable / internet</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="30" id="ws_30" placeholder="0"></span></label>
+<label class="wsr"><span>Undergrounding utilities</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="31" id="ws_31" placeholder="0"></span></label>
+<label class="wsr"><span>Gas</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="32" id="ws_32" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Water &amp; sewer</div><div class="wsg-grid">
+<label class="wsr"><span>Water meters</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="33" id="ws_33" placeholder="0"></span></label>
+<label class="wsr"><span>Fire hydrants</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="34" id="ws_34" placeholder="0"></span></label>
+<label class="wsr"><span>Water connection fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="35" id="ws_35" placeholder="0"></span></label>
+<label class="wsr"><span>Sewer lines</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="36" id="ws_36" placeholder="0"></span></label>
+<label class="wsr"><span>Sewer connection fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="37" id="ws_37" placeholder="0"></span></label>
+<label class="wsr"><span>Sewer treatment fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="38" id="ws_38" placeholder="0"></span></label>
+<label class="wsr"><span>Septic tanks</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="39" id="ws_39" placeholder="0"></span></label>
+<label class="wsr"><span>Pumping plants</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="40" id="ws_40" placeholder="0"></span></label>
+<label class="wsr"><span>Sanitation district charges</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="41" id="ws_41" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Off-tract improvements</div><div class="wsg-grid">
+<label class="wsr"><span>Off-tract costs: water</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="42" id="ws_42" placeholder="0"></span></label>
+<label class="wsr"><span>Off-tract costs: sewer</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="43" id="ws_43" placeholder="0"></span></label>
+<label class="wsr"><span>Off-tract costs: other</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="44" id="ws_44" placeholder="0"></span></label>
+</div></div>
+<div class="wsg"><div class="wsg-t">Permits, fees &amp; carrying costs</div><div class="wsg-grid">
+<label class="wsr"><span>Permits and plan checks</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="45" id="ws_45" placeholder="0"></span></label>
+<label class="wsr"><span>Inspection fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="46" id="ws_46" placeholder="0"></span></label>
+<label class="wsr"><span>Growth management fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="47" id="ws_47" placeholder="0"></span></label>
+<label class="wsr"><span>School fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="48" id="ws_48" placeholder="0"></span></label>
+<label class="wsr"><span>Capital facilities fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="49" id="ws_49" placeholder="0"></span></label>
+<label class="wsr"><span>Development taxes</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="50" id="ws_50" placeholder="0"></span></label>
+<label class="wsr"><span>Other fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="51" id="ws_51" placeholder="0"></span></label>
+<label class="wsr"><span>Environmental assessments</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="52" id="ws_52" placeholder="0"></span></label>
+<label class="wsr"><span>Bond premiums</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="53" id="ws_53" placeholder="0"></span></label>
+<label class="wsr"><span>Property taxes during development</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="54" id="ws_54" placeholder="0"></span></label>
+<label class="wsr"><span>HOA setup / fees</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="55" id="ws_55" placeholder="0"></span></label>
+<label class="wsr"><span>Interest (not exported; the proforma models financing itself)</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="56" id="ws_56" placeholder="0"></span></label>
+<label class="wsr"><span>Overhead</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="57" id="ws_57" placeholder="0"></span></label>
+<label class="wsr"><span>Miscellaneous</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" inputmode="decimal" class="ws-in" data-i="58" id="ws_58" placeholder="0"></span></label>
+</div></div>
+        <div class="wsg"><div class="wsg-t">Credits (subtract)</div><div class="wsg-grid">
+          <label class="wsr"><span>Projected refundable advances</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" id="ws_credit1" placeholder="0"></span></label>
+          <label class="wsr"><span>Cost that benefits other land or later phases</span><span class="wsi"><i>$</i><input type="number" min="0" step="any" id="ws_credit2" placeholder="0"></span></label>
+        </div></div>
+      </div>
+      <aside class="ws-res" aria-live="polite">
+        <div class="ws-res-t">Results</div>
+        <div class="rr"><span>Total subdivision costs</span><b id="r_gross">$0</b></div>
+        <div class="rr"><span>Less credits</span><b id="r_cred">$0</b></div>
+        <div class="rr strong"><span>Net subdivision costs</span><b id="r_net">$0</b></div>
+        <div class="rr"><span>Raw land cost</span><b id="r_land">$0</b></div>
+        <div class="rr"><span>Raw cost per lot</span><b id="r_raw">&ndash;</b></div>
+        <div class="rr"><span>Total land + subdivision</span><b id="r_all">$0</b></div>
+        <div class="rr strong hi"><span>Finished lot cost</span><b id="r_fin">&ndash;</b></div>
+        <div class="rr"><span>Expected lot price</span><b id="r_retail">&ndash;</b></div>
+        <div class="rr"><span>Margin per lot</span><b id="r_mar">&ndash;</b></div>
+        <div class="rr"><span>Margin %</span><b id="r_marp">&ndash;</b></div>
+        <div class="ws-note" id="ws_msg"></div>
+        <button class="btn-blue" id="ws_send" style="width:100%;justify-content:center;margin-top:12px;">Send to Land Development Proforma →</button>
+        <button class="btn-sm" id="ws_clear" style="width:100%;justify-content:center;margin-top:8px;">Clear worksheet</button>
+        <p class="ws-fine">Costs map to the proforma's hard and soft cost fields (per-lot items are divided by your lot count). Credits are not exported, and interest is left out because the proforma models financing separately. Estimates only, not engineering or accounting advice.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -381,12 +519,12 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
   <div class="wrap">
     <div class="ft-grid">
       <div class="ft-brand-col">
-        <a href="index" style="display:inline-flex;align-items:center;gap:8px;">
-          <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
-          <span style="font-family:var(--sans);font-size:15px;font-weight:800;color:white;letter-spacing:-.4px;">RE<span style="font-weight:400;">Proforma</span></span>
+        <a href="index" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+          <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
-        <p class="ft-note">All calculations and checklist progress run locally. Your data never leaves your device.</p>
+        <p class="ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
         <div class="ft-lbl">Tools</div>
@@ -394,7 +532,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <a href="index-multifamily">Multifamily</a>
           <a href="index-mixeduse">Commercial/NNN</a>
           <a href="index-land">Land Dev</a>
-          <a href="index-affordability">Home Affordability</a>
+          <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
         </div>
@@ -406,208 +544,149 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="case-study-nnn-retail">NNN Case Study</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
       </div>
       <div>
         <div class="ft-lbl">Company</div>
         <div class="ft-links" style="margin-bottom:18px;">
           <a href="about">About</a>
+          <a href="green-impact">Green &amp; Community</a>
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
         <div class="ft-lbl">Stay updated</div>
-        <div class="erow"><input type="email" class="ei" placeholder="your@email.com"><button class="eb">→</button></div>
+        <div class="erow"><input type="email" class="ei" placeholder="your@email.com" aria-label="Email address"><button class="eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="ft-bot">
-      <span>&copy; 2026 REProforma. Not legal, engineering, or financial advice.</span>
+      <span>&copy; 2026 REProforma. Not financial advice - REProforma is a real estate financial modeling platform developed by Dhruv Pratapagiri.</span>
       <div style="display:flex;gap:16px;"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
     </div>
   </div>
 </footer>
 
 <script>
-var CHECKLIST = [
-  {
-    id:'site', title:'Site Constraints & Opportunities', icon:'🔍',
-    sub:'Physical and market diligence before you tie up the parcel',
-    items:[
-      'Pull a current survey and title report — confirm legal lot lines, easements, liens, and encumbrances',
-      'Check FEMA flood zone designation and any floodplain development restrictions',
-      'Assess wetlands, steep slopes, and other environmentally sensitive areas on-site',
-      'Order a geotechnical / soils report to confirm the site can support planned construction',
-      'Confirm availability and capacity of water, sewer, electric, and gas at or near the site',
-      'Evaluate site access, road frontage, and existing traffic/road capacity',
-      'Identify any protected trees, habitat, or water bodies that constrain the buildable area',
-      'Pull comparable land and finished-lot sales to confirm the site supports your target product and price point',
-      'Confirm the parcel\'s size and shape can realistically yield the lot count your pro forma assumes'
-    ]
-  },
-  {
-    id:'gov', title:'Government Constraints & Opportunities', icon:'🏛️',
-    sub:'Zoning, entitlements, and the approval path',
-    items:[
-      'Confirm current zoning designation and the density/use it permits by right',
-      'Identify whether rezoning, a variance, or a special-use permit will be required',
-      'Research the jurisdiction\'s subdivision and platting regulations and timeline',
-      'Check conformance with the local comprehensive plan or growth boundary',
-      'Identify required environmental permits (wetlands disturbance, stormwater, NPDES)',
-      'Confirm school, fire, traffic, and utility impact fee schedules for the jurisdiction',
-      'Schedule a pre-application meeting with the planning department before submitting',
-      'Map out the approval sequence end to end: concept plan → preliminary plat → final plat → permits'
-    ]
-  },
-  {
-    id:'fin', title:'Project Financing', icon:'💰',
-    sub:'Sources, uses, and the numbers that make or break the deal',
-    items:[
-      'Build a preliminary sources & uses for acquisition plus full development cost',
-      'Shop acquisition & development (A&D) loan terms — rate, LTC/LTV, term, recourse',
-      'Determine the equity requirement and your target return (IRR / equity multiple)',
-      'Model the lot absorption schedule and the resulting development cash flow timing',
-      'If selling to a builder, structure the takedown: deposits, option fees, and release schedule',
-      'Size a contingency reserve for cost overruns and entitlement delay'
-    ],
-    link:{icon:'🗺️', title:'Model this stage in the Land Development Proforma', text:'Cash flow, loan-to-cost, lot absorption, and builder takedown milestones are already built — drop your numbers in and see if the deal clears your return target.', href:'index-land'}
-  },
-  {
-    id:'plan', title:'Site Plan', icon:'📐',
-    sub:'Turning entitlements into a buildable layout',
-    items:[
-      'Engage a civil engineer / land planner to produce a preliminary plat',
-      'Confirm final lot yield, street layout, and open space / amenity allocation',
-      'Verify setbacks, drainage easements, and utility corridor placement on every lot',
-      'Design the stormwater management and detention system to local standards',
-      'Confirm the plan meets the jurisdiction\'s subdivision design standards (lot width, frontage, etc.)',
-      'Circulate the plan for utility company and fire marshal review before final plat'
-    ]
-  },
-  {
-    id:'const', title:'Construction Sequencing', icon:'🚜',
-    sub:'The physical build-out, roughly in the order it happens',
-    items:[
-      'Mass grading and erosion/sediment control installation',
-      'Install trunk sewer, water, and storm drainage lines',
-      'Rough-grade roads; install curb, gutter, and base paving',
-      'Install dry utilities — electric, gas, telecom/fiber',
-      'Final paving, street lighting, signage, and landscaping',
-      'Punch-list, bond release, and final plat recording'
-    ]
-  },
-  {
-    id:'builder', title:'If Selling Lots to a Builder', icon:'🤝',
-    sub:'Where the land developer\'s deal ends and the homebuilder\'s begins',
-    items:[
-      'Negotiate the purchase & sale or lot option agreement, including pricing escalation',
-      'Confirm builder deposit size and which milestones are non-refundable',
-      'Define the finished-lot specification the builder is actually buying (grading, utility stubs, etc.)',
-      'Set the delivery/takedown schedule and remedies if either side defaults',
-      'Confirm who carries the lots (and the risk) between final plat and builder closing'
-    ],
-    link:{icon:'🗺️', title:'Builder takedown modeling is already in the tool', text:'The Land Development Proforma models builder deposit milestones and takedown pacing directly — use it to pressure-test the schedule you negotiate here.', href:'index-land'}
-  }
-];
+var STAGES = [{"id": "screen", "title": "Screen the Property", "icon": "\ud83d\udd0e", "total": 14}, {"id": "walk", "title": "Walk the Site & Inventory Resources", "icon": "\ud83e\udd7e", "total": 16}, {"id": "invest", "title": "Additional Investigations", "icon": "\ud83e\uddea", "total": 15}, {"id": "gov", "title": "Government Constraints & Opportunities", "icon": "\ud83c\udfdb\ufe0f", "total": 15}, {"id": "approval", "title": "Approval Path: Permits, Plans & Fees", "icon": "\ud83d\uddc2\ufe0f", "total": 18}, {"id": "fin", "title": "Project Financing", "icon": "\ud83d\udcb0", "total": 14}, {"id": "plan", "title": "Site Plan & Community", "icon": "\ud83d\udcd0", "total": 12}, {"id": "const", "title": "Construction Sequencing", "icon": "\ud83d\ude9c", "total": 22}, {"id": "builder", "title": "If Selling Lots to a Builder", "icon": "\ud83e\udd1d", "total": 9}];
+var WSF = [{"t": "eng", "k": "tot"}, {"t": "geotech", "k": "tot"}, {"t": "grading", "k": "lot"}, {"t": "demo", "k": "tot"}, {"t": "wetUtil", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "grading", "k": "lot"}, {"t": "stormwater", "k": "tot"}, {"t": "stormwater", "k": "tot"}, {"t": "stormwater", "k": "tot"}, {"t": "stormwater", "k": "tot"}, {"t": "curb", "k": "lot"}, {"t": "paving", "k": "lot"}, {"t": "curb", "k": "lot"}, {"t": "paving", "k": "lot"}, {"t": "paving", "k": "lot"}, {"t": "paving", "k": "lot"}, {"t": "lighting", "k": "tot"}, {"t": "lighting", "k": "tot"}, {"t": "landscape", "k": "lot"}, {"t": "landscape", "k": "lot"}, {"t": "landscape", "k": "lot"}, {"t": "landscape", "k": "lot"}, {"t": "landscape", "k": "lot"}, {"t": "miscSoft", "k": "tot"}, {"t": "dryUtil", "k": "lot"}, {"t": "dryUtil", "k": "lot"}, {"t": "dryUtil", "k": "lot"}, {"t": "dryUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "wetUtil", "k": "lot"}, {"t": "offSite", "k": "tot"}, {"t": "offSite", "k": "tot"}, {"t": "offSite", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "permits", "k": "tot"}, {"t": "geotech", "k": "tot"}, {"t": "miscSoft", "k": "tot"}, {"t": "miscSoft", "k": "tot"}, {"t": "hoa", "k": "tot"}, {"t": null, "k": "tot"}, {"t": "miscSoft", "k": "tot"}, {"t": "miscSoft", "k": "tot"}];
+var KEY = 'reproforma_land_checklist_v1';
+var WKEY = 'reproforma_land_ws_v1';
+function ls(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return {}; } }
+function sv(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function ga(a,p){ try{ if(typeof gtag==='function') gtag('event',a,p); }catch(e){} }
+function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
 
-var STORAGE_KEY = 'reproforma_land_checklist_v1';
-
-function loadState(){
-  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; }
-}
-function saveState(state){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-}
-
-function render(){
-  var state = loadState();
-  var root = document.getElementById('checklistRoot');
-  var html = '';
-  CHECKLIST.forEach(function(sec, si){
-    var doneCount = 0;
-    var itemsHtml = '';
-    sec.items.forEach(function(text, ii){
-      var key = sec.id + '_' + ii;
-      var checked = !!state[key];
-      if(checked) doneCount++;
-      itemsHtml += '<div class="cl-item'+(checked?' done':'')+'">'
-        + '<input type="checkbox" class="cl-cb" id="cb_'+key+'" data-key="'+key+'"'+(checked?' checked':'')+'>'
-        + '<label class="cl-txt" for="cb_'+key+'">'+text+'</label>'
-        + '</div>';
-    });
-    if(sec.link){
-      itemsHtml += '<div class="cl-link-card"><div class="ic">'+sec.link.icon+'</div>'
-        + '<div class="tx"><b>'+sec.link.title+'</b>'+sec.link.text+'</div>'
-        + '<a class="go" href="'+sec.link.href+'">Open →</a></div>';
-    }
-    var pct = Math.round(100*doneCount/sec.items.length);
-    html += '<div class="cl-block" id="block_'+sec.id+'" data-idx="'+si+'">'
-      + '<div class="cl-head" onclick="toggleBlock(\''+sec.id+'\')">'
-      + '<div class="cl-num">'+(si+1)+'</div>'
-      + '<div class="cl-head-txt"><div class="cl-head-t">'+sec.icon+' '+sec.title+'</div><div class="cl-head-s">'+sec.sub+'</div></div>'
-      + '<div class="cl-head-pct" id="pct_'+sec.id+'">'+doneCount+'/'+sec.items.length+'</div>'
-      + '<svg class="cl-chevron" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>'
-      + '</div>'
-      + '<div class="cl-body">'+itemsHtml+'</div>'
-      + '</div>';
+/* ---- checklist ---- */
+function refresh(){
+  var st = ls(KEY), tot = 0, done = 0, chips = '';
+  STAGES.forEach(function(s){
+    var d = 0;
+    for(var i=0;i<s.total;i++){ if(st[s.id+'_'+i]) d++; }
+    tot += s.total; done += d;
+    var p = document.getElementById('pct_'+s.id); if(p) p.textContent = d+'/'+s.total;
+    chips += '<div class="prog-chip"><div class="prog-chip-t">'+s.icon+' '+s.title+'</div><div class="prog-chip-n">'+d+'/'+s.total+'</div></div>';
   });
-  root.innerHTML = html;
-  // open first section by default
-  var first = document.getElementById('block_'+CHECKLIST[0].id);
-  if(first) first.classList.add('open');
-
-  root.querySelectorAll('.cl-cb').forEach(function(cb){
+  var c = document.getElementById('progChips'); if(c) c.innerHTML = chips;
+  var pct = tot ? Math.round(100*done/tot) : 0;
+  var b = document.getElementById('progBarOverall'); if(b) b.style.width = pct+'%';
+  var t = document.getElementById('progPctTxt'); if(t) t.textContent = pct+'% complete ('+done+'/'+tot+')';
+}
+function initChecklist(){
+  var st = ls(KEY);
+  document.querySelectorAll('.cl-cb').forEach(function(cb){
+    var on = !!st[cb.dataset.key];
+    cb.checked = on;
+    cb.closest('.cl-item').classList.toggle('done', on);
     cb.addEventListener('change', function(){
-      var state = loadState();
-      state[this.dataset.key] = this.checked;
-      saveState(state);
+      var s = ls(KEY); s[this.dataset.key] = this.checked; sv(KEY, s);
       this.closest('.cl-item').classList.toggle('done', this.checked);
-      updateProgress();
-      gaEventSafe('deal_saved', {tool:'land_checklist'});
+      refresh();
+      ga('checklist_item_toggled', {tool:'land_checklist', stage:this.dataset.stage});
     });
   });
-
-  updateProgress();
+  refresh();
 }
-
-function toggleBlock(id){
-  var b = document.getElementById('block_'+id);
-  if(b) b.classList.toggle('open');
-}
-
-function updateProgress(){
-  var state = loadState();
-  var totalItems = 0, totalDone = 0;
-  var chipsHtml = '';
-  CHECKLIST.forEach(function(sec){
-    var done = 0;
-    sec.items.forEach(function(t, ii){
-      totalItems++;
-      if(state[sec.id+'_'+ii]){ done++; totalDone++; }
-    });
-    totalItems = totalItems; // items counted
-    var pctEl = document.getElementById('pct_'+sec.id);
-    if(pctEl) pctEl.textContent = done+'/'+sec.items.length;
-    chipsHtml += '<div class="prog-chip"><div class="prog-chip-t">'+sec.icon+' '+sec.title+'</div><div class="prog-chip-n">'+done+'/'+sec.items.length+'</div></div>';
-  });
-  var chips = document.getElementById('progChips');
-  if(chips) chips.innerHTML = chipsHtml;
-  var pct = totalItems ? Math.round(100*totalDone/totalItems) : 0;
-  var bar = document.getElementById('progBarOverall');
-  if(bar) bar.style.width = pct+'%';
-  var txt = document.getElementById('progPctTxt');
-  if(txt) txt.textContent = pct+'% complete ('+totalDone+'/'+totalItems+')';
-}
-
 function resetChecklist(){
   if(!confirm('Clear all checked items? This cannot be undone.')) return;
-  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
-  render();
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  initChecklist();
 }
 
-function gaEventSafe(action, params){
-  try{ if(typeof gtag === 'function') gtag('event', action, params); }catch(e){}
+/* ---- worksheet ---- */
+function num(id){ var e = document.getElementById(id); var v = e ? parseFloat(e.value) : 0; return isFinite(v) && v > 0 ? v : 0; }
+function compute(){
+  var gross = 0;
+  WSF.forEach(function(f,i){ gross += num('ws_'+i); });
+  var cred = num('ws_credit1') + num('ws_credit2');
+  var net = Math.max(0, gross - cred);
+  var land = num('ws_land'), lots = num('ws_lots'), retail = num('ws_retail');
+  var all = land + net;
+  return {gross:gross, cred:cred, net:net, land:land, lots:lots, retail:retail, all:all,
+    raw: lots ? land/lots : null, fin: lots ? all/lots : null,
+    mar: (lots && retail) ? retail - all/lots : null,
+    marp: (lots && retail) ? (retail - all/lots)/retail*100 : null};
+}
+function show(id, v, fmt){ var e = document.getElementById(id); if(e) e.textContent = (v === null || v === undefined) ? '\u2013' : fmt(v); }
+function renderWs(){
+  var r = compute();
+  show('r_gross', r.gross, money); show('r_cred', r.cred, money); show('r_net', r.net, money);
+  show('r_land', r.land, money); show('r_raw', r.raw, money); show('r_all', r.all, money);
+  show('r_fin', r.fin, money); show('r_retail', r.retail || null, money);
+  show('r_mar', r.mar, function(v){ return (v<0?'-':'') + money(Math.abs(v)); });
+  show('r_marp', r.marp, function(v){ return v.toFixed(1)+'%'; });
+  var m = document.getElementById('ws_msg');
+  if(m){
+    if(r.cred > r.gross && r.gross > 0) m.textContent = 'Credits exceed total costs, so net costs are shown as $0.';
+    else if(!r.lots && (r.land || r.gross)) m.textContent = 'Enter your estimated lot count to see per-lot figures.';
+    else m.textContent = '';
+  }
+}
+function saveWs(){
+  var o = {};
+  document.querySelectorAll('#worksheet input').forEach(function(e){ if(e.value !== '') o[e.id] = e.value; });
+  sv(WKEY, o);
+}
+function initWs(){
+  var o = ls(WKEY);
+  document.querySelectorAll('#worksheet input').forEach(function(e){
+    if(o[e.id] !== undefined) e.value = o[e.id];
+    e.addEventListener('input', function(){ saveWs(); renderWs(); });
+  });
+  renderWs();
+  document.getElementById('ws_clear').addEventListener('click', function(){
+    if(!confirm('Clear every number in the worksheet?')) return;
+    document.querySelectorAll('#worksheet input').forEach(function(e){ e.value = ''; });
+    try{ localStorage.removeItem(WKEY); }catch(e){}
+    renderWs();
+  });
+  document.getElementById('ws_send').addEventListener('click', sendToProforma);
+}
+function buildExport(){
+  var lots = num('ws_lots'), out = {}, perLot = {};
+  WSF.forEach(function(f,i){
+    var v = num('ws_'+i); if(!v || !f.t) return;
+    if(f.k === 'lot') perLot[f.t] = (perLot[f.t]||0) + v; else out[f.t] = (out[f.t]||0) + v;
+  });
+  var lotMissing = Object.keys(perLot).length > 0 && !lots;
+  Object.keys(perLot).forEach(function(k){ if(lots) out[k] = (out[k]||0) + perLot[k]/lots; });
+  Object.keys(out).forEach(function(k){ out[k] = Math.round(out[k]); });
+  var land = num('ws_land'); if(land) out.landCost = Math.round(land);
+  return {data:out, lotMissing:lotMissing};
+}
+function sendToProforma(){
+  var b = buildExport(), m = document.getElementById('ws_msg');
+  if(b.lotMissing){ if(m) m.textContent = 'Add your estimated lot count first: per-lot items in the proforma need it.'; return; }
+  if(!Object.keys(b.data).length){ if(m) m.textContent = 'Enter at least one cost first.'; return; }
+  ga('checklist_worksheet_export', {tool:'land_checklist', fields:Object.keys(b.data).length});
+  window.location.href = 'index-land?ws=' + encodeURIComponent(JSON.stringify(b.data));
 }
 
-render();
+/* ---- print: open every stage ---- */
+window.addEventListener('beforeprint', function(){ document.querySelectorAll('details.cl-block').forEach(function(d){ d.setAttribute('open',''); }); });
+
+initChecklist();
+initWs();
 
 (function(){
   var mb=document.getElementById('mobBtn'),mm=document.getElementById('mob-menu');
@@ -618,10 +697,11 @@ render();
     if(!w||!p)return;var t;
     w.addEventListener('mouseenter',function(){clearTimeout(t);p.classList.add('open');});
     w.addEventListener('mouseleave',function(){t=setTimeout(function(){p.classList.remove('open');},180);});
-    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open');closeAll();if(!o)p.classList.add('open');});
+    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open'),hov=window.matchMedia&&matchMedia('(hover:hover)').matches;closeAll();if(!o||hov)p.classList.add('open');});
   });
   document.addEventListener('click',function(e){if(!e.target.closest('.ddr'))closeAll();});
 })();
 </script>
+<script src="site-theme.js" defer></script>
 </body>
 </html>

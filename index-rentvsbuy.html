@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
@@ -30,17 +30,19 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
-<link rel="icon" type="image/png" href="favicon.ico">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 
 
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b;}
+body{font-family:'Geist',sans-serif;background:#f8fafc;color:#1e293b;}
 a{text-decoration:none;color:inherit;}
 .nav-dd{display:none;position:absolute;left:0;top:100%;background:white;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid #f1f5f9;z-index:50;min-width:220px;padding:6px 0;}
 .nav-dd.open{display:block;}.nav-wrap{position:relative;}
-.nav-btn{font-size:13px;background:none;border:none;cursor:pointer;padding:20px 0;color:#525252;font-family:'Inter',sans-serif;}
+.nav-btn{font-size:13px;background:none;border:none;cursor:pointer;padding:20px 0;color:#525252;font-family:'Geist',sans-serif;}
 .nav-item{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:13px;color:#374151;text-decoration:none;border-left:2px solid transparent;}
 .nav-item:hover,.nav-item.cur{background:#eff6ff;color:#0043ce;border-left-color:#0043ce;}
 .nav-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
@@ -56,16 +58,16 @@ a{text-decoration:none;color:inherit;}
 .ct{font-size:14px;font-weight:600;}
 .f{margin-bottom:10px;}
 .lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
-.inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Inter',sans-serif;color:#1e293b;background:white;outline:none;}
+.inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Geist',sans-serif;color:#1e293b;background:white;outline:none;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
 .s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
 .tab-bar{display:flex;border-bottom:1px solid #e2e8f0;background:white;overflow-x:auto;}
-.tb{padding:12px 18px;font-size:13px;font-weight:500;color:#64748b;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;}
+.tb{padding:12px 18px;font-size:13px;font-weight:500;color:#64748b;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font-family:'Geist',sans-serif;}
 .tb.on{color:#0043ce;border-bottom-color:#0043ce;font-weight:600;}
 .tp{display:none;}.tp.on{display:block;}
-.btn-b{background:#0043ce;color:white;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;}
-.btn-o{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;}
+.btn-b{background:#0043ce;color:white;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;}
+.btn-o{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;font-family:'Geist',sans-serif;}
 .cr{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid #f8fafc;font-size:13px;}
 .cr:hover{background:#fafbff;}
 .cr.tot{font-weight:700;border-radius:6px;}
@@ -93,137 +95,77 @@ a{text-decoration:none;color:inherit;}
 }
 </style>
 <style id="repro-nav-footer">
-/* ── REProforma Nav + Footer ── */
-/* Scoped so tool CSS wins for everything else */
+/* ── REProforma Nav + Footer (shared design system, light) ── */
 :root{
-  --repro-blue:#2563eb;
-  --repro-blue-l:#3b82f6;
-  --repro-blue-bg:#eff6ff;
-  --repro-border:#e4e4e7;
-  --repro-ink:#09090b;
-  --repro-ink2:#18181b;
-  --repro-muted:#71717a;
-  --repro-off:#fafafa;
-  --repro-dark:#0f172a;
-  --repro-dark2:#111827;
-  --repro-green:#16a34a;
-  --repro-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
-  --repro-shadow-lg:0 12px 40px rgba(0,0,0,.12);
-  --repro-mono:'Geist Mono',monospace;
-  --repro-sans:'DM Sans',sans-serif;
+  --repro-blue:#2563eb;--repro-blue-l:#3b82f6;--repro-blue-bg:#e9f0ff;
+  --repro-border:#e2e6ee;--repro-ink:#0a0c12;--repro-ink2:#1a1e29;--repro-muted:#677085;--repro-off:#f0f2f7;
+  --repro-dark:#0f172a;--repro-dark2:#111827;--repro-green:#16a34a;
+  --repro-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --repro-shadow-lg:0 14px 36px rgba(16,24,40,.12);
+  --repro-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --repro-sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-
 /* NAV */
-.repro-nav{
-  position:sticky;top:0;z-index:9999;height:60px;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(0,0,0,.06);
-  box-shadow:0 1px 0 rgba(0,0,0,.04);
-}
-.repro-nav-inner{
-  max-width:1280px;margin:0 auto;padding:0 24px;
-  display:flex;align-items:center;justify-content:space-between;
-  height:100%;gap:16px;
-}
+.repro-nav{position:sticky;top:0;z-index:9999;height:64px;background:rgba(246,247,250,.86);
+  backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--repro-border);}
+.repro-nav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px;}
 .repro-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;text-decoration:none;}
-.repro-wm{font-family:var(--repro-sans);font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1;}
-.repro-wm .r{color:var(--repro-blue);}
-.repro-wm .p{color:var(--repro-blue);font-weight:400;}
-.repro-nav-links{display:flex;align-items:center;gap:1px;margin-left:auto;}
-.repro-nl{
-  font-size:13px;font-weight:500;color:var(--repro-muted);
-  padding:6px 12px;border-radius:7px;cursor:pointer;
-  border:none;background:none;font-family:var(--repro-sans);
-  display:inline-flex;align-items:center;gap:4px;
-  transition:color .15s,background .15s;white-space:nowrap;
-  text-decoration:none;
-}
-.repro-nl:hover{color:var(--repro-ink);background:var(--repro-off);}
-.repro-nl.on{color:var(--repro-blue);font-weight:600;}
-.repro-cta{
-  background:var(--repro-blue);color:white;
-  font-family:var(--repro-sans);font-size:13px;font-weight:700;
-  padding:8px 18px;border-radius:9px;border:none;cursor:pointer;
-  flex-shrink:0;transition:background .15s;white-space:nowrap;
-  text-decoration:none;display:inline-block;
-}
+.repro-wm{font-family:var(--repro-sans);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1;}
+.repro-wm .r{color:var(--repro-blue);}.repro-wm .p{color:var(--repro-blue);font-weight:400;}
+.repro-nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.repro-nl{font-size:14px;font-weight:500;color:#464e60;padding:7px 13px;border-radius:10px;cursor:pointer;border:none;background:none;
+  font-family:var(--repro-sans);display:inline-flex;align-items:center;gap:4px;transition:color .15s,background .15s;white-space:nowrap;text-decoration:none;}
+.repro-nl:hover{color:var(--repro-ink);background:#e8ebf2;}
+.repro-nl.on{color:var(--repro-ink);background:#e8ebf2;font-weight:600;}
+.repro-cta{background:#2563eb;color:#fff;font-family:var(--repro-sans);font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:none;cursor:pointer;
+  flex-shrink:0;transition:background .15s;white-space:nowrap;text-decoration:none;display:inline-block;margin-left:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 12px rgba(37,99,235,.28);}
 .repro-cta:hover{background:#1d4ed8;}
-
 /* DROPDOWN */
 .repro-ddr{position:relative;display:inline-block;}
-.repro-ddp{
-  display:none;position:absolute;top:calc(100%+6px);left:0;
-  background:white;border:1px solid var(--repro-border);border-radius:12px;
-  box-shadow:var(--repro-shadow-lg);padding:8px;min-width:216px;z-index:10000;
-}
+.repro-ddp{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--repro-border);border-radius:14px;
+  box-shadow:var(--repro-shadow-lg);padding:8px;min-width:216px;z-index:10000;}
 .repro-ddp.right{left:auto;right:0;}
 .repro-ddp.open{display:block;}
-.repro-dds{
-  font-family:var(--repro-mono);font-size:9px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);
-  padding:6px 10px 3px;
-}
-.repro-ddi{
-  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;
-  font-size:13px;color:var(--repro-ink2);transition:background .1s,color .1s;
-  text-decoration:none;
-}
+.repro-dds{font-family:var(--repro-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:6px 10px 3px;}
+.repro-ddi{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--repro-ink2);transition:background .1s,color .1s;text-decoration:none;}
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
 .repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
 .repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
-
 /* FOOTER */
-.repro-footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
-.repro-ft-inner{max-width:1280px;margin:0 auto;padding:0 24px;}
+.repro-footer{background:#06090f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
+.repro-ft-inner{max-width:1100px;margin:0 auto;padding:0 16px;}
 .repro-ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
-.repro-ft-brand p{font-size:12px;color:rgba(255,255,255,.35);line-height:1.65;max-width:220px;margin-top:12px;}
-.repro-ft-note{font-size:11px;color:rgba(255,255,255,.15);margin-top:8px;line-height:1.5;}
-.repro-ft-lbl{font-family:var(--repro-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;}
+.repro-ft-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;max-width:230px;margin-top:12px;}
+.repro-ft-note{font-size:11px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;}
 .repro-ft-links{display:flex;flex-direction:column;gap:8px;}
-.repro-ft-links a{font-size:12px;color:rgba(255,255,255,.35);transition:color .15s;text-decoration:none;}
-.repro-ft-links a:hover{color:rgba(255,255,255,.75);}
-.repro-ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:11px;color:rgba(255,255,255,.2);}
-.repro-ft-bot a{color:rgba(255,255,255,.2);text-decoration:none;}.repro-ft-bot a:hover{color:rgba(255,255,255,.5);}
+.repro-ft-links a{font-size:13px;color:rgba(255,255,255,.58);transition:color .15s;text-decoration:none;}
+.repro-ft-links a:hover{color:#fff;}
+.repro-ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);}
+.repro-ft-bot a{color:rgba(255,255,255,.5);text-decoration:none;}.repro-ft-bot a:hover{color:#fff;}
 .repro-email-row{display:flex;margin-top:14px;}
-.repro-ei{flex:1;padding:8px 10px;border-radius:7px 0 0 7px;border:1px solid rgba(255,255,255,.12);border-right:none;background:rgba(255,255,255,.05);font-size:12px;color:white;outline:none;min-width:0;}
-.repro-ei::placeholder{color:rgba(255,255,255,.25);}
-.repro-eb{background:var(--repro-blue);color:white;border:none;padding:8px 14px;border-radius:0 7px 7px 0;font-size:12px;font-weight:600;cursor:pointer;}
+.repro-ei{flex:1;padding:8px 10px;border-radius:8px 0 0 8px;border:1px solid rgba(255,255,255,.14);border-right:none;background:rgba(255,255,255,.05);font-size:13px;color:#fff;outline:none;min-width:0;font-family:var(--repro-sans);}
+.repro-ei::placeholder{color:rgba(255,255,255,.4);}
+.repro-eb{background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:0 8px 8px 0;font-size:13px;font-weight:600;cursor:pointer;}
 .repro-eb:hover{background:#1d4ed8;}
-
 /* OTHER TOOLS SECTION */
-.repro-other-tools{max-width:1280px;margin:0 auto;padding:40px 24px 0;border-top:1px solid var(--repro-border);margin-top:40px;}
+.repro-other-tools{max-width:1100px;margin:0 auto;padding:40px 16px 0;border-top:1px solid var(--repro-border);margin-top:40px;}
 .repro-other-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--repro-muted);margin-bottom:14px;}
 .repro-other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.repro-tool-link{
-  background:var(--repro-off);border:1px solid var(--repro-border);border-radius:9px;
-  padding:12px 16px;display:flex;align-items:center;gap:8px;
-  font-size:13px;color:var(--repro-ink2);font-weight:500;
-  text-decoration:none;transition:box-shadow .15s,border-color .15s;
-}
-.repro-tool-link:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:#bfdbfe;color:var(--repro-blue);}
-
+.repro-tool-link{background:var(--repro-off);border:1px solid var(--repro-border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--repro-ink2);font-weight:500;text-decoration:none;transition:box-shadow .15s,border-color .15s;}
+.repro-tool-link:hover{box-shadow:0 4px 16px rgba(16,24,40,.08);border-color:#c3d5fb;color:var(--repro-blue);}
 /* MOBILE NAV */
-.repro-mob-menu{
-  display:none;background:white;border-top:1px solid var(--repro-border);
-  padding:14px 18px 18px;box-shadow:0 4px 12px rgba(0,0,0,.08);
-}
+.repro-mob-menu{display:none;background:#fff;border-top:1px solid var(--repro-border);padding:14px 18px 18px;box-shadow:0 4px 12px rgba(16,24,40,.08);}
 .repro-mob-home{display:block;padding:8px 0;font-size:14px;font-weight:700;color:var(--repro-blue);border-bottom:1px solid var(--repro-border);margin-bottom:10px;text-decoration:none;}
-.repro-mob-section{font-family:var(--repro-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:6px 0 4px;}
+.repro-mob-section{font-family:var(--repro-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:10px 0 4px;}
 .repro-mob-item{display:block;padding:7px 0;font-size:13px;color:var(--repro-ink2);text-decoration:none;}
-.repro-mob-cta{display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:white;background:var(--repro-blue);border-radius:8px;text-decoration:none;}
-
-@media(max-width:640px){
-  .repro-nav-links,.repro-cta{display:none;}
-  .repro-mob-btn{display:flex;}
-  .repro-ft-grid{grid-template-columns:1fr;}
-  .repro-other-grid{grid-template-columns:1fr 1fr;}
-}
-@media(max-width:900px){
-  .repro-ft-grid{grid-template-columns:1fr 1fr;}
-  .repro-ft-brand{grid-column:1/-1;}
-}
+.repro-mob-cta{display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#2563eb;border-radius:10px;text-decoration:none;}
+@media(max-width:640px){.repro-nav-links,.repro-cta{display:none;}.repro-mob-btn{display:flex;}.repro-ft-grid{grid-template-columns:1fr;}.repro-other-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.repro-ft-grid{grid-template-columns:1fr 1fr;}.repro-ft-brand{grid-column:1/-1;}}
 </style>
 
 <!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
@@ -244,54 +186,63 @@ a{text-decoration:none;color:inherit;}
 <nav class="repro-nav">
   <div class="repro-nav-inner">
     <a href="index" class="repro-logo">
-      <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
       <span class="repro-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
     </a>
     <div class="repro-nav-links" id="repro-nav-links">
       <a href="index" class="repro-nl">Home</a>
       <div class="repro-ddr" id="rddT">
-        <button class="repro-nl" id="rddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <button class="repro-nl on" id="rddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
         <div class="repro-ddp" id="rddTm">
           <div class="repro-dds">Investment Analysis</div>
-<a class="repro-ddi" href="index-multifamily">🏢 Multifamily Acquisition</a>
-<a class="repro-ddi" href="index-mixeduse">🏬 Commercial &amp; NNN Retail</a>
-<a class="repro-ddi" href="index-land">🗺️ Land Development</a>
+          <a class="repro-ddi" href="index-multifamily">Multifamily Acquisition</a>
+          <a class="repro-ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
+          <a class="repro-ddi" href="index-land">Land Development</a>
           <div class="repro-sep"></div>
           <div class="repro-dds">Personal Finance</div>
-<a class="repro-ddi" href="index-affordability">🏠 Home Affordability</a>
-<a class="repro-ddi cur" href="index-rentvsbuy">⚖️ Rent vs. Own</a>
-<a class="repro-ddi" href="index-mortgage-payoff">📅 Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-affordability">Home Affordability</a>
+          <a class="repro-ddi cur" href="index-rentvsbuy">Rent vs. Own</a>
+          <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
         <button class="repro-nl" id="rddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
-        <div class="repro-ddp right" id="rddLm" style="min-width:230px;">
+        <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
           <div class="repro-dds">Guides</div>
-<a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting 2025</a>
-<a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
-<a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
-          <a class="repro-ddi" href="land-development-checklist">🧩 Land Development Checklist</a>
+          <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
+          <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
+          <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
           <div class="repro-sep"></div>
-          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE Cap Rates 2026 ↗</a>
+          <div class="repro-dds">Resources</div>
+          <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
+          <div class="repro-sep"></div>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
     </div>
     <a href="about" class="repro-cta">Let's talk</a>
-    <button class="repro-mob-btn" id="repro-mob-btn" aria-label="Menu">
-      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
+    <button class="repro-mob-btn" id="repro-mob-btn" aria-label="Menu"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
   <div class="repro-mob-menu" id="repro-mob-menu">
     <a href="index" class="repro-mob-home">Home</a>
     <div class="repro-mob-section">Tools</div>
-    <a href="index-multifamily" class="repro-mob-item">🏢 Multifamily</a>
-    <a href="index-mixeduse" class="repro-mob-item">🏬 Commercial/NNN</a>
-    <a href="index-land" class="repro-mob-item">🗺️ Land Development</a>
-    <a href="index-affordability" class="repro-mob-item">🏠 Affordability</a>
-    <a href="index-rentvsbuy" class="repro-mob-item">⚖️ Rent vs. Own</a>
-    <a href="index-mortgage-payoff" class="repro-mob-item">📅 Mortgage Payoff</a>
-    <a href="land-development-checklist" class="repro-mob-item" style="color:var(--blue);font-weight:700;">🧩 Land Dev Checklist</a>
+    <a href="index-multifamily" class="repro-mob-item">Multifamily</a>
+    <a href="index-mixeduse" class="repro-mob-item">Commercial/NNN</a>
+    <a href="index-land" class="repro-mob-item">Land Development</a>
+    <a href="index-affordability" class="repro-mob-item">Affordability</a>
+    <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
+    <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <div class="repro-mob-section">Learn</div>
+    <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
+    <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
+    <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
+    <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
+    <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
+    <a href="about" class="repro-mob-item">About</a>
     <a href="about" class="repro-mob-cta">Let's talk</a>
   </div>
 </nav>
@@ -456,9 +407,9 @@ a{text-decoration:none;color:inherit;}
   <div class="repro-ft-inner">
     <div class="repro-ft-grid">
       <div class="repro-ft-brand">
-        <a href="index" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
-          <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
-          <span style="font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;color:white;letter-spacing:-.4px;">RE<span style="font-weight:400;">Proforma</span></span>
+        <a href="index" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+          <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
@@ -469,7 +420,7 @@ a{text-decoration:none;color:inherit;}
           <a href="index-multifamily">Multifamily</a>
           <a href="index-mixeduse">Commercial/NNN</a>
           <a href="index-land">Land Dev</a>
-          <a href="index-affordability">Home Affordability</a>
+          <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
         </div>
@@ -481,20 +432,24 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
-          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2025" target="_blank">CBRE 2026 ↗</a>
+          <a href="case-study-nnn-retail">NNN Case Study</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
       </div>
       <div>
         <div class="repro-ft-lbl">Company</div>
         <div class="repro-ft-links" style="margin-bottom:18px;">
-          <a href="about">About</a><a href="privacy">Privacy</a><a href="terms">Terms</a>
+          <a href="about">About</a>
+          <a href="green-impact">Green &amp; Community</a>
+          <a href="privacy">Privacy</a>
+          <a href="terms">Terms</a>
         </div>
         <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com"><button class="repro-eb">→</button></div>
+        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">
-      <span>&copy; 2026 REProforma. Not financial advice.</span>
+      <span>&copy; 2026 REProforma. Not financial advice - REProforma is a real estate financial modeling platform developed by Dhruv Pratapagiri.</span>
       <div style="display:flex;gap:16px;"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
     </div>
   </div>
@@ -510,7 +465,7 @@ a{text-decoration:none;color:inherit;}
     if(!w||!p)return;var t;
     w.addEventListener('mouseenter',function(){clearTimeout(t);p.classList.add('open');});
     w.addEventListener('mouseleave',function(){t=setTimeout(function(){p.classList.remove('open');},180);});
-    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open');closeAll();if(!o)p.classList.add('open');});
+    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open'),hov=window.matchMedia&&matchMedia('(hover:hover)').matches;closeAll();if(!o||hov)p.classList.add('open');});
   });
   document.addEventListener('click',function(e){if(!e.target.closest('.repro-ddr'))closeAll();});
 })();
