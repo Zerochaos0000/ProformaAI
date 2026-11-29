@@ -319,8 +319,8 @@ a{color:inherit;text-decoration:none;}
 footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
 .ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
 .ft-p{font-size:13px;color:rgba(255,255,255,.32);line-height:1.7;max-width:230px;margin-top:14px;}
-.ft-note{font-size:11px;color:rgba(255,255,255,.14);margin-top:10px;line-height:1.6;}
-.ft-lbl{font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.1em;
+.ft-note{font-size:12px;color:rgba(255,255,255,.14);margin-top:10px;line-height:1.6;}
+.ft-lbl{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;
   text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px;}
 .ft-links{display:flex;flex-direction:column;gap:9px;}
 .ft-links a{font-size:13px;color:rgba(255,255,255,.32);transition:color .15s;}
@@ -364,10 +364,10 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
 .page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;}
 .page-hero-inner{max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
 .page-lbl{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:12px;}
-.page-h1{font-family:var(--sans);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-.05em;color:white;line-height:1.15;margin-bottom:10px;}
-.page-sub{font-size:15px;color:rgba(255,255,255,.5);line-height:1.7;max-width:560px;}
+.page-h1{font-family:var(--sans);font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;letter-spacing:-.04em;color:white;line-height:1.15;margin-bottom:10px;}
+.page-sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;max-width:560px;}
 .page-body{max-width:780px;margin:0 auto;padding:56px 32px 88px;}
-.page-body h2{font-family:var(--sans);font-size:1.35rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.page-body h2{font-family:var(--sans);font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
 .page-body h3{font-size:1rem;font-weight:700;color:var(--ink2);margin:20px 0 8px;}
 .page-body p{font-size:15px;color:#374151;line-height:1.8;margin-bottom:14px;}
 .page-body ul,.page-body ol{margin:0 0 14px 22px;}
@@ -410,7 +410,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
   gtag('js', new Date());
   gtag('config', 'G-LH8SQ9TVZ8', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.href.split('#')[0]
   });
 </script>
 </head>
@@ -453,19 +453,24 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
         <div class="ddp" id="ddLm" style="min-width:240px;left:auto;right:0;">
           <div class="ddcols">
             <div class="ddc">
-              <div class="dds">Guides</div>
+              <div class="dds">Home Buyer Guides</div>
+              <a class="ddi" href="how-much-house-can-i-afford">How Much House Can I Afford?</a>
+              <a class="ddi" href="fha-vs-conventional-loan">FHA vs. Conventional Loan</a>
+              <a class="ddi" href="is-refinancing-worth-it">Is Refinancing Worth It?</a>
+              <a class="ddi" href="what-is-house-hacking">What Is House Hacking?</a>
+              <a class="ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+            </div>
+            <div class="ddc">
+              <div class="dds">Investor Guides</div>
               <a class="ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
               <a class="ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
               <a class="ddi" href="land-development-proforma-guide">Land Development Guide</a>
-            </div>
-            <div class="ddc">
-              <div class="dds">Checklists &amp; Terms</div>
               <a class="ddi" href="land-development-checklist">Land Development Checklist</a>
-              <a class="ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
-              <a class="ddi" href="glossary">Real Estate Glossary</a>
             </div>
             <div class="ddc">
-              <div class="dds">Case Studies &amp; Data</div>
+              <div class="dds">Reference</div>
+              <a class="ddi" href="glossary">Real Estate Glossary</a>
+              <a class="ddi" href="methodology">Methodology</a>
               <a class="ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
               <a class="ddi" href="green-impact">Green &amp; Community Impact</a>
               <a class="ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
@@ -492,12 +497,17 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <a href="index-refinance" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Mortgage Payoff</a>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Learn</div>
+    <a href="how-much-house-can-i-afford" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">How Much House Can I Afford?</a>
+    <a href="fha-vs-conventional-loan" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">FHA vs. Conventional</a>
+    <a href="is-refinancing-worth-it" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Is Refinancing Worth It?</a>
+    <a href="what-is-house-hacking" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">What Is House Hacking?</a>
     <a href="how-to-underwrite-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Development Guide</a>
     <a href="land-development-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Dev Checklist</a>
     <a href="first-time-buyer-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Home Buyer Checklist</a>
     <a href="glossary" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Glossary</a>
+    <a href="methodology" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Methodology</a>
     <a href="case-study-nnn-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Case Study: NNN Retail</a>
     <a href="green-impact" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Green &amp; Community Impact</a>
     <a href="about" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">About</a>
@@ -561,51 +571,15 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
       <h2>Let's talk</h2>
       <p>Have a question, feedback, or want to collaborate?</p>
     </div>
-    <form id="contactForm" class="cf">
-      <div class="cf-row">
-        <div class="cf-f"><label for="cf-fname">First name</label><input id="cf-fname" type="text" placeholder="John" required autocomplete="given-name"></div>
-        <div class="cf-f"><label for="cf-lname">Last name</label><input id="cf-lname" type="text" placeholder="Smith" autocomplete="family-name"></div>
-      </div>
-      <div class="cf-f"><label for="cf-email">Email</label><input id="cf-email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
-      <div class="cf-f"><label for="cf-subject">Subject</label>
-        <select id="cf-subject">
-          <option value="">Select a topic...</option>
-          <option>Tool Feedback</option>
-          <option>Bug Report</option>
-          <option>Feature Request</option>
-          <option>Business / Partnership</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="cf-f"><label for="cf-message">Message</label><textarea id="cf-message" rows="5" placeholder="Tell us what's on your mind..." required></textarea></div>
-      <button type="submit" id="cf-btn" class="cf-submit">Send Message</button>
-      <div id="cf-ok" class="cf-ok">✓ Sent! We'll reply within 1–2 business days.</div>
-      <div id="cf-err" class="cf-err">Something went wrong — email us at <a href="mailto:dpratapagiri0608@gmail.com" style="font-weight:600;">dpratapagiri0608@gmail.com</a></div>
-    </form>
+    <div class="cf" style="text-align:center;">
+      <a href="mailto:dpratapagiri0608@gmail.com" onclick="if(window.gtag)gtag('event','contact_click',{topic:'general'})" class="cf-submit" style="display:block;text-decoration:none;margin-top:0;">✉ Email us</a>
+      <p style="font-size:13px;color:var(--muted);margin:18px 0 6px;">Or pick a topic and your email app opens with the subject filled in:</p>
+      <div><a href="mailto:dpratapagiri0608@gmail.com?subject=Tool%20Feedback" onclick="if(window.gtag)gtag('event','contact_click',{topic:'tool_feedback'})" style="display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin:4px;">Tool Feedback</a><a href="mailto:dpratapagiri0608@gmail.com?subject=Bug%20Report" onclick="if(window.gtag)gtag('event','contact_click',{topic:'bug_report'})" style="display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin:4px;">Bug Report</a><a href="mailto:dpratapagiri0608@gmail.com?subject=Feature%20Request" onclick="if(window.gtag)gtag('event','contact_click',{topic:'feature_request'})" style="display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin:4px;">Feature Request</a><a href="mailto:dpratapagiri0608@gmail.com?subject=Business%20%2F%20Partnership" onclick="if(window.gtag)gtag('event','contact_click',{topic:'business'})" style="display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;margin:4px;">Business / Partnership</a></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px;">We usually reply within 1–2 business days.</p>
+    </div>
     <p class="contact-alt">Or email: <a href="mailto:dpratapagiri0608@gmail.com">dpratapagiri0608@gmail.com</a></p>
   </div>
 </section>
-<script>
-document.getElementById('contactForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var btn=document.getElementById('cf-btn');
-  btn.textContent='Sending...';btn.disabled=true;
-  fetch('https://formspree.io/f/YOUR_FORM_ID',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      name:document.getElementById('cf-fname').value+' '+document.getElementById('cf-lname').value,
-      email:document.getElementById('cf-email').value,
-      subject:document.getElementById('cf-subject').value||'General',
-      message:document.getElementById('cf-message').value
-    })
-  }).then(function(r){
-    if(r.ok){document.getElementById('cf-ok').style.display='block';document.getElementById('contactForm').reset();if(window.gtag)gtag('event','form_submit');}
-    else throw new Error();
-  }).catch(function(){document.getElementById('cf-err').style.display='block';})
-  .finally(function(){btn.textContent='Send Message';btn.disabled=false;});
-});
-</script>
 <footer>
   <div class="wrap">
     <div class="ft-grid">
@@ -634,12 +608,17 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
       <div>
         <div class="ft-lbl">Learn</div>
         <div class="ft-links">
+          <a href="how-much-house-can-i-afford">How Much House?</a>
+          <a href="fha-vs-conventional-loan">FHA vs. Conventional</a>
+          <a href="is-refinancing-worth-it">Refinance Worth It?</a>
+          <a href="what-is-house-hacking">House Hacking</a>
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
           <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
           <a href="glossary">Glossary</a>
+          <a href="methodology">Methodology</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>

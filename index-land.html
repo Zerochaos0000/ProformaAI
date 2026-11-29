@@ -66,12 +66,12 @@ a{text-decoration:none;color:inherit;}
 .sec{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;padding-bottom:8px;border-bottom:1px solid #f1f5f9;margin-bottom:14px;}
 /* Form */
 .f{margin-bottom:10px;}
-.lbl{font-size:10px;font-weight:700;color:#64748b;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:3px;line-height:1.3;}
+.lbl{font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:3px;line-height:1.3;}
 .inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Geist',sans-serif;color:#1e293b;background:white;outline:none;transition:border-color .15s,box-shadow .15s;}
 .inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
 .inp-p{position:relative;}.inp-p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-p .inp{padding-left:17px;}
 .inp-s{position:relative;}.inp-s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;color:#94a3b8;pointer-events:none;}.inp-s .inp{padding-right:24px;}
-.hint{font-size:10px;color:#94a3b8;margin-top:2px;line-height:1.3;}
+.hint{font-size:11px;color:#94a3b8;margin-top:2px;line-height:1.3;}
 /* Tabs */
 .tab-bar{display:flex;border-bottom:1px solid #e2e8f0;background:white;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .tab-btn{padding:12px 18px;font-size:12px;font-weight:500;color:#64748b;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font-family:'Geist',sans-serif;flex-shrink:0;}
@@ -80,10 +80,10 @@ a{text-decoration:none;color:inherit;}
 /* Buttons */
 .btn-primary{background:#0043ce;color:white;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;transition:background .15s;}
 .btn-primary:hover{background:#0035a8;}
-.btn-secondary{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:'Geist',sans-serif;}
+.btn-secondary{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:8px 15px;font-size:13px;cursor:pointer;font-family:'Geist',sans-serif;}
 .btn-secondary:hover{background:#f8fafc;}
-.btn-success{background:#15803d;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;}
-.btn-dark{background:#1e293b;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;}
+.btn-success{background:#15803d;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;}
+.btn-dark{background:#1e293b;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;}
 /* Metric cards */
 .kpi{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;}
 .kpi-val{font-size:22px;font-weight:700;line-height:1;margin-bottom:4px;}
@@ -114,7 +114,7 @@ a{text-decoration:none;color:inherit;}
 /* Waterfall rows */
 .wf-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:3px;}
 /* Type badges */
-.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.03em;}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.03em;}
 /* Quick-stat row in cards */
 .qs{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f8fafc;font-size:12px;align-items:center;}
 .qs:last-child{border-bottom:none;}
@@ -246,7 +246,8 @@ select.inp,input.inp{box-sizing:border-box;}
 .repro-ft-inner{max-width:1280px;margin:0 auto;padding:0 20px;}
 .repro-ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
 .repro-ft-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;max-width:230px;margin-top:12px;}
-.repro-ft-note{font-size:11px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-note{font-size:12px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-brand p.repro-ft-note{font-size:12px;margin-top:8px;line-height:1.5;color:rgba(255,255,255,.34);}
 .repro-ft-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;}
 .repro-ft-links{display:flex;flex-direction:column;gap:8px;}
 .repro-ft-links a{font-size:13px;color:rgba(255,255,255,.58);transition:color .15s;text-decoration:none;}
@@ -284,7 +285,7 @@ select.inp,input.inp{box-sizing:border-box;}
   gtag('js', new Date());
   gtag('config', 'G-LH8SQ9TVZ8', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.href.split('#')[0]
   });
 </script>
 <style>@media(max-width:640px){.g2>*,.g3>*,.g4>*,.g8>*{min-width:0}.card{max-width:100%;overflow-x:auto}}
@@ -348,19 +349,24 @@ select.inp,input.inp{box-sizing:border-box;}
         <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
           <div class="repro-ddcols">
             <div class="repro-ddc">
-              <div class="repro-dds">Guides</div>
+              <div class="repro-dds">Home Buyer Guides</div>
+              <a class="repro-ddi" href="how-much-house-can-i-afford">How Much House Can I Afford?</a>
+              <a class="repro-ddi" href="fha-vs-conventional-loan">FHA vs. Conventional Loan</a>
+              <a class="repro-ddi" href="is-refinancing-worth-it">Is Refinancing Worth It?</a>
+              <a class="repro-ddi" href="what-is-house-hacking">What Is House Hacking?</a>
+              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Investor Guides</div>
               <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
               <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
               <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
-            </div>
-            <div class="repro-ddc">
-              <div class="repro-dds">Checklists &amp; Terms</div>
               <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
-              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
-              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
             </div>
             <div class="repro-ddc">
-              <div class="repro-dds">Case Studies &amp; Data</div>
+              <div class="repro-dds">Reference</div>
+              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
+              <a class="repro-ddi" href="methodology">Methodology</a>
               <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
               <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
               <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
@@ -386,12 +392,17 @@ select.inp,input.inp{box-sizing:border-box;}
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
     <div class="repro-mob-section">Learn</div>
+    <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
+    <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
+    <a href="is-refinancing-worth-it" class="repro-mob-item">Is Refinancing Worth It?</a>
+    <a href="what-is-house-hacking" class="repro-mob-item">What Is House Hacking?</a>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
     <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
     <a href="glossary" class="repro-mob-item">Glossary</a>
+    <a href="methodology" class="repro-mob-item">Methodology</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -409,14 +420,14 @@ select.inp,input.inp{box-sizing:border-box;}
         <span class="badge" style="background:#fef3c7;color:#b45309;">Industry Standard</span>
       </div>
       <span aria-hidden="true" style="font-size:22px;">🗺️</span>
-      <h1 style="font-size:22px;font-weight:700;color:#1e293b;margin-bottom:4px;">Land Development Proforma</h1>
+      <h1 style="font-size:24px;font-weight:700;color:#0043ce;margin-bottom:4px;">Land Development Proforma</h1>
       <p style="font-size:13px;color:#64748b;max-width:600px;line-height:1.5;">Full-cycle developer model — acquisition through lot sales. Multi-product lot mix · phased costs · unlevered &amp; levered IRR · 3-scenario sensitivity · annual cash flows.</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
       <button class="btn-secondary" onclick="loadDemo()">📋 Load Demo</button>
       <button class="btn-secondary" onclick="resetAll()">↺ Reset</button>
       <button class="btn-success" onclick="exportXLS()">⬇ Export Excel</button>
-      <button class="btn-dark" onclick="window.print()">🖨 Print / PDF</button> &nbsp; <button style="background:#7c3aed;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;" onclick="saveDeal()" class="no-print">💾 Save Deal</button>
+      <button class="btn-dark" onclick="window.print()">🖨 Print / PDF</button> &nbsp; <button style="background:#7c3aed;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="saveDeal()" class="no-print">💾 Save Deal</button>
     </div>
   </div>
 </div>
@@ -983,6 +994,7 @@ select.inp,input.inp{box-sizing:border-box;}
 </div><!-- /wrap -->
 <!-- FOOTER -->
 
+<div id="learn-more" class="no-print" style="max-width:1280px;margin:0 auto;padding:6px 20px 14px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:8px;">Learn more</div><a href="land-development-proforma-guide" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">Land development guide</a><a href="glossary" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">Glossary</a><a href="methodology" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">How the math works</a></div>
 <div class="repro-other-tools">
   <div class="repro-other-lbl">Other Tools</div>
   <div class="repro-other-grid">
@@ -1021,12 +1033,17 @@ select.inp,input.inp{box-sizing:border-box;}
       <div>
         <div class="repro-ft-lbl">Learn</div>
         <div class="repro-ft-links">
+          <a href="how-much-house-can-i-afford">How Much House?</a>
+          <a href="fha-vs-conventional-loan">FHA vs. Conventional</a>
+          <a href="is-refinancing-worth-it">Refinance Worth It?</a>
+          <a href="what-is-house-hacking">House Hacking</a>
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
           <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
           <a href="glossary">Glossary</a>
+          <a href="methodology">Methodology</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>

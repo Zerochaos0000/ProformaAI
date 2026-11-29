@@ -12,3 +12,6 @@ Run before every upload:
   python3 tests/summary-tests.py   # Affordability one-page lender summary prints on exactly 1 page (PDF render)
   python3 tests/ga-tests.py        # GA4 events on the 3 new calculators + summary_printed (stubbed gtag, no-gtag safety)
   python3 tests/green-tests.py     # Affordability energy card: savings/EEM math, FHA 2-point stretch, VA/FHA caps, green_calc events
+  python3 tests/share-tests.py     # shareable results links on the 6 home-buyer tools: round trip, events, junk hash, guide deep links match guide numbers
+  python3 tests/guides-tests.py    # 4 home-buyer guides + Methodology: fresh vs engine, links, JSON-LD, menus, figures, mobile
+  python3 tests/font-tests.py      # typography: one font family, same footer/nav sizes everywhere, tool pages (h1 24, labels 11, hints 11) and reading pages (h1 40, h2 24) each consistent

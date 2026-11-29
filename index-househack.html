@@ -131,7 +131,8 @@ select.inp,input.inp{box-sizing:border-box;}
 .repro-ft-inner{max-width:1100px;margin:0 auto;padding:0 16px;}
 .repro-ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
 .repro-ft-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;max-width:230px;margin-top:12px;}
-.repro-ft-note{font-size:11px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-note{font-size:12px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-brand p.repro-ft-note{font-size:12px;margin-top:8px;line-height:1.5;color:rgba(255,255,255,.34);}
 .repro-ft-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;}
 .repro-ft-links{display:flex;flex-direction:column;gap:8px;}
 .repro-ft-links a{font-size:13px;color:rgba(255,255,255,.58);transition:color .15s;text-decoration:none;}
@@ -169,7 +170,7 @@ select.inp,input.inp{box-sizing:border-box;}
   gtag('js', new Date());
   gtag('config', 'G-LH8SQ9TVZ8', {
     page_title: document.title,
-    page_location: window.location.href
+    page_location: window.location.href.split('#')[0]
   });
 </script>
 
@@ -276,19 +277,24 @@ select.inp{height:38px;}
         <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
           <div class="repro-ddcols">
             <div class="repro-ddc">
-              <div class="repro-dds">Guides</div>
+              <div class="repro-dds">Home Buyer Guides</div>
+              <a class="repro-ddi" href="how-much-house-can-i-afford">How Much House Can I Afford?</a>
+              <a class="repro-ddi" href="fha-vs-conventional-loan">FHA vs. Conventional Loan</a>
+              <a class="repro-ddi" href="is-refinancing-worth-it">Is Refinancing Worth It?</a>
+              <a class="repro-ddi" href="what-is-house-hacking">What Is House Hacking?</a>
+              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Investor Guides</div>
               <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
               <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
               <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
-            </div>
-            <div class="repro-ddc">
-              <div class="repro-dds">Checklists &amp; Terms</div>
               <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
-              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
-              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
             </div>
             <div class="repro-ddc">
-              <div class="repro-dds">Case Studies &amp; Data</div>
+              <div class="repro-dds">Reference</div>
+              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
+              <a class="repro-ddi" href="methodology">Methodology</a>
               <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
               <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
               <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
@@ -314,12 +320,17 @@ select.inp{height:38px;}
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
     <div class="repro-mob-section">Learn</div>
+    <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
+    <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
+    <a href="is-refinancing-worth-it" class="repro-mob-item">Is Refinancing Worth It?</a>
+    <a href="what-is-house-hacking" class="repro-mob-item">What Is House Hacking?</a>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
     <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
     <a href="glossary" class="repro-mob-item">Glossary</a>
+    <a href="methodology" class="repro-mob-item">Methodology</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -338,6 +349,7 @@ select.inp{height:38px;}
     <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
       <button class="btn-o" onclick="loadDemo()">📋 Demo</button>
       <button class="btn-o" onclick="resetAll()">↺ Reset</button>
+      <button id="shareBtn" type="button" title="Copy a link that re-opens this page with your numbers filled in. The numbers are stored in the link itself, not on a server." style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="REPRO_SHARE.copy()">🔗 Copy link</button>
       <button style="background:#1e293b;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="window.print()">🖨 Print/PDF</button>
     </div>
   </div>
@@ -404,6 +416,7 @@ select.inp{height:38px;}
 </div>
 
 
+<div id="learn-more" class="no-print" style="max-width:1280px;margin:0 auto;padding:6px 20px 14px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:8px;">Learn more</div><a href="what-is-house-hacking" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">What is house hacking?</a><a href="fha-vs-conventional-loan" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">FHA vs. conventional</a><a href="methodology" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">How the math works</a></div>
 <div class="repro-other-tools no-print">
   <div class="repro-other-lbl">Other Home-Buyer Tools</div>
   <div class="repro-other-grid">
@@ -443,12 +456,17 @@ select.inp{height:38px;}
       <div>
         <div class="repro-ft-lbl">Learn</div>
         <div class="repro-ft-links">
+          <a href="how-much-house-can-i-afford">How Much House?</a>
+          <a href="fha-vs-conventional-loan">FHA vs. Conventional</a>
+          <a href="is-refinancing-worth-it">Refinance Worth It?</a>
+          <a href="what-is-house-hacking">House Hacking</a>
           <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
           <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
           <a href="glossary">Glossary</a>
+          <a href="methodology">Methodology</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -576,7 +594,7 @@ function gaEvent(action, params){ try{ if(window.gtag) gtag('event', action, par
   /* "calculate" = the user finished editing and a valid result is showing (1.5s after the last change) */
   function queue(){
     clearTimeout(timer);
-    timer=setTimeout(function(){ if(valid()) gaEvent('calculate',{tool:TOOL,method:'manual'}); },1500);
+    timer=setTimeout(function(){ if(valid()) gaEvent('calculate',{tool:TOOL,method:(window._gaMethod||'manual')}); },1500);
   }
   var grid=document.querySelector('.calc-grid');
   if(grid){ grid.addEventListener('input',queue); grid.addEventListener('change',queue); }
@@ -594,5 +612,6 @@ function gaEvent(action, params){ try{ if(window.gtag) gtag('event', action, par
   if(typeof _sd==='function'){ window.setDp=function(){ var r=_sd.apply(this,arguments); queue(); return r; }; }
 })();
 </script>
+<script src="share.js" data-tool="house_hack" data-run="upd" data-exclude="dealName,dealAddress"></script>
 </body>
 </html>

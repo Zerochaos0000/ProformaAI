@@ -1,0 +1,7 @@
+{
+ "afford": "#in?ai=95000&ci2=0&oi=0&car=0&sl=0&cc=0&cs=0&od=500&dp=30000&ir=6.75&lt=30&tr2=1.1&ins=1800&hoa=0&fico=750&cmf=35&loanPgm=conv",
+ "fha": "#in?ai=95000&ci2=0&oi=0&car=0&sl=0&cc=0&cs=0&od=500&dp=30000&ir=6.75&lt=30&tr2=1.1&ins=1800&hoa=0&fico=750&cmf=35&loanPgm=fha",
+ "refi": "#in?rb=320000&cr=7.25&yl=27&nr=6.25&nt=30&cc=8000&sy=6&ri=0",
+ "hack": "#in?hp=450000&un=2&pg=fha&dn=3.5&fi=750&ir=6.75&tm=30&tx=1.1&hi=2400&ho=0&ro=2000&ou=2000&vc=5&mt=1&ut=150&cr=2000&cc=3",
+ "hack3": "#in?hp=400000&un=3&pg=fha&dn=3.5&fi=750&ir=6.75&tm=30&tx=1.1&hi=2400&ho=0&ro=1800&ou=1800&vc=5&mt=1&ut=150&cr=2000&cc=3"
+}

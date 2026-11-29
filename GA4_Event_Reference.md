@@ -20,17 +20,20 @@ These update live as you type and have no Calculate button, so their events work
 
 | Event | Fires when | Params |
 |---|---|---|
-| `calculate` | The person stops editing for 1.5 seconds **and** a valid result is showing. One event per settled change, not per keystroke. Partial or invalid inputs never fire it. | `{tool, method:'manual'}` |
+| `calculate` | The person stops editing for 1.5 seconds **and** a valid result is showing. One event per settled change, not per keystroke. Partial or invalid inputs never fire it. | `{tool, method:'manual'}` (`'shared'` for the moment a shared link is opened) |
 | `demo_loaded` | Demo button clicked | `{tool}` |
 | `calculate` (demo) | Fires together with `demo_loaded` | `{tool, method:'demo'}` |
 
-Not wired on these three: `deal_saved` (they have no Save Deal button) and `green_calc` / `leed_estimate_applied` (no green features). Filter on `method` to separate real use from demo clicks; Land Development uses the same `method` param.
+Not wired on these three: `deal_saved` (they have no Save Deal button) and `green_calc` / `leed_estimate_applied` (no green features). Filter on `method` to separate real use (`manual`) from demo clicks (`demo`) and opened shared links (`shared`); Land Development uses the same `method` param.
 
 ## Other events
 
 | Event | Fires when | Params |
 |---|---|---|
 | `summary_printed` | "One-page summary" clicked in Home Affordability and a summary was generated | `{tool:'affordability'}` |
+| `share_link_copied` | "🔗 Copy link" clicked on one of the six home-buyer tools (Affordability, Rent vs. Own, Mortgage Payoff, House Hack, Refinance, Save for a Down Payment) | `{tool}` |
+| `share_link_opened` | A page was opened from a shared link and the numbers were restored | `{tool}` |
+| `contact_click` | An email link in the About page's "Let's talk" section is clicked (replaces the old contact form's `form_submit`) | `{topic: 'general' \| 'tool_feedback' \| 'bug_report' \| 'feature_request' \| 'business'}` |
 
 ## `green_calc` parameters by tool
 
@@ -46,7 +49,7 @@ Not wired on these three: `deal_saved` (they have no Save Deal button) and `gree
 ```
 { tool, method ('manual' | 'demo'), eem_used (bool), utility_savings_mo ($), green_boost ($) }
 ```
-Fires only when the Energy Efficiency card was used (a utility bill and savings %, upgrades to finance, or the FHA energy-efficient-home box). `eem_used` is true when upgrades were entered or the FHA stretch box was checked. `green_boost` is the actual dollar increase in max home price from the FHA 2-point ratio stretch (0 for other loans, or when the down payment is the limit). Filter `method = manual` to leave out Demo clicks.
+Fires only when the Energy Efficiency card was used (a utility bill and savings %, upgrades to finance, or the FHA energy-efficient-home box). `eem_used` is true when upgrades were entered or the FHA stretch box was checked. `green_boost` is the actual dollar increase in max home price from the FHA 2-point ratio stretch (0 for other loans, or when the down payment is the limit). Filter `method = manual` to leave out Demo clicks and shared-link opens.
 
 **Land Development**
 ```
@@ -83,6 +86,10 @@ In GA4: **Reports → Engagement → Events** to see raw counts, or build a free
 ## What this doesn't cover yet
 
 No event fires for the LEED point *estimator inputs themselves* (typing into individual category fields) — only when a level is actually *applied*. This is deliberate: tracking every keystroke would be noisy; tracking the moment someone commits to a certification level is the meaningful signal.
+
+## Shared links
+
+The numbers in a shared link sit after the `#` in the URL, so they are never sent to any server. The GA4 config on every page now sends `page_location` without the `#` part, so the numbers also never reach Analytics. Useful ratio: `share_link_opened` ÷ `share_link_copied` shows how often shared links get used.
 
 ## Check before you publish (as of this update)
 
