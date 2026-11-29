@@ -59,6 +59,14 @@ with sync_playwright() as p:
             print('goal',yrs,'yrs ->',need,'extra/mo ->',hit,'months')
     # goal already met
     pg.evaluate("()=>{document.getElementById('goalYrs').value=40;findGoal()}"); t=pg.evaluate("document.getElementById('goalOut').innerText"); chk('already on track' in t,'goal already on track: '+t)
+    # regression: large one-time paydown (reported by a university finance professor, June 2026).
+    # 30-yr $380k @6.5%, 234 (or 23) payments made, balance now $10,000 -> keep the ORIGINAL payment ($2,401.86), done in 5 payments.
+    for made in (234,23):
+        pg.evaluate("""(mp)=>{const s=(i,v)=>document.getElementById(i).value=v;s('la',380000);s('bal',10000);s('ir',6.5);s('lt',30);s('mp',mp);s('em',0);s('ea',0);s('ls',0);calc()}""",made)
+        r=pg.evaluate("()=>({std:_orig.std,months:_orig.months,pays:_orig.months})")
+        i_=.065/12; exp=380000*i_/(1-(1+i_)**-360)
+        chk(abs(r['std']-exp)<0.01,f'paydown {made}: payment {r["std"]} vs {exp}')
+        chk(r['months']==5,f'paydown {made}: months {r["months"]}')
     chk(not errs,f'errors {errs}')
     b.close()
 print('PAYOFF TESTS',('FAILED %d'%bad) if bad else 'ALL PASSED'); sys.exit(1 if bad else 0)

@@ -15,3 +15,5 @@ Run before every upload:
   python3 tests/share-tests.py     # shareable results links on the 6 home-buyer tools: round trip, events, junk hash, guide deep links match guide numbers
   python3 tests/guides-tests.py    # 4 home-buyer guides + Methodology: fresh vs engine, links, JSON-LD, menus, figures, mobile
   python3 tests/font-tests.py      # typography: one font family, same footer/nav sizes everywhere, tool pages (h1 24, labels 11, hints 11) and reading pages (h1 40, h2 24) each consistent
+
+mobile-audit.py  - opens every page at 360/390/430/768px; fails on sideways overflow. Run: python3 tests/mobile-audit.py (last line should say 0).

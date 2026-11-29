@@ -57,6 +57,7 @@ a{text-decoration:none;color:inherit;}
 .g3r{display:grid;grid-template-columns:320px 1fr 1fr;gap:16px;}
 @media(max-width:960px){.g3,.g3r{grid-template-columns:1fr 1fr;}.g4{grid-template-columns:1fr 1fr;}}
 @media(max-width:580px){.g2,.g3,.g3r,.g4{grid-template-columns:1fr;}}
+@media(max-width:860px){.land-top{grid-template-columns:minmax(0,1fr)!important;}}
 /* Cards */
 .card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:18px;}
 .card-blue{border-top:3px solid #0043ce;}
@@ -308,6 +309,7 @@ select.inp,input.inp{box-sizing:border-box;}
   .ddcols,.repro-ddcols{grid-template-columns:minmax(0,1fr)!important;}
 }
 </style>
+<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -444,13 +446,13 @@ select.inp,input.inp{box-sizing:border-box;}
   <button class="tab-btn" onclick="sw('logic',this)">🧮 Logic</button>
 </div>
 
-<div class="wrap" style="padding:22px 0 60px;">
+<div class="wrap" style="padding:22px 20px 60px;">
 
 <!-- ══ INPUTS TAB ══════════════════════════════════════════════════════ -->
 <div id="tab-inputs" class="tab-panel active">
 
   <!-- ── SECTION 1: Project Info + Lot Mix ── -->
-  <div style="display:grid;grid-template-columns:280px 1fr;gap:16px;margin-bottom:16px;">
+  <div class="land-top" style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-bottom:16px;">
 
     <!-- Project Info -->
     <div class="card">

@@ -2,6 +2,9 @@
 Every dollar figure in the worked examples is computed by build/examples.js using the SAME engine
 (repro-engine.js) and assumptions file (site-assumptions.js) that the calculators run, so the guides
 cannot drift from the tools. Re-run `python3 build/guides.py` after changing assumptions."""
+import sys as _s, os as _o
+_s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
+from mobile_fix_block import BLOCK as MOBILE_FIX
 import sys,os,json,subprocess,html
 sys.path.insert(0,os.path.dirname(__file__))
 from shell import page, ROOT
@@ -89,7 +92,8 @@ def article(slug,title,desc,h1,icon,tagline,body,section='learn',extra='',kicker
     ld=json.dumps({"@context":"https://schema.org","@type":"Article","headline":h1,"description":desc,
         "author":{"@type":"Person","name":"Dhruv Pratapagiri"},"publisher":{"@type":"Organization","name":"REProforma","url":"https://reproforma.com"},
         "datePublished":DATE,"dateModified":DATE,"mainEntityOfPage":f"https://reproforma.com/{slug}"},indent=1)
-    head=head.replace('</head>',CSS+f'\n<script type="application/ld+json">\n{ld}\n</script>'+extra+'\n</head>',1)
+    head=__import__('re').sub(r'<style id="mobile-fix">.*?</style>\n','',head,flags=__import__('re').S)
+    head=head.replace('</head>',CSS+f'\n<script type="application/ld+json">\n{ld}\n</script>'+extra+'\n'+MOBILE_FIX+'</head>',1)
     head=_re.sub(r'(class="ddi) cur"',r'\1"',head)
     head=head.replace(f'<a class="ddi" href="{slug}">',f'<a class="ddi cur" href="{slug}">')
     hero=f'''<section class="guide-hero">
