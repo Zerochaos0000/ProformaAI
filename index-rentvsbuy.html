@@ -131,7 +131,7 @@ select.inp,input.inp{box-sizing:border-box;}
   box-shadow:var(--repro-shadow-lg);padding:8px;min-width:216px;z-index:10000;}
 .repro-ddp.right{left:auto;right:0;}
 .repro-ddp.open{display:block;}
-.repro-dds{font-family:var(--repro-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:6px 10px 3px;}
+.repro-dds{font-family:var(--repro-mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-ink2);padding:6px 10px 3px;}
 .repro-ddi{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--repro-ink2);transition:background .1s,color .1s;text-decoration:none;}
 .repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
 .repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
@@ -169,6 +169,25 @@ select.inp,input.inp{box-sizing:border-box;}
 .repro-mob-cta{display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#2563eb;border-radius:10px;text-decoration:none;}
 @media(max-width:640px){.repro-nav-links,.repro-cta{display:none;}.repro-mob-btn{display:flex;}.repro-ft-grid{grid-template-columns:1fr;}.repro-other-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:900px){.repro-ft-grid{grid-template-columns:1fr 1fr;}.repro-ft-brand{grid-column:1/-1;}}
+
+/* two-column dropdown (Tools / Learn) */
+.ddcols,.repro-ddcols{display:grid;grid-template-columns:repeat(2,max-content);column-gap:30px;padding:8px 10px 6px;}
+.ddc,.repro-ddc{min-width:190px;}
+.ddp .dds,.repro-ddp .repro-dds{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--blue);padding:6px 10px 7px;margin:0 0 5px;border-bottom:1.5px solid var(--blue-bdr,#c3d5fb);}
+.repro-ddp .repro-dds{color:var(--repro-blue);border-bottom-color:var(--repro-border);}
+
+/* three-column menu: equal-height columns, panel right-aligned under its button */
+.ddcols,.repro-ddcols{grid-template-columns:repeat(3,max-content)!important;column-gap:26px!important;}
+.ddc,.repro-ddc{min-width:0!important;}
+
+/* narrow desktop widths: menu spans the screen instead of clipping */
+@media(max-width:1000px){
+  #ddTm,#rddTm,#ddLm,#rddLm{position:fixed!important;left:8px!important;right:8px!important;top:64px!important;width:auto!important;min-width:0!important;transform:none!important;}
+  .ddcols,.repro-ddcols{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:14px!important;}
+}
+@media(max-width:760px){
+  .ddcols,.repro-ddcols{grid-template-columns:minmax(0,1fr)!important;}
+}
 </style>
 
 <!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
@@ -190,45 +209,60 @@ select.inp,input.inp{box-sizing:border-box;}
 
 <nav class="repro-nav">
   <div class="repro-nav-inner">
-    <a href="index" class="repro-logo">
+    <a href="/" class="repro-logo">
       <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
       <span class="repro-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
     </a>
     <div class="repro-nav-links" id="repro-nav-links">
-      <a href="index" class="repro-nl">Home</a>
+      <a href="/" class="repro-nl">Home</a>
       <div class="repro-ddr" id="rddT">
         <button class="repro-nl on" id="rddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
         <div class="repro-ddp" id="rddTm">
-          <div class="repro-dds">Investment Analysis</div>
-          <a class="repro-ddi" href="index-multifamily">Multifamily Acquisition</a>
-          <a class="repro-ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
-          <a class="repro-ddi" href="index-land">Land Development</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Personal Finance</div>
-          <a class="repro-ddi" href="index-affordability">Home Affordability</a>
-          <a class="repro-ddi cur" href="index-rentvsbuy">Rent vs. Own</a>
-          <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
-          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
-          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
-          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
+          <div class="repro-ddcols">
+            <div class="repro-ddc">
+              <div class="repro-dds">Investment Analysis</div>
+              <a class="repro-ddi" href="index-multifamily">Multifamily Acquisition</a>
+              <a class="repro-ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
+              <a class="repro-ddi" href="index-land">Land Development</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Buying a Home</div>
+              <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
+              <a class="repro-ddi" href="index-affordability">Home Affordability</a>
+              <a class="repro-ddi cur" href="index-rentvsbuy">Rent vs. Own</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Owning a Home</div>
+              <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+              <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+              <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+            </div>
+          </div>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
         <button class="repro-nl" id="rddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
         <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
-          <div class="repro-dds">Guides</div>
-          <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
-          <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
-          <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
-          <div class="repro-sep"></div>
-          <div class="repro-dds">Resources</div>
-          <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
-          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
-          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
-          <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
-          <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
-          <div class="repro-sep"></div>
-          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
+          <div class="repro-ddcols">
+            <div class="repro-ddc">
+              <div class="repro-dds">Guides</div>
+              <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
+              <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
+              <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Checklists &amp; Terms</div>
+              <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Case Studies &amp; Data</div>
+              <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
+              <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
+              <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
+            </div>
+          </div>
         </div>
       </div>
       <a href="about" class="repro-nl">About</a>
@@ -237,17 +271,17 @@ select.inp,input.inp{box-sizing:border-box;}
     <button class="repro-mob-btn" id="repro-mob-btn" aria-label="Menu"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
   <div class="repro-mob-menu" id="repro-mob-menu">
-    <a href="index" class="repro-mob-home">Home</a>
+    <a href="/" class="repro-mob-home">Home</a>
     <div class="repro-mob-section">Tools</div>
     <a href="index-multifamily" class="repro-mob-item">Multifamily</a>
     <a href="index-mixeduse" class="repro-mob-item">Commercial/NNN</a>
     <a href="index-land" class="repro-mob-item">Land Development</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
-    <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
-    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
+    <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
@@ -426,7 +460,7 @@ select.inp,input.inp{box-sizing:border-box;}
   <div class="repro-ft-inner">
     <div class="repro-ft-grid">
       <div class="repro-ft-brand">
-        <a href="index" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
+        <a href="/" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
@@ -899,5 +933,23 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
 </div>
 <div id="saveToast" style="display:none;position:fixed;bottom:24px;right:24px;background:#15803d;color:white;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.2);">✓ Deal saved!</div>
 
+<script>
+/* centre each dropdown under its button, but keep it fully on screen */
+(function(){
+  function place(d){
+    var p=d.querySelector('.ddp,.repro-ddp'),b=d.querySelector('button');
+    if(!p||!b)return;
+    if(window.innerWidth<=1000){p.style.left='';p.style.right='';p.style.transform='';return;}
+    p.style.right='auto';p.style.transform='none';p.style.left='0px';
+    var w=p.getBoundingClientRect().width,br=b.getBoundingClientRect(),dr=d.getBoundingClientRect();
+    var left=br.left+br.width/2-w/2;
+    left=Math.max(8,Math.min(left,window.innerWidth-8-w));
+    p.style.left=(left-dr.left)+'px';
+  }
+  document.querySelectorAll('.ddr,.repro-ddr').forEach(function(d){
+    ['mouseenter','click','focusin'].forEach(function(ev){d.addEventListener(ev,function(){place(d);setTimeout(function(){place(d);},0);});});
+  });
+})();
+</script>
 </body>
 </html>
