@@ -1,5 +1,0 @@
-REProforma - update (28 Nov 2026)
-Upload EVERYTHING in this folder to the repo root (replace existing files). Required shared files: site-assumptions.js, repro-engine.js. tests/ is optional (keep in repo).
-Yearly refresh: edit site-assumptions.js only, then run node tests/run-tests.js.
-NEW pages: index-househack, index-refinance, index-savedown, first-time-buyer-checklist, glossary.
-Also: "One-page summary" print button in Home Affordability; all nav/footers link the new pages; homepage shows 9 tools; sitemap updated.
