@@ -183,6 +183,34 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
   #summaryCards{display:flex!important;flex-wrap:wrap;gap:8px;}
   #summaryCards .metric-card{flex:1;min-width:160px;}
 }
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.field{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
+/* inputs: cards sit on a true grid so every card in a row has the same top, height and input rows */
+.hint{font-size:11px;line-height:1.45;color:#94a3b8;margin-top:4px;}
+@media(min-width:1100px){
+  .inputs-grid{align-items:stretch;}
+  .inputs-grid>div.space-y-4{display:contents;}
+  .inputs-grid>div.space-y-4>*{margin:0!important;}
+  .inputs-grid>div.space-y-4>.icard{height:100%;}
+  .inputs-grid>div:nth-child(1)>:nth-child(1){grid-column:1;grid-row:1;}
+  .inputs-grid>div:nth-child(1)>:nth-child(2){grid-column:1;grid-row:2;}
+  .inputs-grid>div:nth-child(2)>:nth-child(1){grid-column:2;grid-row:1;}
+  .inputs-grid>div:nth-child(2)>:nth-child(2){grid-column:2;grid-row:2;}
+  .inputs-grid>div:nth-child(3)>:nth-child(1){grid-column:3;grid-row:1;}
+  .inputs-grid>div:nth-child(3)>:nth-child(2){grid-column:3;grid-row:2;}
+  .inputs-grid>div:nth-child(4)>:nth-child(1){grid-column:4;grid-row:1;}
+  .inputs-grid>div:nth-child(4)>:nth-child(2){grid-column:4;grid-row:2;}
+  /* Operating Expenses: one full-width card, its 8 fields in 2 tidy rows of 4 */
+  .inputs-grid>div:nth-child(2)>:nth-child(3){grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;align-content:start;}
+  .inputs-grid>div:nth-child(2)>:nth-child(3)>.icard-title{grid-column:1/-1;}
+  .inputs-grid>div:nth-child(2)>:nth-child(3)>.grid{display:contents!important;}
+  /* Calculate button: centred under everything */
+  .inputs-grid>div:nth-child(4)>:nth-child(3){grid-column:1/-1;grid-row:4;justify-self:center;width:min(440px,100%)!important;padding:14px 20px;font-size:16px;margin-top:4px!important;}
+  /* Deal Notes: the notes box grows to fill the card */
+  .inputs-grid>div:nth-child(4)>:nth-child(2){display:flex;flex-direction:column;}
+  .inputs-grid>div:nth-child(4)>:nth-child(2) #dealNotes{flex:1 1 auto;min-height:110px;}
+}
 </style>
 <style id="repro-nav-footer">
 /* ── REProforma Nav + Footer (shared design system, light) ── */
@@ -293,6 +321,9 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <a class="repro-ddi" href="index-affordability">Home Affordability</a>
           <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
@@ -305,6 +336,8 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <div class="repro-sep"></div>
           <div class="repro-dds">Resources</div>
           <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
           <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="repro-sep"></div>
@@ -325,11 +358,16 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -471,13 +509,13 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
           <div class="field"><label class="lbl">Occupancy (%)</label><div class="inp-suffix"><input class="inp" id="occupancyRate" type="number" step="0.1" value="100"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Lease Term Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
+          <div class="field"><label class="lbl" title="Years remaining on the current lease term">Lease Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
         </div>
         <!-- Multi-tenant only -->
         <div id="multiTenantIncome" class="hidden">
           <div class="sdiv"></div>
           <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-            <div class="field"><label class="lbl">Renewal Probability</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
+            <div class="field"><label class="lbl" title="Probability the tenant renews at lease expiry">Renewal Prob.</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
             <div class="field"><label class="lbl">Downtime (Months)</label><input class="inp" id="downtimeMonths" type="number" step="0.1" value="4"></div>
           </div>
         </div>
@@ -496,8 +534,8 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
         </div>
         <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Leave Tenant Sales at $0 to disable. Common on restaurant &amp; anchor tenant leases — tenant pays base rent + a % of gross sales above a breakpoint.</p>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Tenant Sales ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tenantSalesPSF" type="number" step="1" placeholder="0" oninput="onPctRentChange()"></div></div>
-          <div class="field"><label class="lbl">Sales Growth (%/yr)</label><div class="inp-suffix"><input class="inp" id="salesGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" title="Tenant gross sales per square foot per year">Tenant Sales ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tenantSalesPSF" type="number" step="1" placeholder="0" oninput="onPctRentChange()"></div></div>
+          <div class="field"><label class="lbl" title="Annual growth in tenant sales">Sales Growth (%)</label><div class="inp-suffix"><input class="inp" id="salesGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
         </div>
         <div class="field"><label class="lbl">Percentage Rent Rate</label><div class="inp-suffix"><input class="inp" id="pctRentRate" type="number" step="0.1" value="6.0" oninput="onPctRentChange()"><span>%</span></div><p class="hint">Typical range: 4–8% of sales over breakpoint (restaurants/retail)</p></div>
         <div class="field"><label class="lbl">Breakpoint Type</label>
@@ -556,7 +594,7 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <div class="field"><label class="lbl">Leasing Comm.</label><div class="inp-suffix"><input class="inp" id="leasingComm" type="number" step="0.1" value="0"><span>%</span></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Cap Reserves ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
+          <div class="field"><label class="lbl" title="Capital reserves per square foot per year">Cap Reserves ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
           <div class="field"><label class="lbl">CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalImprovements" type="number" value="0"></div></div>
         </div>
       </div>
@@ -734,7 +772,7 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -746,6 +784,9 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -755,6 +796,8 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -767,8 +810,6 @@ body{font-family:'Geist',sans-serif;background:var(--bg);color:var(--slate);marg
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">

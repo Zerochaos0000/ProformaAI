@@ -93,6 +93,25 @@ a{text-decoration:none;color:inherit;}
 }
 @media(max-width:768px){.ft-grid{grid-template-columns:1fr 1fr!important;}}
 @media(max-width:480px){.ft-grid{grid-template-columns:1fr!important;}}
+
+/* one-page lender summary */
+#lenderSummary{display:none;}
+@media print{
+  body.printing-summary>*:not(#lenderSummary){display:none!important;}
+  body.printing-summary #lenderSummary{display:block!important;}
+  @page{margin:0.5in;}
+}
+#lenderSummary{font-family:'Geist',Arial,sans-serif;color:#0f172a;font-size:10.5pt;line-height:1.35;}
+#lenderSummary h1{font-size:17pt;margin:0 0 2px;color:#0043ce;}
+#lenderSummary h2{font-size:10pt;text-transform:uppercase;letter-spacing:.06em;color:#475569;border-bottom:1.5px solid #cbd5e1;padding-bottom:2px;margin:12px 0 4px;}
+#lenderSummary table{width:100%;border-collapse:collapse;}
+#lenderSummary td{padding:2.5px 0;border-bottom:1px solid #eef2f7;}
+#lenderSummary td:last-child,#lenderSummary td:nth-child(2){text-align:right;font-weight:600;}
+#lenderSummary .cols{display:flex;gap:22px;}#lenderSummary .cols>div{flex:1;}
+#lenderSummary .sm{font-size:8.5pt;color:#64748b;}
+#lenderSummary .big{font-size:20pt;font-weight:800;color:#0043ce;}
+/* even input rows: dropdowns and text boxes share one height */
+select.inp,input.inp{box-sizing:border-box;height:33px;}
 </style>
 <style id="repro-nav-footer">
 /* ── REProforma Nav + Footer (shared design system, light) ── */
@@ -170,6 +189,8 @@ a{text-decoration:none;color:inherit;}
 
 <!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
 <!-- Get your ID from analytics.google.com → Admin → Data Streams → Web Stream -->
+<script src="site-assumptions.js"></script>
+<script src="repro-engine.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -203,6 +224,9 @@ a{text-decoration:none;color:inherit;}
           <a class="repro-ddi cur" href="index-affordability">Home Affordability</a>
           <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
@@ -215,6 +239,8 @@ a{text-decoration:none;color:inherit;}
           <div class="repro-sep"></div>
           <div class="repro-dds">Resources</div>
           <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
           <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="repro-sep"></div>
@@ -235,11 +261,16 @@ a{text-decoration:none;color:inherit;}
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -260,6 +291,7 @@ a{text-decoration:none;color:inherit;}
       <button class="btn-o" onclick="loadDemo()">📋 Demo</button>
       <button class="btn-o" onclick="resetAll()">↺ Reset</button>
       <button class="btn-g" onclick="exportXLS()">⬇ Excel</button>
+      <button class="btn-o" onclick="printSummary()" title="One-page summary you can hand to a lender or loan officer">📄 One-page summary</button>
       <button class="btn-d" onclick="window.print()">🖨 Print/PDF</button>
     </div>
   </div>
@@ -293,6 +325,22 @@ a{text-decoration:none;color:inherit;}
       <div id="pgmNote" style="background:#eff6ff;border-radius:7px;padding:10px;font-size:11px;color:#1d4ed8;line-height:1.5;margin-top:4px;">
         Conventional: Best for 680+ credit, 20% down. Up to 50% back-end DTI with automated underwriting (DU/LP).
       </div>
+      <div class="f" style="margin-top:10px;">
+        <label class="lb">Credit Score</label>
+        <select class="inp" id="fico">
+          <option value="780">760 or higher</option>
+          <option value="750" selected>740 – 759</option>
+          <option value="730">720 – 739</option>
+          <option value="710">700 – 719</option>
+          <option value="690">680 – 699</option>
+          <option value="670">660 – 679</option>
+          <option value="650">640 – 659</option>
+          <option value="630">620 – 639</option>
+          <option value="600">580 – 619</option>
+          <option value="540">500 – 579</option>
+        </select>
+        <p class="hint">Your score sets the PMI price and which programs you can use. It also changes the rate you are offered — enter the rate from your actual quote below.</p>
+      </div>
       <div id="vaUseRow" class="f" style="display:none;margin-top:10px;">
         <label class="lb">VA Funding Fee — Usage</label>
         <select class="inp" id="vaFirstUse">
@@ -320,7 +368,7 @@ a{text-decoration:none;color:inherit;}
       <div class="sec">🏦 Loan Details</div>
       <div class="f"><label class="lb">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dp" type="number" placeholder="60,000" oninput="liveDP()"></div></div>
       <div id="dpHint" style="font-size:11px;color:#94a3b8;margin:-6px 0 8px;line-height:1.4;"></div>
-      <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div><p class="hint">30yr fixed avg Mar 2026: ~6.6–7.0%</p></div>
+      <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div><p class="hint">Use the rate on your lender quote. Weekly national averages: <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac</a></p></div>
       <div class="f"><label class="lb">Loan Term</label>
         <select class="inp" id="lt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
       <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">National avg ~1.0–1.5% · varies by state</p></div>
@@ -329,12 +377,26 @@ a{text-decoration:none;color:inherit;}
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:6px;">
+    <div class="sec">🧾 Comfort &amp; Cash Needed <span style="font-weight:400;text-transform:none;letter-spacing:0;">— optional, but makes the answer far more useful</span></div>
+    <div class="g3" style="gap:14px;">
+      <div class="f"><label class="lb">Monthly Take-Home Pay ($)</label><div class="p"><span>$</span><input class="inp" id="thp" type="number" placeholder="leave blank to estimate"></div><p class="hint">Pay after taxes &amp; payroll deductions, both borrowers combined. Blank = we estimate 75% of gross.</p></div>
+      <div class="f"><label class="lb">Comfortable Housing Share</label>
+        <select class="inp" id="cmf"><option value="30">30% of take-home (roomy)</option><option value="35" selected>35% of take-home (balanced)</option><option value="40">40% of take-home (tight)</option></select>
+        <p class="hint">What share of take-home pay you're happy to put into the house payment.</p></div>
+      <div class="f"><label class="lb">Cash Savings Available ($)</label><div class="p"><span>$</span><input class="inp" id="sav" type="number" placeholder="optional"></div><p class="hint">Everything you could put toward the purchase, including the down payment.</p></div>
+      <div class="f"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="ccp" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Typically 2–5% of the price.</p></div>
+      <div class="f"><label class="lb">Moving &amp; First Repairs ($)</label><div class="p"><span>$</span><input class="inp" id="mov" type="number" placeholder="3,000"></div></div>
+      <div class="f"><label class="lb">Emergency Fund (months)</label><div class="s"><input class="inp" id="emm" type="number" step="1" placeholder="3"><span>mo</span></div><p class="hint">Months of housing + debt payments kept in reserve.</p></div>
+    </div>
+  </div>
+
   <div style="text-align:center;margin:18px 0 8px;">
     <button class="btn-b" onclick="calc()" style="padding:13px 40px;font-size:15px;">Calculate Affordability →</button>
   </div>
 
   <div class="card" style="margin-top:18px;">
-    <p style="font-size:13px;font-weight:600;margin-bottom:12px;">📐 How This Calculator Works — 2025 Lender Guidelines</p>
+    <p style="font-size:13px;font-weight:600;margin-bottom:12px;">📐 How This Calculator Works — Typical Lender Guidelines</p>
     <div class="g3" style="gap:12px;">
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:3px solid #0043ce;">
         <p style="font-size:12px;font-weight:600;color:#0043ce;margin-bottom:3px;">Front-End DTI</p>
@@ -346,7 +408,7 @@ a{text-decoration:none;color:inherit;}
       </div>
       <div style="background:#f8fafc;padding:12px;border-radius:8px;border-left:3px solid #b45309;">
         <p style="font-size:12px;font-weight:600;color:#b45309;margin-bottom:3px;">PMI &amp; MIP</p>
-        <p style="font-size:12px;color:#64748b;line-height:1.5;">Conventional: PMI required if down payment &lt;20%, typically 0.5–1.5%/yr. FHA: upfront MIP 1.75% + annual 0.55–1.05%. VA: funding fee, no ongoing PMI.</p>
+        <p style="font-size:12px;color:#64748b;line-height:1.5;">Conventional: PMI required if down payment &lt;20% (about 0.2–2% a year depending on score and down payment). FHA: upfront MIP 1.75% + annual 0.15–0.75% depending on loan size, term and down payment. VA: funding fee, no ongoing PMI. PMI price here comes from a real lender rate card, matched to your credit score and down payment.</p>
       </div>
     </div>
   </div>
@@ -354,12 +416,26 @@ a{text-decoration:none;color:inherit;}
 
 <!-- RESULTS -->
 <div id="tr" class="tp">
+  <div id="warnBox"></div>
   <div id="summaryCards" class="g4" style="margin-bottom:18px;"></div>
 
   <!-- Price ranges -->
   <div class="card" style="margin-bottom:16px;">
     <p style="font-size:13px;font-weight:600;margin-bottom:12px;">🏷️ Affordable Price Ranges</p>
     <div id="priceRanges" class="g3" style="gap:12px;"></div>
+    <div id="comfortNote" style="margin-top:12px;padding:10px 12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#475569;line-height:1.55;"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <p style="font-size:13px;font-weight:600;">💵 How much cash do you need in the bank?</p>
+      <select class="inp" id="cashFor" onchange="renderCash()" style="width:auto;min-width:210px;font-size:12px;padding:6px 10px;">
+        <option value="comfort" selected>At the comfortable price</option>
+        <option value="std">At the lender-standard price</option>
+        <option value="stretch">At the maximum-stretch price</option>
+      </select>
+    </div>
+    <div id="cashCard"></div>
   </div>
 
   <div class="g2" style="margin-bottom:16px;">
@@ -371,7 +447,7 @@ a{text-decoration:none;color:inherit;}
       <p style="font-size:13px;font-weight:600;margin-bottom:12px;">Debt-to-Income Analysis</p>
       <div id="dtiD"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;">
-        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin-bottom:8px;">2025 DTI Reference</p>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin-bottom:8px;">DTI Reference</p>
         <table style="width:100%;border-collapse:collapse;font-size:11px;">
           <thead><tr><th style="padding:4px 8px;background:#f8fafc;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Range</th><th style="padding:4px 8px;background:#f8fafc;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Rating</th><th style="padding:4px 8px;background:#f8fafc;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Lender Options</th></tr></thead>
           <tbody>
@@ -396,9 +472,12 @@ a{text-decoration:none;color:inherit;}
     </div>
   </div>
 
+  <div data-asof-block style="font-size:11px;color:#94a3b8;line-height:1.6;margin:14px 0 6px;"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;" class="no-print">
     <a href="index-rentvsbuy" class="btn-o" style="font-size:12px;">⚖️ Rent vs. Own Analysis →</a>
     <a href="index-mortgage-payoff" class="btn-o" style="font-size:12px;">📅 Payoff Calculator →</a>
+    <a href="index-savedown" class="btn-o" style="font-size:12px;">🎯 How long to save? →</a>
+    <a href="index-househack" class="btn-o" style="font-size:12px;">🏘️ House hack a duplex →</a>
   </div>
 </div><!-- /results -->
 
@@ -436,7 +515,7 @@ a{text-decoration:none;color:inherit;}
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -448,6 +527,9 @@ a{text-decoration:none;color:inherit;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -457,6 +539,8 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -469,8 +553,6 @@ a{text-decoration:none;color:inherit;}
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">
@@ -521,16 +603,13 @@ function sw(id){document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('
 })();
 
 // ── Program notes ────────────────────────────────────────────
+const E=window.REPRO_ENGINE, AS=window.REPRO_ASSUMPTIONS;
 const PGM_NOTES={
-  conv:'Conventional: Best for 680+ credit, 20% down. Up to 50% back-end DTI with automated underwriting (Fannie/Freddie DU/LP). Front-end 28%, back-end 43–50%.',
-  fha:'FHA Loan: Min 3.5% down (580+ credit) or 10% (500-579). Upfront MIP 1.75% + annual 0.55%. Front-end 31%, back-end 43%. Good for lower credit/higher DTI borrowers.',
-  va:'VA Loan: No down payment, no PMI, no front-end DTI limit. Back-end 41%. For eligible veterans/active duty. Best benefit available for those who qualify.',
+  conv:'Conventional: usually needs a 620+ score; 3–5% down is possible, 20% down avoids PMI. Lenders look at front-end 28% and back-end up to 43–50% of gross income.',
+  fha:'FHA loan: 3.5% down with a 580+ score (10% if 500–579). Upfront mortgage insurance 1.75% plus an annual premium of 0.15–0.75%. Front-end 31%, back-end 43%. Friendlier to lower credit and higher debt.',
+  va:'VA loan: no down payment and no monthly mortgage insurance for eligible veterans and service members. A one-time funding fee applies (financed into the loan). Back-end limit 41%.',
 };
-const PGM_DTI={
-  conv:{front:0.28,back:0.43},
-  fha:{front:0.31,back:0.43},
-  va:{front:null,back:0.41},
-};
+const PGM_DTI=E.DTI;
 function onPgmChange(){
   const pgm=$('loanPgm').value;
   $('pgmNote').textContent=PGM_NOTES[pgm];
@@ -540,121 +619,69 @@ function onPgmChange(){
 // ── Live preview ────────────────────────────────────────────────
 function liveDP(){
   const dp=num('dp'),h=$('dpHint');
-  const ai=num('ai')+num('ci2');
   const moDebts=num('car')+num('sl')+num('cc')+num('cs')+num('od');
-  
-  // Update debt total display
   if($('debtTotal')) $('debtTotal').textContent = moDebts>0 ? `Total monthly debts: ${fmt(moDebts)}/mo` : '';
-  
   if(!h)return;
-  if(dp>0){
-    const pmiNote=dp<40000?'⚠️ Under 20% — PMI/MIP required':'✅ 20%+ avoids PMI on conventional loans';
-    h.innerHTML=`Down payment: ${fmt(dp)} · <span style="color:${dp<40000?'#b45309':'#15803d'}">${pmiNote}</span>`;
-  } else {
-    h.textContent='';
-  }
+  h.innerHTML = dp>0 ? `Down payment: ${fmt(dp)} · that is 20% of a ${fmt(dp/0.20)} home (20% down avoids PMI on conventional loans)` : '';
 }
 
 // ── Main calculate ───────────────────────────────────────────────
 let _result = null;
+const money0=v=>'$'+Math.round(v).toLocaleString();
 
 function calc(){
   const annInc=num('ai')+num('ci2'), moInc=annInc/12+num('oi');
   const moDebts=num('car')+num('sl')+num('cc')+num('cs')+num('od');
   const dp=num('dp'), rate=num('ir')/100, term=parseInt($('lt').value)||30;
   const txRate=num('tr2')/100, insAnn=num('ins'), moHOA=num('hoa');
-  const pgm=$('loanPgm').value;
+  const pgm=$('loanPgm').value, score=parseInt($('fico').value)||740, vaUse=$('vaFirstUse')?.value||'first';
   const dti=PGM_DTI[pgm];
-
   if(!annInc||!rate){alert('Please enter your income and interest rate.');return;}
   const moRate=rate/12, n=term*12, moIns=insAnn/12;
+  const ctx={dp,rate,term,txRate,insAnn,hoa:moHOA,pgm,score,vaUse};
 
-  // Solve max price for a given front/back DTI budget
-  function solveMax(budget){
-    if(budget<=0)return 0;
-    const f=moRate/(1-Math.pow(1+moRate,-n));
-    // payment includes PI + tax + ins + HOA + PMI
-    // for PMI we iterate: PMI depends on price which depends on PMI...
-    // Approximate without PMI first, then check
-    const denom=f+txRate/12;
-    if(denom<=0)return 0;
-    let p=(budget+dp*f)/denom;
-    // If p*0.8 > dp (i.e., dp < 20%), add PMI
-    // PMI ≈ (p-dp)*pmRate/12 as additional cost → solve again
-    const pmRate=(pgm==='conv'?0.008:0); // 0.8% avg conventional PMI; FHA uses MIP differently
-    if(dp<p*0.20&&pmRate>0){
-      const denom2=denom+pmRate/12;
-      p=(budget+dp*f)/denom2;
-    }
-    return Math.max(0,p);
-  }
+  // three lender-style price tiers (each is the largest price whose FULL payment — incl. PMI / MIP / fees — fits)
+  const std=E.maxPrice(ctx,moInc,moDebts,dti.front,dti.back);
+  const cons=E.maxPrice(ctx,moInc,moDebts,0.28,0.36);
+  const strT=pgm==='conv'?E.maxPrice(ctx,moInc,moDebts,0.35,0.50):std;
+  const maxP=std.price;
 
-  const frontBudget=dti.front!=null?moInc*dti.front-moIns-moHOA:Infinity;
-  const backBudget=moInc*dti.back-moDebts-moIns-moHOA;
+  // "comfortable": housing payment ≤ a share of TAKE-HOME pay (and never above the 28/36 lender rule)
+  const thEntered=num('thp'), takeHome=thEntered>0?thEntered:moInc*AS.planning.takeHomeShare;
+  const cmfPct=(parseFloat($('cmf').value)||35)/100;
+  const byTH=E.priceForBudget(takeHome*cmfPct,ctx);
+  const comfort=Math.max(0,Math.min(byTH,cons.price,maxP));
 
-  const maxFront=dti.front!=null?solveMax(frontBudget):Infinity;
-  const maxBack=solveMax(backBudget);
-  const maxP=Math.max(0,Math.min(maxFront,maxBack));
-
-  // FHA — add upfront MIP to loan
-  const fhaUpfront=pgm==='fha'?0.0175:0; // 1.75% of loan
-  const loan=Math.max(0,maxP-dp);
-
-  // VA funding fee (2026 rates, unchanged since April 2023) — varies by down payment %
-  // and first-time vs. subsequent use. Financed into the loan, same as FHA upfront MIP.
-  const dpPctForVA = maxP>0 ? dp/maxP : 0;
-  const vaUse = $('vaFirstUse')?.value || 'first';
-  let vaFundingFeePct=0;
-  if(pgm==='va' && vaUse!=='exempt'){
-    if(dpPctForVA>=0.10) vaFundingFeePct=0.0125;
-    else if(dpPctForVA>=0.05) vaFundingFeePct=0.015;
-    else vaFundingFeePct = vaUse==='subsequent' ? 0.033 : 0.0215;
-  }
-
-  const actualLoan = pgm==='fha' ? loan*(1+fhaUpfront)
-                    : pgm==='va'  ? loan*(1+vaFundingFeePct)
-                    : loan;
-  const vaFundingFeeAmt = pgm==='va' ? loan*vaFundingFeePct : 0;
-  const moPI=actualLoan&&moRate?actualLoan*moRate/(1-Math.pow(1+moRate,-n)):0;
-  const moTax=maxP*txRate/12;
-  
-  // PMI / MIP
-  let pmi=0, mip=0;
-  if(pgm==='conv'&&dp>0&&maxP>0&&dp/maxP<0.20) pmi=loan*0.008/12;
-  if(pgm==='fha') mip=actualLoan*0.0055/12;  // annual MIP 0.55%
-  
-  const moTotal=moPI+moTax+moIns+moHOA+pmi+mip;
+  const P=E.payment(maxP,ctx), PC=E.payment(comfort,ctx), PS=E.payment(strT.price,ctx);
+  const loan=P.base, actualLoan=P.financed;
+  const moPI=P.pi, moTax=P.tax, pmi=P.pmi, mip=P.mip, moTotal=P.total;
   const fDTI=dti.front!=null&&moInc?moTotal/moInc*100:null;
   const bDTI=moInc?(moTotal+moDebts)/moInc*100:0;
-
-  // Color helpers
   const bC=(v,g,w)=>v<=g?'#15803d':v<=w?'#b45309':'#b91c1c';
-  const bCf=(v,lim)=>v<=lim?'#15803d':v<=lim*1.15?'#b45309':'#b91c1c';
+  const flags=E.limitFlags(pgm,loan,score,dp,maxP);
+  if(std.limitedBy==='downpayment') flags.unshift({level:'warn',code:'dplimit',text:`Your ${money0(dp)} down payment is the limiting factor: this program needs at least ${pct(std.minDown*100,1)} down, which caps the price at ${money0(std.cap)}. Your income alone would support up to ${money0(std.byDti)}.`});
+  if(maxP<=0) flags.unshift({level:'bad',code:'none',text:'With these numbers no price fits the lender limits. Try a larger down payment, less monthly debt, or a different program.'});
 
-  // Conservative (28%/36%) and stretch (35%/50%) ranges
-  function solveAtDTI(backDTI, frontDTI){
-    const fBudget=frontDTI!=null?moInc*frontDTI-moIns-moHOA:Infinity;
-    const bBudget=moInc*backDTI-moDebts-moIns-moHOA;
-    const mF=frontDTI!=null?solveMax(fBudget):Infinity;
-    const mB=solveMax(bBudget);
-    return Math.max(0,Math.min(mF,mB));
-  }
+  const upfrontPct = pgm==='fha'?AS.fha.upfront:pgm==='va'?P.vaPct:0;
+  const vaFundingFeeAmt = pgm==='va'?P.upfront:0;
+  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,score,maxP,loan,actualLoan,moPI,moTax,moIns,pmi,mip,moTotal,fDTI,bDTI,
+    conservative:cons.price,moderate:maxP,stretch:strT.price,comfort,takeHome,takeHomeEntered:thEntered>0,cmfPct,
+    n,moRate,fhaUpfront:pgm==='fha'?AS.fha.upfront:0,vaFundingFeePct:pgm==='va'?P.vaPct:0,vaFundingFeeAmt,vaUse,
+    limitedBy:std.limitedBy,flags,ctx,tiers:{comfort:{price:comfort,pay:PC},std:{price:maxP,pay:P},stretch:{price:strT.price,pay:PS}}};
 
-  const conservative=solveAtDTI(0.36, 0.28);
-  const moderate=maxP; // as calculated
-  const stretch=pgm==='conv'?solveAtDTI(0.50,0.35):pgm==='fha'?solveAtDTI(0.43,0.31):solveAtDTI(0.41,null);
-
-  _result={moInc,moDebts,dp,rate,term,txRate,insAnn,moHOA,pgm,maxP,loan,actualLoan,moPI,moTax,moIns,moHOA,pmi,mip,moTotal,fDTI,bDTI,conservative,moderate,stretch,n,moRate,fhaUpfront,vaFundingFeePct,vaFundingFeeAmt,vaUse};
+  // ── Warnings ────────────────────────────────────────────────────
+  const wc={bad:['#fef2f2','#b91c1c','⛔'],warn:['#fffbeb','#b45309','⚠️'],info:['#eff6ff','#1d4ed8','ℹ️']};
+  $('warnBox').innerHTML=flags.map(f=>{const c=wc[f.level]||wc.info;return `<div style="background:${c[0]};border-left:4px solid ${c[1]};border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12px;color:${c[1]};line-height:1.5;">${c[2]} ${f.text}</div>`;}).join('');
 
   // ── KPI Cards ───────────────────────────────────────────────────
-  const loanSub = pgm==='fha' ? `+${fmt(loan*fhaUpfront)} upfront MIP`
-                 : pgm==='va' && vaFundingFeeAmt>0 ? `+${fmt(vaFundingFeeAmt)} VA funding fee (${pct(vaFundingFeePct*100,2)})`
+  const loanSub = pgm==='fha' ? `+${fmt(P.upfront)} upfront MIP (financed)`
+                 : pgm==='va' && vaFundingFeeAmt>0 ? `+${fmt(vaFundingFeeAmt)} VA funding fee (${pct(P.vaPct*100,2)})`
                  : pgm==='va' ? 'VA funding fee: exempt'
                  : 'Down payment: '+fmt(dp);
   $('summaryCards').innerHTML=[
-    {l:'Max Home Price',v:fmt(maxP),c:'#0043ce',s:'Based on '+$('loanPgm').options[$('loanPgm').selectedIndex].text.split('(')[0].trim()},
+    {l:'Max Home Price',v:fmt(maxP),c:'#0043ce',s:std.limitedBy==='downpayment'?'Limited by minimum down payment':'Based on '+$('loanPgm').options[$('loanPgm').selectedIndex].text.split('(')[0].trim()},
     {l:'Max Loan Amount',v:fmt(loan),c:'#0056b3',s:loanSub},
-    {l:'Monthly PITI'+(pmi||mip?' + PMI':''),v:fmt(moTotal),c:'#475569',s:'Principal · Interest · Tax · Insurance'},
+    {l:'Monthly Payment',v:fmt(moTotal),c:'#475569',s:'P&I · tax · insurance'+(moHOA?' · HOA':'')+(pmi||mip?' · '+(pgm==='fha'?'MIP':'PMI'):'')},
     {l:'Back-End DTI',v:pct(bDTI),c:bC(bDTI,dti.back*100,(dti.back+0.05)*100),s:`Limit: ${pct(dti.back*100,0)} (${pgm.toUpperCase()})`},
   ].map(c=>`<div class="mc" style="border-top-color:${c.c};">
     <div class="mv" style="color:${c.c};">${c.v}</div>
@@ -664,32 +691,37 @@ function calc(){
 
   // ── Price Ranges ─────────────────────────────────────────────────
   const ranges=[
-    {l:'🟢 Conservative',p:conservative,d:'28–36% DTI · Most comfortable budget',c:'#15803d',bg:'#f0fdf4'},
-    {l:'🟡 Recommended',p:moderate,d:`${pgm==='conv'?'28/43':'31/43'}% DTI · Standard qualification`,c:'#b45309',bg:'#fefce8'},
-    {l:'🔴 Maximum Stretch',p:stretch,d:`${pgm==='conv'?'35/50':'31/43'}% DTI · Approved but tight`,c:'#b91c1c',bg:'#fef2f2'},
+    {l:'🟢 Comfortable',p:comfort,d:`Payment ≈ ${money0(PC.total)}/mo · ≤ ${pct(cmfPct*100,0)} of ${thEntered>0?'your':'estimated'} take-home pay`,c:'#15803d',bg:'#f0fdf4'},
+    {l:'🟡 Lender standard',p:maxP,d:`Payment ≈ ${money0(P.total)}/mo · ${pgm==='conv'?'28/43':'31/43'}% DTI`.replace('31/43%',pgm==='va'?'41% back-end':'31/43%'),c:'#b45309',bg:'#fefce8'},
+    {l:'🔴 Maximum stretch',p:strT.price,d:`Payment ≈ ${money0(PS.total)}/mo · ${pgm==='conv'?'35/50% DTI · approved but tight':'same cap as standard for this program'}`,c:'#b91c1c',bg:'#fef2f2'},
   ];
   $('priceRanges').innerHTML=ranges.map(r=>`<div class="range-bar" style="background:${r.bg};border-color:${r.c}30;">
     <div style="font-size:12px;font-weight:700;color:${r.c};margin-bottom:4px;">${r.l}</div>
     <div style="font-size:22px;font-weight:700;color:${r.c};margin-bottom:3px;">${fmt(r.p)}</div>
     <div style="font-size:11px;color:#64748b;">${r.d}</div>
   </div>`).join('');
+  const gapP=maxP-comfort, gapM=P.total-PC.total;
+  $('comfortNote').innerHTML = gapP>1000
+    ? `<strong>A lender's maximum is not a budget.</strong> You may be approved for about <strong>${money0(gapP)}</strong> more than is comfortable — roughly <strong>${money0(gapM)}/mo</strong> extra. Take-home pay is what actually pays the mortgage${thEntered>0?'':' (we estimated it at '+Math.round(AS.planning.takeHomeShare*100)+'% of your gross income — enter your real take-home above for a better answer)'}.`
+    : `Your comfortable budget and the lender maximum are about the same, so there is little extra stretch built in.`;
 
   // ── Payment Breakdown ─────────────────────────────────────────────
-  const rr=(l,v,hi=false,c='')=>`<div class="rr${hi?' tot':''}" style="${c?'background:#f0fdf4;':''}"><span style="${c?'color:'+c+';font-weight:600;':''}">${l}</span><span style="font-weight:${hi?700:500};color:${c||'inherit'}">${v}</span></div>`;
+  const rr=(l,v,hi=false)=>`<div class="rr${hi?' tot':''}"><span>${l}</span><span style="font-weight:${hi?700:500};">${v}</span></div>`;
+  const warnRow=(l,v)=>`<div class="rr"><span style="color:#b45309;">⚠️ ${l}</span><span style="color:#b45309;">${v}</span></div>`;
   $('payD').innerHTML=
     rr('Principal & Interest',fmt(moPI))+
     rr('Property Tax',fmt(moTax))+
     rr('Home Insurance',fmt(moIns))+
     (moHOA>0?rr('HOA',fmt(moHOA)):'')+
-    (pmi>0?`<div class="rr"><span style="color:#b45309;">⚠️ PMI (< 20% down)</span><span style="color:#b45309;">${fmt(pmi)}/mo</span></div>`:'')+
-    (mip>0?`<div class="rr"><span style="color:#b45309;">⚠️ FHA MIP (annual)</span><span style="color:#b45309;">${fmt(mip)}/mo</span></div>`:'')+
+    (pmi>0?warnRow(`PMI (${P.pmiPct.toFixed(2)}%/yr · ends near 80% loan-to-value)`,fmt(pmi)+'/mo'):'')+
+    (mip>0?warnRow(`FHA MIP (${P.mipPct.toFixed(2)}%/yr · ${E.fhaMipYears(P.ltv)==='life'?'life of loan':'11 years'})`,fmt(mip)+'/mo'):'')+
     rr('Total Monthly Payment',fmt(moTotal),true)+
-    (pgm==='fha'||(pgm==='va'&&vaFundingFeeAmt>0)?`<div class="rr"><span style="color:#b45309;">⚠️ ${pgm==='fha'?'FHA upfront MIP (financed into loan)':'VA funding fee (financed into loan)'}</span><span style="color:#b45309;">${fmt(pgm==='fha'?loan*fhaUpfront:vaFundingFeeAmt)}</span></div>`:'')+
+    (pgm==='fha'||(pgm==='va'&&vaFundingFeeAmt>0)?warnRow(pgm==='fha'?'FHA upfront MIP (financed into loan)':'VA funding fee (financed into loan)',fmt(P.upfront)):'')+
     `<div style="margin-top:10px;padding:10px;background:#f8fafc;border-radius:7px;font-size:12px;color:#64748b;line-height:1.7;">
       Annual housing cost: <strong>${fmt(moTotal*12)}</strong><br>
       Over ${term} years (P&I only): <strong>${fmt(moPI*12*term)}</strong><br>
-      Total interest paid: <strong>${fmt(moPI*12*term - actualLoan)}</strong><br>
-      <span style="color:#94a3b8;font-size:11px;">Budget cushion vs ${pct(dti.back*100,0)} DTI limit: <strong style="color:${bDTI<=dti.back*100?'#15803d':'#b91c1c'}">${fmt(Math.max(0,(dti.back-bDTI/100)*moInc))}/mo</strong></span>
+      Total interest paid: <strong>${fmt(Math.max(0,moPI*12*term-actualLoan))}</strong><br>
+      <span style="color:#94a3b8;font-size:11px;">Budget cushion vs ${pct(dti.back*100,0)} DTI limit: <strong style="color:${bDTI<=dti.back*100+0.001?'#15803d':'#b91c1c'}">${fmt(Math.max(0,(dti.back-bDTI/100)*moInc))}/mo</strong></span>
     </div>`;
 
   // ── DTI Gauges ────────────────────────────────────────────────────
@@ -700,39 +732,38 @@ function calc(){
     </div>
     <div class="gauge"><div class="gf" style="width:${val!=null?Math.min(val/lim/100*100,100):0}%;background:${c};"></div></div>
   </div>`;
-  const bCf2=(v,lim)=>v!=null?(v<=lim*100?'#15803d':v<=lim*115?'#b45309':'#b91c1c'):'#94a3b8';
+  const bCf2=(v,lim)=>v!=null?(v<=lim*100+0.001?'#15803d':v<=lim*115?'#b45309':'#b91c1c'):'#94a3b8';
   $('dtiD').innerHTML=
     (fDTI!=null?gRow('Front-End DTI (housing only)',fDTI,dti.front,bCf2(fDTI,dti.front)):'')+
     gRow('Back-End DTI (all debts)',bDTI,dti.back,bCf2(bDTI,dti.back))+
     `<div style="font-size:11px;color:#64748b;padding:8px 0;border-top:1px solid #f1f5f9;margin-top:4px;">
-      Monthly income: <strong>${fmt(moInc)}</strong> · Monthly debts: <strong>${fmt(moDebts)}</strong> · Remaining: <strong style="color:#15803d;">${fmt(Math.max(0,moInc-moTotal-moDebts))}</strong>
+      Gross monthly income: <strong>${fmt(moInc)}</strong> · Monthly debts: <strong>${fmt(moDebts)}</strong><br>
+      Take-home ${thEntered>0?'':'(estimated) '}: <strong>${fmt(takeHome)}</strong> · Left after housing &amp; debts: <strong style="color:#15803d;">${fmt(Math.max(0,takeHome-moTotal-moDebts))}</strong>
     </div>`;
+
+  renderCash();
 
   // ── Charts ─────────────────────────────────────────────────────────
   mkC('cpie',{type:'doughnut',data:{
     labels:['P&I','Property Tax','Insurance','HOA','PMI/MIP'],
-    datasets:[{data:[moPI,moTax,moIns,moHOA,pmi||mip].map(v=>Math.round(v)),backgroundColor:['#0043ce','#f97316','#22c55e','#a855f7','#ef4444'],borderWidth:0}]
+    datasets:[{data:[moPI,moTax,moIns,moHOA,pmi+mip].map(v=>Math.round(v)),backgroundColor:['#0043ce','#f97316','#22c55e','#a855f7','#ef4444'],borderWidth:0}]
   },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}}}});
 
+  // rate sensitivity — same solver (PMI/MIP, fees, front & back DTI, minimum down) at each rate
   const rates=[rate-0.01,rate-0.005,rate,rate+0.005,rate+0.01,rate+0.015].filter(r=>r>0);
-  mkC('cbar',{type:'bar',data:{
-    labels:rates.map(r=>pct(r*100,2)),
-    datasets:[{label:'Max Home Price',data:rates.map(r=>{
-      const mr2=r/12;const f2=mr2/(1-Math.pow(1+mr2,-n));const d2=f2+txRate/12;
-      return d2>0?Math.round((backBudget+dp*f2)/d2):0;
-    }),backgroundColor:rates.map((_,i)=>i===rates.findIndex(r=>Math.abs(r-rate)<0.0001)?'#0043ce':'#93c5fd'),borderRadius:4}]
-  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10},callback:v=>fmt(v)},grid:{color:'#f8fafc'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});
-
-  // Rate sensitivity table
   const rateRows=rates.map(r=>{
-    const mr2=r/12;const f2=mr2/(1-Math.pow(1+mr2,-n));const d2=f2+txRate/12;
-    const p=d2>0?Math.round((backBudget+dp*f2)/d2):0;
-    const pmt=(p-dp)&&mr2?(p-dp)*mr2/(1-Math.pow(1+mr2,-n)):0;
-    return{rate:r,price:p,pmt:pmt};
+    const c2=Object.assign({},ctx,{rate:r});
+    const m=E.maxPrice(c2,moInc,moDebts,dti.front,dti.back);
+    return{rate:r,price:Math.round(m.price),pmt:E.payment(m.price,c2).pi};
   });
   const curIdx=rateRows.findIndex(r=>Math.abs(r.rate-rate)<0.0001);
+  mkC('cbar',{type:'bar',data:{
+    labels:rates.map(r=>pct(r*100,2)),
+    datasets:[{label:'Max Home Price',data:rateRows.map(r=>r.price),backgroundColor:rates.map((_,i)=>i===curIdx?'#0043ce':'#93c5fd'),borderRadius:4}]
+  },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{font:{size:10},callback:v=>fmt(v)},grid:{color:'#f8fafc'}},x:{ticks:{font:{size:10}},grid:{display:false}}}}});
+  const th='padding:6px 10px;background:#f8fafc;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;';
   $('rateTable').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:12px;">
-    <thead><tr><th style="padding:6px 10px;background:#f8fafc;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Rate</th><th style="padding:6px 10px;background:#f8fafc;text-align:right;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Max Home Price</th><th style="padding:6px 10px;background:#f8fafc;text-align:right;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">Monthly P&I</th><th style="padding:6px 10px;background:#f8fafc;text-align:right;font-size:9px;font-weight:700;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;">vs Base</th></tr></thead>
+    <thead><tr><th style="${th}text-align:left;">Rate</th><th style="${th}text-align:right;">Max Price</th><th style="${th}text-align:right;">Principal &amp; interest</th><th style="${th}text-align:right;">vs. current</th></tr></thead>
     <tbody>${rateRows.map((r,i)=>`<tr style="background:${i===curIdx?'#eff6ff':'transparent'};font-weight:${i===curIdx?600:400};border-bottom:1px solid #f8fafc;">
       <td style="padding:6px 10px;">${pct(r.rate*100,2)}${i===curIdx?' ← current':''}</td>
       <td style="padding:6px 10px;text-align:right;color:#0043ce;">${fmt(r.price)}</td>
@@ -742,6 +773,71 @@ function calc(){
   </table>`;
 
   sw('tr');
+}
+
+// ── Cash you need in the bank (re-rendered when the tier or assumptions change) ──
+function renderCash(){
+  const D=_result; if(!D||!$('cashCard'))return;
+  const which=$('cashFor').value, tier=D.tiers[which];
+  const ccp=parseFloat($('ccp').value); const closingPct=isNaN(ccp)?AS.planning.closingCostPct:ccp;
+  const mv=$('mov').value===''?AS.planning.movingRepairs:num('mov');
+  const emm=$('emm').value===''?AS.planning.emergencyMonths:num('emm');
+  const c=E.cashToClose({price:tier.price,dp:D.dp,closingPct,insAnn:D.insAnn,txRate:D.txRate,moving:mv,emergencyMonths:emm,monthlyHousing:tier.pay.total,monthlyDebts:D.moDebts});
+  D.cash=c;
+  const row=(l,v,sub,b)=>`<div class="rr${b?' tot':''}"><span>${l}${sub?`<br><span style="font-size:10.5px;color:#94a3b8;font-weight:400;">${sub}</span>`:''}</span><span style="font-weight:${b?700:500};white-space:nowrap;">${v}</span></div>`;
+  const sav=$('sav').value===''?null:num('sav');
+  let verdict='';
+  if(sav!=null){
+    const gap=sav-c.totalNeeded, gap2=sav-c.toClose;
+    verdict=`<div style="margin-top:10px;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;background:${gap>=0?'#f0fdf4':gap2>=0?'#fffbeb':'#fef2f2'};color:${gap>=0?'#15803d':gap2>=0?'#b45309':'#b91c1c'};">${
+      gap>=0?`✅ Your ${money0(sav)} covers everything below with <strong>${money0(gap)}</strong> to spare.`
+      :gap2>=0?`⚠️ You can cover the cash to close, but you'd be <strong>${money0(-gap)}</strong> short of a safe cushion (moving, repairs and emergency fund).`
+      :`⛔ You are about <strong>${money0(-gap2)}</strong> short of the cash needed at closing. Consider a lower price, a bigger savings runway, or down-payment assistance.`}</div>`;
+  }
+  $('cashCard').innerHTML=
+    row('Down payment',fmt(c.downPayment),'Your input')+
+    row('Closing costs ('+pct(closingPct,1)+' of price)',fmt(c.closing),'Lender fees, title, appraisal, taxes &amp; recording — see your Loan Estimate')+
+    row('Prepaid insurance &amp; tax escrow',fmt(c.prepaidIns+c.prepaidTax),AS.planning.prepaidInsMonths+' months insurance + '+AS.planning.prepaidTaxMonths+' months property tax')+
+    row('Cash to close',fmt(c.toClose),'',true)+
+    row('Moving &amp; first repairs',fmt(c.moving))+
+    row('Emergency fund ('+emm+' months of payments)',fmt(c.emergency),'Housing + monthly debts')+
+    row('Total cash to have saved',fmt(c.totalNeeded),'',true)+verdict+
+    `<p style="font-size:11px;color:#94a3b8;margin-top:8px;line-height:1.5;">Based on the ${which==='comfort'?'comfortable':which==='std'?'lender-standard':'maximum-stretch'} price of ${fmt(tier.price)}. ${D.pgm==='fha'?'The FHA upfront premium is financed into the loan, so it is not extra cash. ':D.pgm==='va'?'The VA funding fee is financed into the loan, so it is not extra cash. ':''}Sellers can sometimes pay part of the closing costs, and many states and cities offer down-payment assistance.</p>`;
+}
+
+
+// ── One-page lender summary ─────────────────────────────────────────
+function printSummary(){
+  if(!_result){ calc(); }
+  if(!_result){return;}
+  const D=_result, PGM={conv:'Conventional',fha:'FHA',va:'VA'}[D.pgm]||D.pgm;
+  const esc=t=>String(t).replace(/</g,'&lt;');
+  const T=D.tiers, row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  const P=T.std.pay;
+  const tierRow=(name,t)=>`<tr><td>${name}</td><td>${money0(t.price)}</td><td>${money0(t.pay.total)}/mo</td></tr>`;
+  const flags=(D.flags||[]).map(f=>`<li>${f.text}</li>`).join('');
+  const date=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  $('lenderSummary').innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:flex-end;"><div><h1>Home Affordability Summary</h1><div class="sm">Prepared ${date} with REProforma.com &middot; assumptions as of ${esc(AS.asOf)}</div></div><div style="text-align:right;"><div class="sm">Estimated maximum price</div><div class="big">${money0(D.maxP)}</div></div></div>
+   <div class="cols"><div><h2>Borrower inputs</h2><table>
+     ${row('Gross monthly income',money0(D.moInc))}${row('Monthly debt payments',money0(D.moDebts))}${row('Loan program',PGM)}${row('Credit score used',D.score)}
+     ${row('Down payment',money0(D.dp))}${row('Interest rate / term',(D.rate*100).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')+'% / '+D.term+' yrs')}
+     ${row('Property tax rate',(D.txRate*100).toFixed(2)+'%')}${row('Homeowners insurance',money0(D.insAnn)+'/yr')}${D.moHOA>0?row('HOA',money0(D.moHOA)+'/mo'):''}</table></div>
+   <div><h2>Monthly payment at maximum price</h2><table>
+     ${row('Principal &amp; interest',money0(P.pi))}${row('Property tax',money0(P.tax))}${row('Homeowners insurance',money0(P.ins))}
+     ${P.hoa>0?row('HOA',money0(P.hoa)):''}${P.pmi>0?row('Private mortgage insurance',money0(P.pmi)):''}${P.mip>0?row('FHA mortgage insurance',money0(P.mip)):''}
+     ${row('<strong>Total monthly housing payment</strong>','<strong>'+money0(P.total)+'</strong>')}
+     ${D.fDTI!=null?row('Front-end DTI (housing only)',D.fDTI.toFixed(1)+'%'):''}${row('Back-end DTI (all debts)',D.bDTI.toFixed(1)+'%')}</table></div></div>
+   <h2>Price range</h2><table><tr style="font-size:8.5pt;color:#64748b;"><td>Scenario</td><td>Home price</td><td>Total monthly payment</td></tr>
+     ${tierRow('Comfortable (share of take-home pay)',T.comfort)}${tierRow('Standard lender limit',T.std)}${D.stretch!==D.maxP?tierRow('Stretch (higher DTI)',T.stretch):''}</table>
+   <div class="sm" style="margin-top:3px;">Loan amount at maximum price: ${money0(D.actualLoan)}${D.pgm==='fha'?' (includes financed upfront MIP)':''}. Comfortable uses ${Math.round(D.cmfPct*100)}% of ${D.takeHomeEntered?'your entered':'estimated'} take-home pay (${money0(D.takeHome)}/mo).</div>
+   ${flags?`<h2>Notes</h2><ul style="margin:2px 0 0 16px;padding:0;font-size:9.5pt;">${flags}</ul>`:''}
+   <div class="sm" style="margin-top:14px;border-top:1px solid #cbd5e1;padding-top:6px;">This is an educational estimate, not a loan offer, pre-approval or financial advice. Actual approval depends on the lender's underwriting, verified income, credit, assets and the property. Tax, insurance and mortgage-insurance figures are assumptions. Sources: IRS, FHFA, HUD, MGIC rate card (see reproforma.com).</div>`;
+  document.body.classList.add('printing-summary');
+  const done=()=>{document.body.classList.remove('printing-summary');window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
+  window.print();
+  setTimeout(done,1500);
 }
 
 // ── Excel Export ─────────────────────────────────────────────────────
@@ -793,6 +889,17 @@ function exportXLS(){
     ['Total P&I Payments (lifetime)',D.moPI*12*D.term,'',''],
     ['Total Interest Paid',D.moPI*12*D.term-D.actualLoan,'',''],
     ['Annual Housing Cost',D.moTotal*12,'',''],
+    [''],
+    ['COMFORT & CASH NEEDED','Value','',''],
+    ['Credit score band (approx.)',D.score,'',''],
+    ['Comfortable price (take-home based)',D.comfort,'',''],
+    ['Monthly take-home'+(D.takeHomeEntered?'':' (estimated)'),D.takeHome,'',''],
+    ['Cash to close',D.cash?D.cash.toClose:'','',''],
+    ['Moving & first repairs',D.cash?D.cash.moving:'','',''],
+    ['Emergency fund',D.cash?D.cash.emergency:'','',''],
+    ['TOTAL cash to have saved',D.cash?D.cash.totalNeeded:'','',''],
+    [''],
+    ['Assumptions as of',AS.asOf,'',''],
   ]);
   // Set number formats
   const currFmt='$#,##0;($#,##0);"-"', pctFmt='0.0%';
@@ -816,15 +923,17 @@ function loadDemo(){
   set('car','480');set('sl','320');set('cc','150');set('cs','0');set('od','0');
   set('dp','75000');set('ir','6.875');$('lt').value='30';
   set('tr2','0.95');set('ins','1650');set('hoa','0');
-  $('loanPgm').value='conv';onPgmChange();
+  $('loanPgm').value='conv';onPgmChange();$('fico').value='750';
+  set('thp','8300');set('sav','115000');
   liveDP();calc();
 }
 function resetAll(){
-  ['ai','ci2','oi','car','sl','cc','cs','od','dp','ir','tr2','ins','hoa'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  ['ai','ci2','oi','car','sl','cc','cs','od','dp','ir','tr2','ins','hoa','thp','sav','ccp','mov','emm'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  $('fico').value='750';$('cmf').value='35';$('cashFor').value='comfort';
   $('lt').value='30';$('loanPgm').value='conv';onPgmChange();
   if($('dpHint'))$('dpHint').textContent='';
   if($('debtTotal'))$('debtTotal').textContent='';
-  ['summaryCards','priceRanges','payD','dtiD','rateTable'].forEach(id=>{if($(id))$(id).innerHTML='';});
+  ['warnBox','comfortNote','cashCard','summaryCards','priceRanges','payD','dtiD','rateTable'].forEach(id=>{if($(id))$(id).innerHTML='';});
   _result=null;sw('ti');
 }
 
@@ -888,5 +997,6 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
 </div>
 <div id="saveToast" style="display:none;position:fixed;bottom:24px;right:24px;background:#15803d;color:white;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.2);">✓ Deal saved!</div>
 
+<div id="lenderSummary" aria-hidden="true"></div>
 </body>
 </html>

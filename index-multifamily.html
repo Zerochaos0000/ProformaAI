@@ -134,6 +134,9 @@ a{text-decoration:none;color:inherit;}
 /* ── Responsive footer ── */
 @media(max-width:768px){.ft-grid{grid-template-columns:1fr 1fr!important;}}
 @media(max-width:480px){.ft-grid{grid-template-columns:1fr!important;}}
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.f{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
 </style>
 <style id="repro-nav-footer">
 /* ── REProforma Nav + Footer (shared design system, light) ── */
@@ -244,6 +247,9 @@ a{text-decoration:none;color:inherit;}
           <a class="repro-ddi" href="index-affordability">Home Affordability</a>
           <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
@@ -256,6 +262,8 @@ a{text-decoration:none;color:inherit;}
           <div class="repro-sep"></div>
           <div class="repro-dds">Resources</div>
           <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
           <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="repro-sep"></div>
@@ -276,11 +284,16 @@ a{text-decoration:none;color:inherit;}
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -537,7 +550,7 @@ a{text-decoration:none;color:inherit;}
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -549,6 +562,9 @@ a{text-decoration:none;color:inherit;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -558,6 +574,8 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -570,8 +588,6 @@ a{text-decoration:none;color:inherit;}
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">
@@ -1660,7 +1676,7 @@ document.getElementById('saveModal')?.addEventListener('click', function(e){
 </div>
 
 <!-- SAVE TOAST -->
-<div id="saveToast" style="display:none;position:fixed;bottom:24px;right:24px;background:#15803d;color:white;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.2);display:flex;align-items:center;gap:10px;">
+<div id="saveToast" style="display:none;position:fixed;bottom:24px;right:24px;background:#15803d;color:white;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:600;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.2);align-items:center;gap:10px;">
   <span>✓</span><span id="toastMsg">Deal saved!</span>
 </div>
 </body>

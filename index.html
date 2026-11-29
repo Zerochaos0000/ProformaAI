@@ -9,13 +9,13 @@ if(t!=='dark'){t='light';}
 document.documentElement.setAttribute('data-theme',t);})();
 </script>
 <title>REProforma — Free Real Estate Investment Tools | 2026</title>
-<meta name="description" content="Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, rent vs buy, mortgage payoff. No sign-up required.">
+<meta name="description" content="Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, house hacking, refinance, rent vs buy, mortgage payoff. No sign-up required.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="canonical" href="https://reproforma.com/">
 <meta property="og:title" content="REProforma — Free Real Estate Investment Tools">
-<meta property="og:description" content="Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, rent vs buy, mortgage payoff. No sign-up required.">
+<meta property="og:description" content="Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, house hacking, refinance, rent vs buy, mortgage payoff. No sign-up required.">
 <meta property="og:url" content="https://reproforma.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://reproforma.com/favicon.png">
@@ -25,7 +25,7 @@ document.documentElement.setAttribute('data-theme',t);})();
   "@type": "WebSite",
   "name": "REProforma",
   "url": "https://reproforma.com",
-  "description": "Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, rent vs buy, mortgage payoff.",
+  "description": "Free professional-grade real estate proforma tools. Multifamily, commercial NNN, land development, home affordability, house hacking, refinance, rent vs buy, mortgage payoff.",
   "potentialAction": {
     "@type": "SearchAction",
     "target": "https://reproforma.com/?s={search_term_string}",
@@ -731,6 +731,17 @@ footer{background:#06090f;}
 .mc-s input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid #93c5fd;outline-offset:2px;}
 .mc-s input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid #93c5fd;outline-offset:2px;}
 .mc-note{margin:6px 22px 14px;font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.42);}
+.mc-tabs{display:flex;gap:4px;padding:10px 14px 0;}
+.mc-tabs button{flex:1;font:600 12px var(--sans);padding:8px 10px;border-radius:8px 8px 0 0;border:0;background:transparent;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:2px solid transparent;}
+.mc-tabs button:hover{color:rgba(255,255,255,.85);}
+.mc-tabs button.on{color:#fff;border-bottom-color:#60a5fa;background:rgba(255,255,255,.05);}
+.mc-tabs button:focus-visible{outline:2px solid #93c5fd;outline-offset:-2px;}
+.hb-start{margin:0 0 26px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm);max-width:560px;}
+.hb-start-t{display:block;font-size:13px;font-weight:700;color:var(--ink,var(--slate));margin-bottom:10px;}
+.hb-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.hb-pills a{font-size:13px;font-weight:600;color:var(--blue);background:var(--bg);border:1px solid var(--border);padding:7px 13px;border-radius:999px;text-decoration:none;transition:background .15s,border-color .15s;}
+.hb-pills a:hover{border-color:var(--blue);background:var(--surface);}
+@media(max-width:640px){.hb-start{max-width:none;}}
 .mc-reset{background:none;border:0;padding:0;margin-left:4px;font:inherit;font-weight:600;color:#93c5fd;cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
 @media(max-width:1100px){.hero-card-col{display:block!important;max-width:520px;width:100%;}}
 .mc-flag[hidden],.mc-reset[hidden]{display:none!important;}
@@ -762,6 +773,36 @@ footer{background:#06090f;}
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
   .fu{opacity:1;transform:none;}
 }
+/* first screen: hero + stats bar always fit the viewport on desktop (sizes scale with window height) */
+@media(min-width:1101px){
+  .hero{padding:clamp(24px,5vh,92px) 0 clamp(78px,12vh,136px);}
+  .hero-h1{font-size:min(4.6rem,9.8cqw,7.2vh);}
+  .h-badge{margin-bottom:clamp(12px,2.4vh,24px);}
+  .hero-h1{margin-bottom:clamp(10px,2vh,20px);}
+  .hero-sub{font-size:clamp(14.5px,2.3vh,18px);line-height:1.55;max-width:640px;margin-bottom:clamp(14px,2.8vh,28px);}
+  .hbtns{margin-bottom:clamp(12px,2.4vh,24px);}
+  .hbtns a{padding-top:clamp(10px,1.9vh,14px);padding-bottom:clamp(10px,1.9vh,14px);}
+  .hb-start{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:clamp(8px,1.5vh,14px) 14px;margin-bottom:clamp(12px,2.2vh,22px);max-width:none;width:max-content;}
+  .hb-start-t{margin:0;}
+  .stat{padding:clamp(14px,2.6vh,28px) 32px;}
+  .stat-n{font-size:clamp(1.8rem,4.6vh,2.6rem);}
+}
+.hero-sub .hs{display:block;}
+.hero-sub .hs+.hs{margin-top:4px;}
+.hero-sub .hs strong{color:var(--ink,#0f172a);font-weight:700;}
+/* desktop: hero + stats bar fill the first screen exactly; "Why REProforma" starts below the fold */
+@media(min-width:1101px){
+  .hero{display:flex;align-items:center;}
+  .hero>.hero-inner{width:100%;}
+}
+/* recommendations: equal-height cards, ~6-line quotes, author always pinned to the bottom */
+@media(min-width:1101px){
+  .tgrid{align-items:stretch;}
+  .tc2{display:flex;flex-direction:column;padding:26px 22px;}
+  .tc2-q{font-size:13.5px;line-height:1.7;margin-bottom:20px;min-height:calc(6 * 1.7em);flex:1 1 auto;}
+  .tc2-a{margin-top:auto;}
+}
+@media(max-width:1100px){.tc2{display:flex;flex-direction:column;}.tc2-q{flex:1 1 auto;}.tc2-a{margin-top:auto;}}
 </style>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
@@ -795,6 +836,9 @@ footer{background:#06090f;}
           <a class="ddi" href="index-affordability">Home Affordability</a>
           <a class="ddi" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="ddi" href="index-househack">House Hack Calculator</a>
+          <a class="ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="ddr" id="ddL">
@@ -807,6 +851,8 @@ footer{background:#06090f;}
           <div class="ddsep"></div>
           <div class="dds">Resources</div>
           <a class="ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="ddi" href="glossary">Real Estate Glossary</a>
           <a class="ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="ddsep"></div>
@@ -828,11 +874,16 @@ footer{background:#06090f;}
     <a href="index-affordability" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Affordability</a>
     <a href="index-rentvsbuy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Rent vs. Own</a>
     <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Mortgage Payoff</a>
+    <a href="index-househack" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">House Hack Calculator</a>
+    <a href="index-refinance" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Refinance Break-Even</a>
+    <a href="index-savedown" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Down Payment Savings</a>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Learn</div>
     <a href="how-to-underwrite-multifamily" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Development Guide</a>
     <a href="land-development-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Home Buyer Checklist</a>
+    <a href="glossary" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Glossary</a>
     <a href="case-study-nnn-retail" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Case Study: NNN Retail</a>
     <a href="green-impact" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Green &amp; Community Impact</a>
     <a href="about" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">About</a>
@@ -848,7 +899,7 @@ footer{background:#06090f;}
     <div class="hero-left">
       <div class="h-badge">
         <span class="dot"></span>
-        <span class="h-badge-t">6 free tools · No sign-up</span>
+        <span class="h-badge-t">Free for home buyers &amp; investors</span>
       </div>
 
       <h1 class="hero-h1">
@@ -857,7 +908,7 @@ footer{background:#06090f;}
         <span class="ln d">Zero cost.</span>
       </h1>
 
-      <p class="hero-sub">IRR, DSCR, cap rates, sensitivity tables — everything a lender needs. In your browser in under 5 minutes.</p>
+      <p class="hero-sub"><span class="hs"><strong>For home buyers:</strong> see what you can afford and whether to rent or buy.</span><span class="hs"><strong>For investors:</strong> underwrite deals with IRR, DSCR and cap rates.</span></p>
 
       <div class="hbtns">
         <a href="#tools" class="btn-white">
@@ -869,18 +920,27 @@ footer{background:#06090f;}
         </a>
       </div>
 
+      <div class="hb-start" aria-label="Home buyer tools">
+        <span class="hb-start-t">🏠 Buying a home? Start here</span>
+        <div class="hb-pills">
+          <a href="index-affordability">Can I afford it?</a>
+          <a href="index-rentvsbuy">Rent or buy?</a>
+          <a href="index-mortgage-payoff">Pay off my mortgage faster</a>
+        </div>
+      </div>
+
       <div class="trust">
         <div class="trust-item">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          No Argus needed
+          No sign-up or account
         </div>
         <div class="trust-item">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          Beats ChatGPT for accuracy
+          Your data never leaves your browser
         </div>
         <div class="trust-item">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          Excel export for lenders
+          Assumptions updated annually
         </div>
       </div>
     </div>
@@ -888,6 +948,11 @@ footer{background:#06090f;}
     <!-- RIGHT: floating dark metrics card (Coinbase product card style) -->
     <div class="hero-card-col">
       <div class="mc" id="mc" data-touched="0">
+        <div class="mc-tabs" role="tablist" aria-label="Sample calculator">
+          <button type="button" role="tab" aria-selected="true" id="mct-inv" class="on">Investor deal</button>
+          <button type="button" role="tab" aria-selected="false" id="mct-home">Home buyer</button>
+        </div>
+        <div id="mc-inv">
         <div class="mc-head">
           <span class="mc-title">Austin 72-Unit · Value-Add</span>
           <span class="mc-live">Drag to adjust</span>
@@ -923,6 +988,36 @@ footer{background:#06090f;}
         </form>
         <p class="mc-note">Sample deal. Simplified model: 3% NOI growth, 30-yr loan, 5.5% sale costs. <button type="button" class="mc-reset" id="mc-reset" hidden>Reset</button></p>
         <a href="index-multifamily" class="mc-foot">Run the full model free →</a>
+        </div>
+
+        <div id="mc-home" hidden>
+        <div class="mc-head">
+          <span class="mc-title">Sample Home Purchase</span>
+          <span class="mc-live">Drag to adjust</span>
+        </div>
+        <div class="mc-row"><span class="mc-lbl">Monthly payment</span><span class="mc-val b" id="mh-pay">$0</span></div>
+        <div class="mc-row"><span class="mc-lbl">Principal &amp; interest</span><span class="mc-val" id="mh-pi">$0</span></div>
+        <div class="mc-row"><span class="mc-lbl">Taxes, insurance &amp; PMI</span><span class="mc-val" id="mh-oth">$0</span></div>
+        <div class="mc-row" style="border-bottom:none;padding-bottom:6px;">
+          <span class="mc-lbl">Income to qualify <span class="mc-flag" id="mh-flag" hidden></span></span><span class="mc-val g" id="mh-inc">$0</span>
+        </div>
+        <div class="mc-grid">
+          <div class="mc-cell"><div class="mc-cv g" id="mh-cash">$0</div><div class="mc-cl">Cash to close</div></div>
+          <div class="mc-cell"><div class="mc-cv b" id="mh-pmi">$0</div><div class="mc-cl">PMI / month</div></div>
+        </div>
+        <form class="mc-ctl" id="mh-ctl" onsubmit="return false" aria-label="Adjust the sample home">
+          <div class="mc-s"><label for="mh-price"><span>Home price</span><output id="mh-price-o" for="mh-price">$400k</output></label>
+            <input type="range" id="mh-price" min="150000" max="900000" step="5000" value="400000" data-def="400000"></div>
+          <div class="mc-s"><label for="mh-down"><span>Down payment</span><output id="mh-down-o" for="mh-down">10%</output></label>
+            <input type="range" id="mh-down" min="3" max="30" step="1" value="10" data-def="10"></div>
+          <div class="mc-s"><label for="mh-rate"><span>Interest rate</span><output id="mh-rate-o" for="mh-rate">6.75%</output></label>
+            <input type="range" id="mh-rate" min="4.5" max="8.5" step="0.05" value="6.75" data-def="6.75"></div>
+          <div class="mc-s"><label for="mh-fico"><span>Credit score</span><output id="mh-fico-o" for="mh-fico">740</output></label>
+            <input type="range" id="mh-fico" min="620" max="800" step="10" value="740" data-def="740"></div>
+        </form>
+        <p class="mc-note">Sample home: 30-year fixed, conventional loan, 1% property tax, $1,800/yr insurance, 3% closing costs. Estimates only — assumptions as of <span data-asof>2026</span>. <button type="button" class="mc-reset" id="mh-reset" hidden>Reset</button></p>
+        <a href="index-affordability" class="mc-foot">See what you can afford →</a>
+        </div>
       </div>
     </div>
 
@@ -933,7 +1028,7 @@ footer{background:#06090f;}
 <div class="stats-bar">
   <div class="wrap" style="padding:0 28px;"><div class="stats-row">
     <div class="stat fu">
-      <div class="stat-n">6</div>
+      <div class="stat-n">9</div>
       <div class="stat-l">Free Tools</div>
     </div>
     <div class="stat fu d1">
@@ -952,7 +1047,7 @@ footer{background:#06090f;}
 </div>
 
 <!-- ═══ WHY REPROFORMA — matching screenshot layout ═══ -->
-<section style="padding:80px 0;background:var(--off);" id="why">
+<section style="padding:36px 0 80px;background:var(--off);" id="why">
   <div class="wrap">
     <div class="fu" style="text-align:center;margin-bottom:40px;">
       <div class="sec-lbl center" style="margin-bottom:14px;">Why REProforma</div>
@@ -980,7 +1075,7 @@ footer{background:#06090f;}
         <h3 class="why-h">REProforma</h3>
         <p class="why-p">Institutional-quality analysis for individual investors, syndicators, and brokers. The depth of Argus, the cost of nothing. Ready in 5 minutes.</p>
         <ul class="why-pts">
-          <li>6 tools covering the full investment workflow</li>
+          <li>9 tools for investors and home buyers</li>
           <li>Free forever · Excel export · No sign-up</li>
           <li>Save deals in browser · Resume anytime</li>
         </ul>
@@ -1026,7 +1121,7 @@ footer{background:#06090f;}
             <tr><td>DSCR &amp; Debt Yield</td><td><span class="pt">~ inconsistent</span></td><td><span class="nx">✕</span></td><td class="hc"><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
             <tr><td>Sensitivity Analysis</td><td><span class="nx">✕</span></td><td><span class="nx">✕</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ 4 tables</td><td><span class="ck">✓</span></td></tr>
             <tr><td>Excel Export</td><td><span class="nx">✕</span></td><td><span class="nx">✕</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ formatted</td><td><span class="ck">✓</span></td></tr>
-            <tr><td>2025 Benchmarks</td><td><span class="pt">~ stale</span></td><td><span class="nx">✕</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ CBRE Q1 2026</td><td><span class="pt">~ extra cost</span></td></tr>
+            <tr><td>Current Benchmarks</td><td><span class="pt">~ stale</span></td><td><span class="nx">✕</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ CBRE Q1 2026</td><td><span class="pt">~ extra cost</span></td></tr>
             <tr><td>Learning Curve</td><td style="color:var(--muted);">Minutes</td><td style="color:var(--muted);">Minutes</td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">Under 5 min</td><td style="color:var(--amber);">6–12 months</td></tr>
           </tbody>
         </table>
@@ -1093,7 +1188,7 @@ footer{background:#06090f;}
         <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
         <div class="tc-badge hb">Free</div>
         <h3>Home Affordability</h3>
-        <p class="desc">2025 lender DTI guidelines for conventional, FHA, and VA loans. Three price ranges: conservative, recommended, and stretch.</p>
+        <p class="desc">Lender DTI rules with real FHA, VA and PMI costs. Shows a comfortable price based on your take-home pay, plus the cash you need in the bank at closing.</p>
         <ul class="tc-feats">
           <li>Conventional (28/43–50%), FHA (31/43%), VA (41%)</li>
           <li>PMI &amp; FHA MIP correctly calculated</li>
@@ -1105,9 +1200,9 @@ footer{background:#06090f;}
         <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></div>
         <div class="tc-badge hb">Free</div>
         <h3>Rent vs. Own</h3>
-        <p class="desc">True 30-year cost comparison with 2025 tax law (SALT cap $40k), standard deduction check, selling costs at exit, and opportunity cost.</p>
+        <p class="desc">True 30-year cost comparison with 2026 tax rules (standard deduction vs. itemizing, $40,400 SALT cap), selling costs at exit, and opportunity cost.</p>
         <ul class="tc-feats">
-          <li>2025 OBBBA tax updates (SALT cap $40k)</li>
+          <li>2026 tax rules by filing status</li>
           <li>Only applies deduction when itemizing actually helps</li>
           <li>5.5% selling costs at exit included</li>
         </ul>
@@ -1124,6 +1219,42 @@ footer{background:#06090f;}
           <li>Full Excel amortization schedule export</li>
         </ul>
         <a href="index-mortgage-payoff" class="tc-link">Launch tool →</a>
+      </div>
+      <div class="tool-card hb">
+        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M3 13h18M12 3v18"/></svg></div>
+        <div class="tc-badge hb">Free</div>
+        <h3>House Hack Calculator</h3>
+        <p class="desc">Buy a 2–4 unit home, live in one unit and rent the rest. See your real monthly cost, cash to close, and how lenders count the rent.</p>
+        <ul class="tc-feats">
+          <li>FHA and conventional, 2–4 units</li>
+          <li>FHA 3–4 unit self-sufficiency test</li>
+          <li>Compares with the rent you pay today</li>
+        </ul>
+        <a href="index-househack" class="tc-link">Launch tool →</a>
+      </div>
+      <div class="tool-card hb">
+        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div>
+        <div class="tc-badge hb">Free</div>
+        <h3>Refinance Break-Even</h3>
+        <p class="desc">Find the month a refinance pays for its closing costs, what you save if you stay, and whether a longer term costs you more.</p>
+        <ul class="tc-feats">
+          <li>Exact month-by-month break-even</li>
+          <li>Net result by years you keep the loan</li>
+          <li>Warns when the term reset adds interest</li>
+        </ul>
+        <a href="index-refinance" class="tc-link">Launch tool →</a>
+      </div>
+      <div class="tool-card hb">
+        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div class="tc-badge hb">Free</div>
+        <h3>Down Payment Savings</h3>
+        <p class="desc">How long until you can buy? Includes closing costs, interest on your savings, and prices that rise while you save.</p>
+        <ul class="tc-feats">
+          <li>Monthly amount needed for 1–7 years</li>
+          <li>Compare 3.5%, 5%, 10% and 20% down</li>
+          <li>Links to assistance-program directories</li>
+        </ul>
+        <a href="index-savedown" class="tc-link">Launch tool →</a>
       </div>
     </div>
   </div>
@@ -1160,24 +1291,22 @@ footer{background:#06090f;}
 <!-- TESTIMONIALS -->
 <section style="padding:80px 0;background:var(--surface);">
   <div class="wrap">
-    <div class="fu"><div class="sec-lbl">User Stories</div><h2 class="sec-h">Trusted by investors &amp; brokers</h2></div>
+    <div class="fu"><div class="sec-lbl">Recommendations</div><h2 class="sec-h">What people say about REProforma</h2></div>
     <div class="tgrid">
       <div class="tc2 fu">
-        <div class="tc2-stars">★★★★★</div>
-        <p class="tc2-q">Same output as 2 hours of Excel — IRR, DSCR, sensitivity tables — in under 10 minutes. Excel export goes straight to our lender.</p>
-        <div class="tc2-a"><div class="tc2-av">MR</div><div><div class="tc2-name">Marcus R.</div><div class="tc2-role">Multifamily Syndicator · Atlanta</div></div></div>
+        <p class="tc2-q">The program is very user-friendly, allowing me to quickly generate accurate projections needed for banking and funding requirements. Its efficiency and ease of operation have made a significant difference in my workflow.</p>
+        <div class="tc2-a"><div class="tc2-av">FW</div><div><div class="tc2-name">Fred J. Wigley</div><div class="tc2-role">Member, Industrial Storage 1</div></div></div>
       </div>
       <div class="tc2 fu d1">
-        <div class="tc2-stars">★★★★★</div>
         <p class="tc2-q">RE Proforma runs entirely in your browser, so your data never leaves your computer. Analyze real estate deals in seconds instead of spending hours building Excel spreadsheets, and export your results to Excel or PDF whenever you need to share or refine the model.</p>
         <div class="tc2-a"><div class="tc2-av">AJ</div><div><div class="tc2-name">Ajay Jasti</div><div class="tc2-role">Coldwell Banker Realty · New Jersey</div></div></div>
       </div>
       <div class="tc2 fu d2">
-        <div class="tc2-stars">★★★★★</div>
-        <p class="tc2-q">ChatGPT gave me wrong IRR numbers. REProforma gets the math right and gives me a real Excel file I can actually use.</p>
-        <div class="tc2-a"><div class="tc2-av">DS</div><div><div class="tc2-name">David S.</div><div class="tc2-role">Land Developer · Charlotte</div></div></div>
+        <p class="tc2-q">Financial analysis can be difficult for consumers and people entering the profession, and Dhruv created a tool designed to make those concepts more understandable and accessible. He has put his work in front of experienced professionals, listened to their suggestions, and incorporated useful feedback.</p>
+        <div class="tc2-a"><div class="tc2-av">MS</div><div><div class="tc2-name">Mike Selvaggio</div><div class="tc2-role">Owner, Delaware Homes Real Estate</div></div></div>
       </div>
     </div>
+    <p class="fu" style="text-align:center;margin-top:22px;font-size:13px;"><a href="about#recommendations" style="color:var(--blue);font-weight:600;">Read the full recommendations →</a></p>
   </div>
 </section>
 
@@ -1189,9 +1318,9 @@ footer{background:#06090f;}
       <a href="how-to-underwrite-multifamily" style="font-size:13px;font-weight:600;color:var(--blue);white-space:nowrap;">All guides →</a>
     </div>
     <div class="ggrid fu d1" style="grid-template-columns:repeat(3,1fr);">
-      <a href="how-to-underwrite-multifamily" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Multifamily</div><div class="gc-t">How to Underwrite a Multifamily Acquisition in 2026</div></div><div class="gc-bot"><span class="gc-meta">8 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
-      <a href="how-to-analyze-commercial-retail" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Commercial</div><div class="gc-t">NNN vs. NN vs. Gross Leases: Complete Analysis Guide</div></div><div class="gc-bot"><span class="gc-meta">7 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
-      <a href="land-development-proforma-guide" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Land Development</div><div class="gc-t">Land Development Proforma: The Complete 2026 Guide</div></div><div class="gc-bot"><span class="gc-meta">9 min · Mar 2025</span><span class="gc-link">Read →</span></div></a>
+      <a href="how-to-underwrite-multifamily" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Multifamily</div><div class="gc-t">How to Underwrite a Multifamily Acquisition in 2026</div></div><div class="gc-bot"><span class="gc-meta">8 min read</span><span class="gc-link">Read →</span></div></a>
+      <a href="how-to-analyze-commercial-retail" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Commercial</div><div class="gc-t">NNN vs. NN vs. Gross Leases: Complete Analysis Guide</div></div><div class="gc-bot"><span class="gc-meta">7 min read</span><span class="gc-link">Read →</span></div></a>
+      <a href="land-development-proforma-guide" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Land Development</div><div class="gc-t">Land Development Proforma: The Complete 2026 Guide</div></div><div class="gc-bot"><span class="gc-meta">9 min read</span><span class="gc-link">Read →</span></div></a>
       <a href="land-development-checklist" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Checklist</div><div class="gc-t">Land Development Checklist — Interactive &amp; Trackable</div></div><div class="gc-bot"><span class="gc-meta">Autosaves · 2026</span><span class="gc-link">Open →</span></div></a>
       <a href="case-study-nnn-retail" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Case Study</div><div class="gc-t">Underwriting a Single-Tenant NNN Retail Acquisition</div></div><div class="gc-bot"><span class="gc-meta">Worked example</span><span class="gc-link">Read →</span></div></a>
       <a href="green-impact" class="gc" style="color:inherit;"><div class="gc-top"><div class="gc-cat">Impact</div><div class="gc-t">Making Environmentally Responsible Decisions Economically Compelling</div></div><div class="gc-bot"><span class="gc-meta">Our approach</span><span class="gc-link">Read →</span></div></a>
@@ -1222,7 +1351,7 @@ footer{background:#06090f;}
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -1234,6 +1363,9 @@ footer{background:#06090f;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -1243,6 +1375,8 @@ footer{background:#06090f;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -1255,8 +1389,6 @@ footer{background:#06090f;}
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="ft-lbl">Stay updated</div>
-        <div class="erow"><input type="email" class="ei" placeholder="your@email.com" aria-label="Email address"><button class="eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="ft-bot">
@@ -1367,6 +1499,8 @@ footer{background:#06090f;}
   });
 })();
 </script>
+<script src="site-assumptions.js"></script>
+<script src="repro-engine.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i);};
@@ -1423,6 +1557,65 @@ footer{background:#06090f;}
     Object.keys(ctl).forEach(function(k){ctl[k].value=ctl[k].getAttribute('data-def');fillPct(ctl[k]);});render();
   });
   render();
+
+  /* ── Home buyer panel (uses the same engine as the Affordability tool) ── */
+  var E=window.REPRO_ENGINE, hc={price:$('mh-price'),down:$('mh-down'),rate:$('mh-rate'),fico:$('mh-fico')};
+  var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  function homeRender(){
+    if(!E) return;
+    var price=+hc.price.value, dpPct=+hc.down.value/100, rate=+hc.rate.value/100, fico=+hc.fico.value;
+    var dp=price*dpPct;
+    var r=E.payment(price,{dp:dp,rate:rate,term:30,txRate:.010,insAnn:1800,hoa:0,pgm:'conv',score:fico});
+    var cash=E.cashToClose({price:price,dp:dp,closingPct:3,insAnn:1800,txRate:.010,monthlyHousing:r.total,monthlyDebts:0,emergencyMonths:0,moving:0});
+    $('mh-price-o').textContent='$'+Math.round(price/1000)+'k';
+    $('mh-down-o').textContent=hc.down.value+'%';
+    $('mh-rate-o').textContent=rate*100>=0?(rate*100).toFixed(2)+'%':'';
+    $('mh-fico-o').textContent=fico>=800?'800+':fico;
+    $('mh-pay').textContent=usd(r.total);
+    $('mh-pi').textContent=usd(r.pi);
+    $('mh-oth').textContent=usd(r.total-r.pi);
+    $('mh-inc').textContent=usd(r.total*12/.28)+'/yr';
+    $('mh-cash').textContent=usd(cash.toClose);
+    $('mh-pmi').textContent=r.pmi>0?usd(r.pmi):'None';
+    var fl=$('mh-flag'), L=E.limitFlags('conv',r.base,fico,dp,price), bad=L&&L.length;
+    fl.hidden=!bad; if(bad) fl.textContent=L[0].code==='score'?'score below most lenders\u2019 minimum':'above conforming limit';
+    var changed=Object.keys(hc).some(function(k){return +hc[k].value!==+hc[k].getAttribute('data-def');});
+    $('mh-reset').hidden=!changed;
+  }
+  Object.keys(hc).forEach(function(k){
+    var el=hc[k];fillPct(el);
+    el.addEventListener('input',function(){fillPct(el);homeRender();
+      try{if(typeof gtag==='function'&&!el._t){el._t=1;gtag('event','hero_card_interact',{control:'home_'+k});}}catch(e){}});
+  });
+  $('mh-reset').addEventListener('click',function(){Object.keys(hc).forEach(function(k){hc[k].value=hc[k].getAttribute('data-def');fillPct(hc[k]);});homeRender();});
+  function tab(which){
+    var home=which==='home';
+    $('mc-inv').hidden=home; $('mc-home').hidden=!home;
+    $('mct-inv').classList.toggle('on',!home); $('mct-home').classList.toggle('on',home);
+    $('mct-inv').setAttribute('aria-selected',!home); $('mct-home').setAttribute('aria-selected',home);
+    if(home) homeRender();
+    try{if(typeof gtag==='function')gtag('event','hero_card_tab',{tab:which});}catch(e){}
+  }
+  $('mct-inv').addEventListener('click',function(){tab('inv');});
+  $('mct-home').addEventListener('click',function(){tab('home');});
+  homeRender();
+})();
+</script>
+<script>
+/* size the hero so hero + stats bar end just above the bottom of the window (desktop only) */
+(function(){
+  var hero=document.querySelector('.hero'), stats=document.querySelector('.stats-row');
+  if(!hero||!stats) return;
+  function fit(){
+    hero.style.minHeight='';
+    if(window.innerWidth<1101) return;
+    var top=hero.getBoundingClientRect().top+window.pageYOffset;
+    var overlap=64, gap=24;
+    var need=window.innerHeight-gap-top+overlap-stats.getBoundingClientRect().height;
+    if(need>hero.getBoundingClientRect().height) hero.style.minHeight=Math.round(need)+'px';
+  }
+  fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>

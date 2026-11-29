@@ -81,6 +81,9 @@ a{text-decoration:none;color:inherit;}
   .g2,.g3{display:block!important;}
   .g2>*,.g3>*{margin-bottom:12px;}
 }
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.f{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
 </style>
 <style>
 @media(max-width:768px){
@@ -199,6 +202,9 @@ a{text-decoration:none;color:inherit;}
           <a class="repro-ddi" href="index-affordability">Home Affordability</a>
           <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="repro-ddi cur" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
@@ -211,6 +217,8 @@ a{text-decoration:none;color:inherit;}
           <div class="repro-sep"></div>
           <div class="repro-dds">Resources</div>
           <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
           <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="repro-sep"></div>
@@ -231,11 +239,16 @@ a{text-decoration:none;color:inherit;}
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -277,11 +290,11 @@ a{text-decoration:none;color:inherit;}
     <div class="card">
       <div class="ch"><div class="ci" style="background:#dbeafe;">🏦</div><span class="ct">Your Mortgage</span></div>
       <div class="f"><label class="lb">Original Loan Amount ($)</label><div class="p"><span>$</span><input class="inp" id="la" type="number" placeholder="380,000"></div></div>
-      <div class="f"><label class="lb">Current Balance ($) <span style="font-weight:400;text-transform:none;font-size:10px;">leave blank if just starting</span></label><div class="p"><span>$</span><input class="inp" id="bal" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lb">Current Balance ($) <span style="font-weight:400;text-transform:none;font-size:10px;">on your latest statement</span></label><div class="p"><span>$</span><input class="inp" id="bal" type="number" placeholder="blank = estimate for me"></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">New loan? Leave blank. Already paying? Enter the balance from your statement, or leave blank and we'll estimate it from the months paid.</p></div>
       <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
       <div class="f"><label class="lb">Original Loan Term</label>
         <select class="inp" id="lt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
-      <div class="f"><label class="lb">Months Already Paid</label><input class="inp" id="mp" type="number" placeholder="0"></div>
+      <div class="f"><label class="lb">Months Already Paid</label><input class="inp" id="mp" type="number" placeholder="0"><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Payments made so far (0 for a new loan). 5 years = 60.</p></div>
       <!-- Live preview -->
       <div id="livePrev" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:10px;margin-top:6px;font-size:12px;color:#64748b;display:none;">
         <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Monthly Payment:</span><span id="lpmt" style="font-weight:600;color:#1e293b;"></span></div>
@@ -293,10 +306,17 @@ a{text-decoration:none;color:inherit;}
     <div class="card">
       <div class="ch"><div class="ci" style="background:#dcfce7;">💰</div><span class="ct">Extra Payments</span></div>
       <p style="font-size:12px;color:#64748b;margin-bottom:12px;">Adding even small extra payments can save tens of thousands in interest. Try different amounts below.</p>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;margin-bottom:14px;">
+        <p style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:6px;">🎯 Have a goal? Start here</p>
+        <p style="font-size:11px;color:#64748b;margin-bottom:8px;">“I want to be mortgage-free in ___ years from today.” We'll find the extra monthly payment that gets you there.</p>
+        <div style="display:flex;gap:8px;"><input class="inp" id="goalYrs" type="number" step="0.5" min="1" placeholder="e.g. 15" style="flex:1;"><button class="btn-o" type="button" onclick="findGoal()" style="white-space:nowrap;">Find my payment</button></div>
+        <div id="goalOut" style="margin-top:8px;font-size:12px;line-height:1.5;"></div>
+      </div>
       <div class="f"><label class="lb">Extra Monthly Payment ($)</label><div class="p"><span>$</span><input class="inp" id="em" type="number" placeholder="0" oninput="livePrev()"></div></div>
       <div class="f"><label class="lb">Extra Annual Payment ($) <span style="font-weight:400;text-transform:none;font-size:10px;">e.g. year-end bonus</span></label><div class="p"><span>$</span><input class="inp" id="ea" type="number" placeholder="0"></div></div>
       <div class="f"><label class="lb">One-Time Lump Sum ($)</label><div class="p"><span>$</span><input class="inp" id="ls" type="number" placeholder="0"></div></div>
       <div class="f"><label class="lb">Apply Lump Sum in Month #</label><input class="inp" id="lm" type="number" placeholder="1" value="1"></div>
+      <div class="f" style="margin-top:12px;"><label class="lb">Expected Investment Return (%) <span style="font-weight:400;text-transform:none;font-size:10px;">for the invest-instead comparison</span></label><div class="s"><input class="inp" id="invR" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Stock returns are not guaranteed and are reduced by taxes and fees. Paying down the loan earns a certain return equal to your mortgage rate.</p></div>
       <!-- Biweekly option -->
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-top:12px;">
         <p style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">📅 Biweekly Payment Simulation</p>
@@ -405,6 +425,7 @@ a{text-decoration:none;color:inherit;}
   <div class="repro-other-grid">
     <a href="index-affordability" class="repro-tool-link">🏠 Affordability</a>
     <a href="index-rentvsbuy" class="repro-tool-link">⚖️ Rent vs. Own</a>
+    <a href="index-refinance" class="repro-tool-link">🔁 Refinance Break-Even</a>
     <a href="index-multifamily" class="repro-tool-link">🏢 Multifamily</a>
   </div>
 </div>
@@ -418,7 +439,7 @@ a{text-decoration:none;color:inherit;}
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -430,6 +451,9 @@ a{text-decoration:none;color:inherit;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -439,6 +463,8 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -451,8 +477,6 @@ a{text-decoration:none;color:inherit;}
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">
@@ -535,9 +559,33 @@ function livePrev(){
 }
 ['la','ir','lt'].forEach(id=>{const e=$(id);if(e)e.addEventListener('input',livePrev);});
 
+// Balance after `mp` scheduled payments (used when the user leaves Current Balance blank)
+function estBalance(la,rate,term,mp){
+  if(!la||!(mp>0)||!rate) return la;
+  const i=rate/12,n=term*12,pm=la*i/(1-Math.pow(1+i,-n));
+  return Math.max(0,la*Math.pow(1+i,mp)-pm*(Math.pow(1+i,mp)-1)/i);
+}
+function readLoan(){
+  const la=num('la'),rate=num('ir')/100,term=parseInt($('lt').value)||30,mp=num('mp');
+  return {la,rate,term,mp,bal:num('bal')||estBalance(la,rate,term,mp)};
+}
+// Extra monthly payment needed to be debt-free in `goalYrs` years from today
+function findGoal(){
+  const L=readLoan(), yrs=parseFloat($('goalYrs').value), out=$('goalOut');
+  if(!L.la||!L.rate){out.innerHTML='<span style="color:#b91c1c;">Enter your loan amount and rate first.</span>';return;}
+  if(!(yrs>0)){out.innerHTML='<span style="color:#b91c1c;">Enter a goal in years.</span>';return;}
+  const rem=L.term*12-L.mp, goal=Math.round(yrs*12), om=L.term*12;
+  const base=amortize(L.bal,L.rate,rem,0,0,0,1,L.la,om);
+  if(goal>=base.months){out.innerHTML=`You're already on track to finish in about ${(base.months/12).toFixed(1)} years — no extra payment needed for that goal.`;return;}
+  let lo=0,hi=L.la; // bisection on the extra monthly amount
+  for(let k=0;k<60;k++){const mid=(lo+hi)/2; if(amortize(L.bal,L.rate,rem,mid,0,0,1,L.la,om).months<=goal)hi=mid;else lo=mid;}
+  const need=Math.ceil(hi), r=amortize(L.bal,L.rate,rem,need,0,0,1,L.la,om);
+  out.innerHTML=`To be mortgage-free in <strong>${yrs} years</strong>, pay about <strong style="color:#15803d;">${fmt(need)} extra per month</strong> (${fmt(base.std+need)} total). You'd save about <strong>${fmt(base.totInt-r.totInt)}</strong> in interest. <a href="#" onclick="$('em').value=${need};livePrev&&livePrev();calc();return false;" style="color:#0043ce;font-weight:600;">Use this amount →</a>`;
+}
 function calc(){
-  const la=num('la'), bal=num('bal')||la, rate=num('ir')/100;
+  const la=num('la'), rate=num('ir')/100;
   const term=parseInt($('lt').value)||30, mp=num('mp');
+  const bal=num('bal')||estBalance(la,rate,term,mp);
   const em=num('em'), ea=num('ea'), ls=num('ls'), lm=Math.max(1,num('lm')||1);
   const bw=$("biweekly")?.checked;
   if(!la||!rate){alert('Please enter loan amount and interest rate.');return;}
@@ -585,28 +633,42 @@ function calc(){
       </div>`
     :`<div style="background:#fef9c3;border:1px solid #fde68a;border-radius:10px;padding:16px;text-align:center;font-size:13px;color:#92400e;">Enter extra payment amounts on the inputs tab to see your savings here.</div>`;
 
-  // Investment comparison
+  // Investment comparison — same finish line for both choices: the ORIGINAL payoff date.
+  //  A) pay extra → debt-free sooner, then invest the freed-up payment until the original payoff date
+  //  B) invest the extra instead → keep the normal loan, invest the extra every month
   const extraPerMo=em+bwExtra;
-  const investReturn=0.07;
-  let investTotal=0;
-  for(let m=0;m<_accel.months;m++) investTotal=investTotal*(1+investReturn/12)+extraPerMo;
-  const investGain=investTotal-(extraPerMo*_accel.months);
+  const invR=(num('invR')||7)/100, mi=invR/12;
   const invComp=$('investComp');
-  if(invComp&&extraPerMo>0){
-    invComp.innerHTML=`<p style="font-size:13px;font-weight:600;margin-bottom:12px;">📊 Extra Payment vs. Investing That Money Instead</p>
+  if(invComp&&(extraPerMo>0||ea>0||ls>0)){
+    const M=_orig.months; let A=0,B=0;
+    for(let m=1;m<=M;m++){
+      A*=(1+mi); B*=(1+mi);
+      let ex=extraPerMo+((m%12===0)?ea:0)+(m===lm?ls:0);
+      B+=ex;                                   // B: invest the extra
+      if(m===_accel.months){                    // A: final loan payment is smaller than the budget — invest the leftover
+        const budget=_orig.std+ex, paid=_accel.sched[_accel.sched.length-1].pmt;
+        A+=Math.max(0,budget-paid);
+      } else if(m>_accel.months){               // A: loan is gone — invest everything that used to go to the bank
+        A+=_orig.std+extraPerMo+((m%12===0)?ea:0);
+      }
+    }
+    const diff=B-A, investWins=diff>0;
+    const dateM=payoffDate(M);
+    invComp.innerHTML=`<p style="font-size:13px;font-weight:600;margin-bottom:4px;">📊 Pay Off Early vs. Invest the Extra — compared on ${dateM} (your original payoff date)</p>
+    <p style="font-size:11px;color:#64748b;margin-bottom:12px;">Both paths are debt-free by that date. Path A pays the mortgage off early, then invests the freed-up payment. Path B keeps the mortgage and invests the extra every month at ${(invR*100).toFixed(1)}%.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
       <div style="background:#f0fdf4;padding:14px;border-radius:8px;border-left:3px solid #15803d;">
-        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:#15803d;margin-bottom:6px;">Pay Off Mortgage Early</p>
-        <p style="font-size:22px;font-weight:700;color:#15803d;">${fmt(Math.round(iSaved))}</p>
-        <p style="font-size:11px;color:#64748b;margin-top:4px;">Guaranteed interest saved · Risk-free return equal to your mortgage rate (${(rate*100).toFixed(2)}%)</p>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:#15803d;margin-bottom:6px;">A · Pay it off early</p>
+        <p style="font-size:22px;font-weight:700;color:#15803d;">${fmt(Math.round(A))}</p>
+        <p style="font-size:11px;color:#64748b;margin-top:4px;">Saved in your account at the end. Certain: your return is your mortgage rate (${(rate*100).toFixed(2)}%).</p>
       </div>
       <div style="background:#eff6ff;padding:14px;border-radius:8px;border-left:3px solid #0043ce;">
-        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:#0043ce;margin-bottom:6px;">Invest Instead (7% avg S&P return)</p>
-        <p style="font-size:22px;font-weight:700;color:#0043ce;">${fmt(Math.round(Math.max(0,investGain)))}</p>
-        <p style="font-size:11px;color:#64748b;margin-top:4px;">Potential investment gain · Higher expected return but market risk applies</p>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;color:#0043ce;margin-bottom:6px;">B · Invest the extra</p>
+        <p style="font-size:22px;font-weight:700;color:#0043ce;">${fmt(Math.round(B))}</p>
+        <p style="font-size:11px;color:#64748b;margin-top:4px;">Only if the market really averages ${(invR*100).toFixed(1)}% every year. Not guaranteed; taxes and fees reduce it.</p>
       </div>
     </div>
-    <p style="font-size:11px;color:#94a3b8;margin-top:10px;">Rule of thumb: if your mortgage rate &lt; expected investment return (~7%), investing may build more wealth. If rate ≥ 7%, paying off early is the guaranteed winner. Always maintain a 3–6 month emergency fund before allocating extra to either.</p>`;
+    <p style="font-size:12px;color:#475569;margin-top:10px;line-height:1.5;">${investWins?`If the return holds, investing ends about <strong>${fmt(Math.round(diff))}</strong> ahead — but a bad stretch in the market could flip that, while paying down the loan can't lose.`:`Paying the loan off early ends about <strong>${fmt(Math.round(-diff))}</strong> ahead, and it's guaranteed.`} Rule of thumb: investing only wins if your <em>after-tax</em> return beats roughly your mortgage rate (${(rate*100).toFixed(2)}%). Keep a 3–6 month emergency fund before doing either.</p>`;
   } else if(invComp) {
     invComp.innerHTML='';
   }
@@ -616,7 +678,7 @@ function calc(){
   const scens=[{l:'No extra payment',e:0,a:0},{l:'+$100/month',e:100,a:0},{l:'+$200/month',e:200,a:0},{l:'+$300/month',e:300,a:0},{l:'+$500/month',e:500,a:0},{l:'+$1,000/month',e:1000,a:0},{l:`Biweekly (+${fmt(biweeklyAmt)}/mo equiv)`,e:biweeklyAmt,a:0},{l:'+$5,000/year lump',e:0,a:5000},{l:`Your scenario (+${fmt(em+bwExtra)}/mo)`,e:em+bwExtra,a:ea,cur:true}];
   let sbody='';
   scens.forEach(s=>{
-    const r=amortize(bal,rate,remTerm,s.e,s.a,0,1);
+    const r=amortize(bal,rate,remTerm,s.e,s.a,0,1,la,origTermMo);
     const mSav=_orig.months-r.months, iSav=_orig.totInt-r.totInt;
     const syR=Math.floor(mSav/12),smR=mSav%12;
     sbody+=`<tr style="${s.cur?'background:#eff6ff;font-weight:600;':''}border-bottom:1px solid #f8fafc;">
@@ -737,9 +799,10 @@ function buildAmortTable(yearly){
   if($('amortBody')) $('amortBody').innerHTML=abody;
 }
 function resetAll(){
-  ['la','bal','ir','mp','em','ea','ls','lm'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  ['la','bal','ir','mp','em','ea','ls','lm','invR','goalYrs'].forEach(id=>{const e=$(id);if(e)e.value='';});
   $('lt').value='30'; _orig=null; _accel=null;
   if($('livePrev'))$('livePrev').style.display='none';
+  if($('goalOut'))$('goalOut').innerHTML='';
   ['banner','origStats','accelStats','scenBody','amortBody'].forEach(id=>{if($(id))$(id).innerHTML='';});
   sw('ti');
 }

@@ -1,0 +1,12 @@
+Run before every upload:
+  node tests/run-tests.js          # math: engine vs published tables + independent formulas (no install needed)
+  python3 tests/page-tests.py      # all 21 pages in a real browser (needs: pip install playwright; chart.js + xlsx copies in /tmp/cdn)
+  python3 tests/payoff-tests.py    # Mortgage Payoff vs an independent Python model (goal mode, invest comparison)
+  python3 tests/rentvsbuy-tests.py # Rent vs Own PMI-by-credit-score + selling-cost input
+  python3 tests/hero-tests.py      # homepage hero: home-buyer row, tab toggle, sample-card math
+  python3 tests/align-audit.py     # every input row in all 9 tools: paired boxes must sit at the same height
+  python3 tests/site-audit.py      # whole site: links, assets, anchors, sitemap; all tools Demo + every tab + Excel export; NaN scan; mobile overflow
+
+  python3 tests/newcalc-tests.py   # House Hack, Refinance, Save-for-down-payment pages vs independent math
+  python3 tests/learn-tests.py     # first-time buyer checklist (progress, persistence, links) + glossary (search, filters, links)
+  python3 tests/summary-tests.py   # Affordability one-page lender summary prints on exactly 1 page (PDF render)

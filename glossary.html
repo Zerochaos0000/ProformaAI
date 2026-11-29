@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Real Estate &amp; Mortgage Glossary — Plain-English Terms | REProforma</title>
+<meta name="description" content="Plain-English glossary of home-buying, mortgage and real estate investing terms: escrow, PMI, DTI, cap rate, DSCR, FHA, refinance and more.">
+<link rel="canonical" href="https://reproforma.com/glossary">
+<meta property="og:title" content="Real Estate &amp; Mortgage Glossary — Plain-English Terms | REProforma">
+<meta property="og:description" content="Plain-English glossary of home-buying, mortgage and real estate investing terms: escrow, PMI, DTI, cap rate, DSCR, FHA, refinance and more.">
+<meta property="og:url" content="https://reproforma.com/glossary">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://reproforma.com/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Geist',sans-serif;background:#f8fafc;color:#1e293b;}
+a{text-decoration:none;color:inherit;}
+.nav-dd{display:none;position:absolute;left:0;top:100%;background:white;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid #f1f5f9;z-index:50;min-width:220px;padding:6px 0;}
+.nav-dd.open{display:block;}.nav-wrap{position:relative;}
+.nav-btn{font-size:13px;background:none;border:none;cursor:pointer;padding:20px 0;color:#525252;font-family:'Geist',sans-serif;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:13px;color:#374151;text-decoration:none;border-left:2px solid transparent;}
+.nav-item:hover,.nav-item.cur{background:#eff6ff;color:#0043ce;border-left-color:#0043ce;}
+.nav-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
+.nav-div{height:1px;background:#f1f5f9;margin:4px 16px;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr;}}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
+.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;}
+.ci{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ct{font-size:14px;font-weight:600;}
+.f{margin-bottom:10px;}
+.lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
+.inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Geist',sans-serif;color:#1e293b;background:white;outline:none;}
+.inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
+.p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
+.s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
+.tab-bar{display:flex;border-bottom:1px solid #e2e8f0;background:white;overflow-x:auto;}
+.tb{padding:12px 18px;font-size:13px;font-weight:500;color:#64748b;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font-family:'Geist',sans-serif;}
+.tb.on{color:#0043ce;border-bottom-color:#0043ce;font-weight:600;}
+.tp{display:none;}.tp.on{display:block;}
+.btn-b{background:#0043ce;color:white;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;}
+.btn-o{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;font-family:'Geist',sans-serif;}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #f8fafc;font-size:13px;}
+.sr:last-child{border-bottom:none;}
+.sr:hover{background:#fafbff;}
+@media print{
+  header,.no-print,button{display:none!important;}
+  body{font-size:11pt;background:white!important;}
+  .tp{display:none!important;}
+  #tr,#ts{display:block!important;}
+  .tab-bar{display:none!important;}
+  .card{border:1px solid #ccc!important;break-inside:avoid;}
+  .g2,.g3{display:block!important;}
+  .g2>*,.g3>*{margin-bottom:12px;}
+}
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.f{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
+</style>
+<style>
+@media(max-width:768px){
+  .ft-grid{grid-template-columns:1fr 1fr!important;}
+}
+@media(max-width:480px){
+  .ft-grid{grid-template-columns:1fr!important;}
+}
+</style>
+<style id="repro-nav-footer">
+/* ── REProforma Nav + Footer (shared design system, light) ── */
+:root{
+  --repro-blue:#2563eb;--repro-blue-l:#3b82f6;--repro-blue-bg:#e9f0ff;
+  --repro-border:#e2e6ee;--repro-ink:#0a0c12;--repro-ink2:#1a1e29;--repro-muted:#677085;--repro-off:#f0f2f7;
+  --repro-dark:#0f172a;--repro-dark2:#111827;--repro-green:#16a34a;
+  --repro-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --repro-shadow-lg:0 14px 36px rgba(16,24,40,.12);
+  --repro-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --repro-sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+/* NAV */
+.repro-nav{position:sticky;top:0;z-index:9999;height:64px;background:rgba(246,247,250,.86);
+  backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--repro-border);}
+.repro-nav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px;}
+.repro-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;text-decoration:none;}
+.repro-wm{font-family:var(--repro-sans);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1;}
+.repro-wm .r{color:var(--repro-blue);}.repro-wm .p{color:var(--repro-blue);font-weight:400;}
+.repro-nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.repro-nl{font-size:14px;font-weight:500;color:#464e60;padding:7px 13px;border-radius:10px;cursor:pointer;border:none;background:none;
+  font-family:var(--repro-sans);display:inline-flex;align-items:center;gap:4px;transition:color .15s,background .15s;white-space:nowrap;text-decoration:none;}
+.repro-nl:hover{color:var(--repro-ink);background:#e8ebf2;}
+.repro-nl.on{color:var(--repro-ink);background:#e8ebf2;font-weight:600;}
+.repro-cta{background:#2563eb;color:#fff;font-family:var(--repro-sans);font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:none;cursor:pointer;
+  flex-shrink:0;transition:background .15s;white-space:nowrap;text-decoration:none;display:inline-block;margin-left:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 12px rgba(37,99,235,.28);}
+.repro-cta:hover{background:#1d4ed8;}
+/* DROPDOWN */
+.repro-ddr{position:relative;display:inline-block;}
+.repro-ddp{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--repro-border);border-radius:14px;
+  box-shadow:var(--repro-shadow-lg);padding:8px;min-width:216px;z-index:10000;}
+.repro-ddp.right{left:auto;right:0;}
+.repro-ddp.open{display:block;}
+.repro-dds{font-family:var(--repro-mono);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:6px 10px 3px;}
+.repro-ddi{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--repro-ink2);transition:background .1s,color .1s;text-decoration:none;}
+.repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
+.repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
+.repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
+/* FOOTER */
+.repro-footer{background:#06090f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
+.repro-ft-inner{max-width:1100px;margin:0 auto;padding:0 16px;}
+.repro-ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+.repro-ft-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;max-width:230px;margin-top:12px;}
+.repro-ft-note{font-size:11px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;}
+.repro-ft-links{display:flex;flex-direction:column;gap:8px;}
+.repro-ft-links a{font-size:13px;color:rgba(255,255,255,.58);transition:color .15s;text-decoration:none;}
+.repro-ft-links a:hover{color:#fff;}
+.repro-ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);}
+.repro-ft-bot a{color:rgba(255,255,255,.5);text-decoration:none;}.repro-ft-bot a:hover{color:#fff;}
+.repro-email-row{display:flex;margin-top:14px;}
+.repro-ei{flex:1;padding:8px 10px;border-radius:8px 0 0 8px;border:1px solid rgba(255,255,255,.14);border-right:none;background:rgba(255,255,255,.05);font-size:13px;color:#fff;outline:none;min-width:0;font-family:var(--repro-sans);}
+.repro-ei::placeholder{color:rgba(255,255,255,.4);}
+.repro-eb{background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:0 8px 8px 0;font-size:13px;font-weight:600;cursor:pointer;}
+.repro-eb:hover{background:#1d4ed8;}
+/* OTHER TOOLS SECTION */
+.repro-other-tools{max-width:1100px;margin:0 auto;padding:40px 16px 0;border-top:1px solid var(--repro-border);margin-top:40px;}
+.repro-other-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--repro-muted);margin-bottom:14px;}
+.repro-other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.repro-tool-link{background:var(--repro-off);border:1px solid var(--repro-border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--repro-ink2);font-weight:500;text-decoration:none;transition:box-shadow .15s,border-color .15s;}
+.repro-tool-link:hover{box-shadow:0 4px 16px rgba(16,24,40,.08);border-color:#c3d5fb;color:var(--repro-blue);}
+/* MOBILE NAV */
+.repro-mob-menu{display:none;background:#fff;border-top:1px solid var(--repro-border);padding:14px 18px 18px;box-shadow:0 4px 12px rgba(16,24,40,.08);}
+.repro-mob-home{display:block;padding:8px 0;font-size:14px;font-weight:700;color:var(--repro-blue);border-bottom:1px solid var(--repro-border);margin-bottom:10px;text-decoration:none;}
+.repro-mob-section{font-family:var(--repro-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:10px 0 4px;}
+.repro-mob-item{display:block;padding:7px 0;font-size:13px;color:var(--repro-ink2);text-decoration:none;}
+.repro-mob-cta{display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#2563eb;border-radius:10px;text-decoration:none;}
+@media(max-width:640px){.repro-nav-links,.repro-cta{display:none;}.repro-mob-btn{display:flex;}.repro-ft-grid{grid-template-columns:1fr;}.repro-other-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.repro-ft-grid{grid-template-columns:1fr 1fr;}.repro-ft-brand{grid-column:1/-1;}}
+</style>
+
+<!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
+<!-- Get your ID from analytics.google.com → Admin → Data Streams → Web Stream -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LH8SQ9TVZ8', {
+    page_title: document.title,
+    page_location: window.location.href
+  });
+</script>
+
+<style>
+/* shared styles for the newer calculators and content pages */
+.g2,.g3{align-items:start!important;}
+.f{justify-content:flex-start!important;}
+/* label / input / hint rows line up across each pair, even when a label or hint wraps */
+@supports (grid-template-rows:subgrid){
+ .g2{row-gap:0!important;}
+ .g2>.f{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);justify-content:stretch!important;row-gap:0;align-content:start;margin-bottom:12px;}
+ .g2>.f>.hint{margin-top:3px;}
+ .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .g2>.f>*{width:100%!important;min-width:0;box-sizing:border-box;}
+ .g2>.f>select,.g2>.f>.inp{width:100%!important;}
+}
+.inp{height:38px;box-sizing:border-box;}
+select.inp{height:38px;}
+.calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start;}
+.res-card{position:sticky;top:78px;}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr;}.res-card{position:static;}}
+.hint{font-size:11px;color:#94a3b8;margin-top:3px;line-height:1.45;}
+.big-n{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+.flag{border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:8px;}
+.flag.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;}
+.flag.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.flag.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;}
+.flag.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{text-align:left;padding:7px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#475569;border-bottom:2px solid #e2e8f0;}
+.tbl th.r,.tbl td.r{text-align:right;}
+.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;}
+.chip{display:inline-block;border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;color:#475569;cursor:pointer;margin:0 4px 0 0;font-family:inherit;}
+.chip:hover{border-color:#0043ce;color:#0043ce;}
+.sec-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin:14px 0 6px;}
+.next-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.next-links a{font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;}
+.next-links a:hover{background:#dbeafe;}
+@media print{
+  .calc-grid{display:block!important;}
+  .res-card{position:static!important;}
+  .repro-nav,.repro-footer,.repro-other-tools,.no-print{display:none!important;}
+  .card{break-inside:avoid;margin-bottom:12px;}
+}
+</style>
+<style>
+.gnav{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;}
+.gl{display:inline-block;min-width:26px;text-align:center;padding:3px 6px;border-radius:6px;background:#f1f5f9;color:#0043ce;font-size:12px;font-weight:700;text-decoration:none;}
+.gl:hover{background:#dbeafe;}
+.chip.on{background:#0043ce;color:#fff;border-color:#0043ce;}
+.gh{font-size:20px;font-weight:800;color:#0043ce;border-bottom:2px solid #e2e8f0;padding:14px 0 4px;margin-bottom:4px;}
+.gt{padding:10px 0;border-bottom:1px solid #f1f5f9;scroll-margin-top:80px;}
+.gt dt{font-size:14.5px;font-weight:700;color:#1e293b;}
+.gt dd{font-size:13px;color:#475569;line-height:1.65;margin:3px 0 0;}
+.gc{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#64748b;background:#f1f5f9;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle;}
+.gtl{color:#0043ce;font-weight:600;font-size:12px;white-space:nowrap;}
+.gt:target{background:#fffbeb;}
+</style>
+</head>
+<body>
+
+<nav class="repro-nav">
+  <div class="repro-nav-inner">
+    <a href="index" class="repro-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+      <span class="repro-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
+    </a>
+    <div class="repro-nav-links" id="repro-nav-links">
+      <a href="index" class="repro-nl">Home</a>
+      <div class="repro-ddr" id="rddT">
+        <button class="repro-nl" id="rddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="repro-ddp" id="rddTm">
+          <div class="repro-dds">Investment Analysis</div>
+          <a class="repro-ddi" href="index-multifamily">Multifamily Acquisition</a>
+          <a class="repro-ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
+          <a class="repro-ddi" href="index-land">Land Development</a>
+          <div class="repro-sep"></div>
+          <div class="repro-dds">Personal Finance</div>
+          <a class="repro-ddi" href="index-affordability">Home Affordability</a>
+          <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
+          <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
+        </div>
+      </div>
+      <div class="repro-ddr" id="rddL">
+        <button class="repro-nl on" id="rddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
+          <div class="repro-dds">Guides</div>
+          <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
+          <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
+          <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+          <div class="repro-sep"></div>
+          <div class="repro-dds">Resources</div>
+          <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi cur" href="glossary">Real Estate Glossary</a>
+          <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
+          <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
+          <div class="repro-sep"></div>
+          <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
+        </div>
+      </div>
+      <a href="about" class="repro-nl">About</a>
+    </div>
+    <a href="about" class="repro-cta">Let's talk</a>
+    <button class="repro-mob-btn" id="repro-mob-btn" aria-label="Menu"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div class="repro-mob-menu" id="repro-mob-menu">
+    <a href="index" class="repro-mob-home">Home</a>
+    <div class="repro-mob-section">Tools</div>
+    <a href="index-multifamily" class="repro-mob-item">Multifamily</a>
+    <a href="index-mixeduse" class="repro-mob-item">Commercial/NNN</a>
+    <a href="index-land" class="repro-mob-item">Land Development</a>
+    <a href="index-affordability" class="repro-mob-item">Affordability</a>
+    <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
+    <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
+    <div class="repro-mob-section">Learn</div>
+    <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
+    <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
+    <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
+    <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
+    <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
+    <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
+    <a href="about" class="repro-mob-item">About</a>
+    <a href="about" class="repro-mob-cta">Let's talk</a>
+  </div>
+</nav>
+
+<div style="background:linear-gradient(to right,#f0fdf4,white);border-bottom:1px solid #e2e8f0;padding:24px 0;">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+    <div>
+      <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;display:inline-block;margin-bottom:6px;">Free · No Sign-Up</span>
+      <span aria-hidden="true" style="font-size:24px;">📖</span>
+      <h1 style="font-size:24px;font-weight:700;color:#0043ce;">Real Estate Glossary</h1>
+      <p style="font-size:13px;color:#64748b;margin-top:3px;max-width:640px;">Home-buying, mortgage and investing terms in plain English. Search or browse by letter.</p>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="wrap" style="padding:22px 16px 40px;max-width:860px;">
+  <div class="card no-print" style="margin-bottom:16px;">
+    <input class="inp" id="q" type="search" placeholder="Search terms (e.g. escrow, PMI, cap rate)…" oninput="filt()" aria-label="Search the glossary">
+    <div style="margin-top:10px;"><button type="button" class="chip on" data-cat="All" onclick="setCat('All')">All</button><button type="button" class="chip" data-cat="Buying" onclick="setCat('Buying')">Buying</button><button type="button" class="chip" data-cat="Loans" onclick="setCat('Loans')">Loans</button><button type="button" class="chip" data-cat="Investing" onclick="setCat('Investing')">Investing</button></div>
+    <div class="gnav"><a href="#LA" class="gl">A</a><a href="#LC" class="gl">C</a><a href="#LD" class="gl">D</a><a href="#LE" class="gl">E</a><a href="#LF" class="gl">F</a><a href="#LG" class="gl">G</a><a href="#LH" class="gl">H</a><a href="#LI" class="gl">I</a><a href="#LJ" class="gl">J</a><a href="#LL" class="gl">L</a><a href="#LM" class="gl">M</a><a href="#LN" class="gl">N</a><a href="#LP" class="gl">P</a><a href="#LR" class="gl">R</a><a href="#LS" class="gl">S</a><a href="#LT" class="gl">T</a><a href="#LU" class="gl">U</a><a href="#LV" class="gl">V</a></div>
+  </div>
+  <div class="card"><dl id="gl"><div class="gsec" id="LA"><div class="gh">A</div><div class="gt" id="adjustable-rate-mortgage--arm" data-cat="Loans" data-txt="adjustable-rate mortgage (arm) a mortgage whose interest rate can change after an initial fixed period (for example, a 5/1 arm is fixed for 5 years, then adjusts yearly). your payment can go up or down."><dt>Adjustable-rate mortgage (ARM) <span class="gc">Loans</span></dt><dd>A mortgage whose interest rate can change after an initial fixed period (for example, a 5/1 ARM is fixed for 5 years, then adjusts yearly). Your payment can go up or down.</dd></div><div class="gt" id="amortization" data-cat="Loans" data-txt="amortization paying a loan off in regular payments. early payments are mostly interest; over time more goes to principal."><dt>Amortization <span class="gc">Loans</span></dt><dd>Paying a loan off in regular payments. Early payments are mostly interest; over time more goes to principal. <a class="gtl no-print" href="index-mortgage-payoff">See it in the Mortgage Payoff tool →</a></dd></div><div class="gt" id="appraisal" data-cat="Buying" data-txt="appraisal an estimate of a home&#x27;s value by a licensed appraiser, usually ordered by your lender. the loan is based on the lower of the price or the appraised value."><dt>Appraisal <span class="gc">Buying</span></dt><dd>An estimate of a home's value by a licensed appraiser, usually ordered by your lender. The loan is based on the lower of the price or the appraised value.</dd></div><div class="gt" id="apr--annual-percentage-rate" data-cat="Loans" data-txt="apr (annual percentage rate) the yearly cost of a loan including some fees, shown as a percentage. it lets you compare loans better than the interest rate alone."><dt>APR (annual percentage rate) <span class="gc">Loans</span></dt><dd>The yearly cost of a loan including some fees, shown as a percentage. It lets you compare loans better than the interest rate alone.</dd></div></div><div class="gsec" id="LC"><div class="gh">C</div><div class="gt" id="cap-rate" data-cat="Investing" data-txt="cap rate net operating income divided by a property&#x27;s price or value. a quick way to compare income properties, ignoring financing."><dt>Cap rate <span class="gc">Investing</span></dt><dd>Net operating income divided by a property's price or value. A quick way to compare income properties, ignoring financing. <a class="gtl no-print" href="index-multifamily">Multifamily tool →</a></dd></div><div class="gt" id="cash-flow" data-cat="Investing" data-txt="cash flow money left each month or year after paying operating costs and the mortgage."><dt>Cash flow <span class="gc">Investing</span></dt><dd>Money left each month or year after paying operating costs and the mortgage.</dd></div><div class="gt" id="cash-on-cash-return" data-cat="Investing" data-txt="cash-on-cash return yearly cash flow divided by the cash you actually put in. it shows the return on your own money."><dt>Cash-on-cash return <span class="gc">Investing</span></dt><dd>Yearly cash flow divided by the cash you actually put in. It shows the return on your own money. <a class="gtl no-print" href="index-multifamily">Multifamily tool →</a></dd></div><div class="gt" id="closing-costs" data-cat="Buying" data-txt="closing costs fees paid at closing — lender, title, appraisal, recording and prepaid items. often about 2–5% of the price."><dt>Closing costs <span class="gc">Buying</span></dt><dd>Fees paid at closing — lender, title, appraisal, recording and prepaid items. Often about 2–5% of the price. <a class="gtl no-print" href="index-affordability">Estimate them in Affordability →</a></dd></div><div class="gt" id="closing-disclosure" data-cat="Buying" data-txt="closing disclosure a form your lender must give you at least 3 business days before closing with your final loan terms and costs. compare it with your loan estimate."><dt>Closing Disclosure <span class="gc">Buying</span></dt><dd>A form your lender must give you at least 3 business days before closing with your final loan terms and costs. Compare it with your Loan Estimate. <a class="gtl no-print" href="first-time-buyer-checklist">Home buyer checklist →</a></dd></div><div class="gt" id="conforming-loan" data-cat="Loans" data-txt="conforming loan a conventional loan within the size limits set each year by fhfa and eligible to be bought by fannie mae or freddie mac. the baseline limit for one-unit homes is &lt;span data-conf&gt;&lt;/span&gt; in 2026 (higher in some costly counties)."><dt>Conforming loan <span class="gc">Loans</span></dt><dd>A conventional loan within the size limits set each year by FHFA and eligible to be bought by Fannie Mae or Freddie Mac. The baseline limit for one-unit homes is <span data-conf></span> in 2026 (higher in some costly counties).</dd></div><div class="gt" id="contingency" data-cat="Buying" data-txt="contingency a condition in the contract that lets you back out or renegotiate, such as a home inspection, financing or appraisal contingency."><dt>Contingency <span class="gc">Buying</span></dt><dd>A condition in the contract that lets you back out or renegotiate, such as a home inspection, financing or appraisal contingency.</dd></div><div class="gt" id="conventional-loan" data-cat="Loans" data-txt="conventional loan a mortgage not backed by a government agency. usually needs mortgage insurance if you put down less than 20%."><dt>Conventional loan <span class="gc">Loans</span></dt><dd>A mortgage not backed by a government agency. Usually needs mortgage insurance if you put down less than 20%.</dd></div><div class="gt" id="credit-score" data-cat="Buying" data-txt="credit score a number summarizing your credit history. higher scores usually mean lower rates and lower mortgage insurance."><dt>Credit score <span class="gc">Buying</span></dt><dd>A number summarizing your credit history. Higher scores usually mean lower rates and lower mortgage insurance.</dd></div></div><div class="gsec" id="LD"><div class="gh">D</div><div class="gt" id="debt-service-coverage-ratio--dscr" data-cat="Investing" data-txt="debt service coverage ratio (dscr) net operating income divided by yearly loan payments. lenders on income properties often want 1.20 or higher."><dt>Debt service coverage ratio (DSCR) <span class="gc">Investing</span></dt><dd>Net operating income divided by yearly loan payments. Lenders on income properties often want 1.20 or higher. <a class="gtl no-print" href="index-multifamily">Multifamily tool →</a></dd></div><div class="gt" id="debt-to-income-ratio--dti" data-cat="Buying" data-txt="debt-to-income ratio (dti) your monthly debt payments divided by your gross monthly income. lenders use it to decide how much you can borrow."><dt>Debt-to-income ratio (DTI) <span class="gc">Buying</span></dt><dd>Your monthly debt payments divided by your gross monthly income. Lenders use it to decide how much you can borrow. <a class="gtl no-print" href="index-affordability">Affordability tool →</a></dd></div><div class="gt" id="down-payment" data-cat="Buying" data-txt="down payment the part of the price you pay up front. the rest is the mortgage."><dt>Down payment <span class="gc">Buying</span></dt><dd>The part of the price you pay up front. The rest is the mortgage. <a class="gtl no-print" href="index-savedown">Time to save →</a></dd></div></div><div class="gsec" id="LE"><div class="gh">E</div><div class="gt" id="earnest-money" data-cat="Buying" data-txt="earnest money a deposit you put down when your offer is accepted to show good faith. it&#x27;s usually credited toward your costs at closing."><dt>Earnest money <span class="gc">Buying</span></dt><dd>A deposit you put down when your offer is accepted to show good faith. It's usually credited toward your costs at closing.</dd></div><div class="gt" id="equity" data-cat="Buying" data-txt="equity what you own: the home&#x27;s value minus what you owe on it."><dt>Equity <span class="gc">Buying</span></dt><dd>What you own: the home's value minus what you owe on it.</dd></div><div class="gt" id="escrow" data-cat="Buying" data-txt="escrow a neutral account where money is held. lenders often collect property tax and insurance with your payment and pay those bills from escrow for you."><dt>Escrow <span class="gc">Buying</span></dt><dd>A neutral account where money is held. Lenders often collect property tax and insurance with your payment and pay those bills from escrow for you.</dd></div></div><div class="gsec" id="LF"><div class="gh">F</div><div class="gt" id="fha-loan" data-cat="Loans" data-txt="fha loan a mortgage insured by the federal housing administration. allows as little as 3.5% down with a 580+ credit score, with upfront and yearly mortgage insurance premiums."><dt>FHA loan <span class="gc">Loans</span></dt><dd>A mortgage insured by the Federal Housing Administration. Allows as little as 3.5% down with a 580+ credit score, with upfront and yearly mortgage insurance premiums. <a class="gtl no-print" href="index-affordability">Affordability tool →</a></dd></div><div class="gt" id="fixed-rate-mortgage" data-cat="Loans" data-txt="fixed-rate mortgage a mortgage whose interest rate stays the same for the whole term."><dt>Fixed-rate mortgage <span class="gc">Loans</span></dt><dd>A mortgage whose interest rate stays the same for the whole term.</dd></div></div><div class="gsec" id="LG"><div class="gh">G</div><div class="gt" id="gross-rent-multiplier--grm" data-cat="Investing" data-txt="gross rent multiplier (grm) price divided by yearly gross rent. a quick, rough way to compare rental properties."><dt>Gross rent multiplier (GRM) <span class="gc">Investing</span></dt><dd>Price divided by yearly gross rent. A quick, rough way to compare rental properties.</dd></div></div><div class="gsec" id="LH"><div class="gh">H</div><div class="gt" id="hoa--homeowners-association" data-cat="Buying" data-txt="hoa (homeowners association) a group that manages a community and charges dues. dues count toward your monthly housing cost."><dt>HOA (homeowners association) <span class="gc">Buying</span></dt><dd>A group that manages a community and charges dues. Dues count toward your monthly housing cost.</dd></div><div class="gt" id="home-inspection" data-cat="Buying" data-txt="home inspection a hired inspector&#x27;s review of a home&#x27;s condition. different from an appraisal, which is about value."><dt>Home inspection <span class="gc">Buying</span></dt><dd>A hired inspector's review of a home's condition. Different from an appraisal, which is about value.</dd></div><div class="gt" id="house-hacking" data-cat="Investing" data-txt="house hacking buying a 2–4 unit home, living in one unit and renting the others to lower your housing cost."><dt>House hacking <span class="gc">Investing</span></dt><dd>Buying a 2–4 unit home, living in one unit and renting the others to lower your housing cost. <a class="gtl no-print" href="index-househack">House Hack Calculator →</a></dd></div></div><div class="gsec" id="LI"><div class="gh">I</div><div class="gt" id="interest-rate" data-cat="Loans" data-txt="interest rate the percentage a lender charges for borrowing, before fees."><dt>Interest rate <span class="gc">Loans</span></dt><dd>The percentage a lender charges for borrowing, before fees.</dd></div><div class="gt" id="internal-rate-of-return--irr" data-cat="Investing" data-txt="internal rate of return (irr) a yearly return figure that accounts for the timing of all cash in and out, including the sale."><dt>Internal rate of return (IRR) <span class="gc">Investing</span></dt><dd>A yearly return figure that accounts for the timing of all cash in and out, including the sale.</dd></div></div><div class="gsec" id="LJ"><div class="gh">J</div><div class="gt" id="jumbo-loan" data-cat="Loans" data-txt="jumbo loan a mortgage larger than the conforming limit. it often has stricter requirements."><dt>Jumbo loan <span class="gc">Loans</span></dt><dd>A mortgage larger than the conforming limit. It often has stricter requirements.</dd></div></div><div class="gsec" id="LL"><div class="gh">L</div><div class="gt" id="loan-estimate" data-cat="Buying" data-txt="loan estimate a standard 3-page form lenders must give you within 3 business days of applying, showing rate, payment and costs. use it to compare lenders."><dt>Loan estimate <span class="gc">Buying</span></dt><dd>A standard 3-page form lenders must give you within 3 business days of applying, showing rate, payment and costs. Use it to compare lenders.</dd></div><div class="gt" id="loan-to-value-ratio--ltv" data-cat="Loans" data-txt="loan-to-value ratio (ltv) your loan divided by the home&#x27;s value. a 95% ltv means you&#x27;re borrowing 95% and putting down 5%."><dt>Loan-to-value ratio (LTV) <span class="gc">Loans</span></dt><dd>Your loan divided by the home's value. A 95% LTV means you're borrowing 95% and putting down 5%.</dd></div></div><div class="gsec" id="LM"><div class="gh">M</div><div class="gt" id="mortgage-insurance--pmi-or-mip" data-cat="Loans" data-txt="mortgage insurance (pmi or mip) insurance that protects the lender if you stop paying. conventional loans call it pmi; fha loans call it mip. it&#x27;s usually required with less than 20% down."><dt>Mortgage insurance (PMI or MIP) <span class="gc">Loans</span></dt><dd>Insurance that protects the lender if you stop paying. Conventional loans call it PMI; FHA loans call it MIP. It's usually required with less than 20% down. <a class="gtl no-print" href="index-rentvsbuy">Rent vs. Own tool →</a></dd></div></div><div class="gsec" id="LN"><div class="gh">N</div><div class="gt" id="net-operating-income--noi" data-cat="Investing" data-txt="net operating income (noi) a property&#x27;s income minus operating expenses, before mortgage payments and taxes on income."><dt>Net operating income (NOI) <span class="gc">Investing</span></dt><dd>A property's income minus operating expenses, before mortgage payments and taxes on income. <a class="gtl no-print" href="index-multifamily">Multifamily tool →</a></dd></div></div><div class="gsec" id="LP"><div class="gh">P</div><div class="gt" id="points--discount-points" data-cat="Loans" data-txt="points (discount points) fees paid up front to lower your interest rate. one point is 1% of the loan."><dt>Points (discount points) <span class="gc">Loans</span></dt><dd>Fees paid up front to lower your interest rate. One point is 1% of the loan.</dd></div><div class="gt" id="pre-approval" data-cat="Buying" data-txt="pre-approval a lender&#x27;s written estimate of what you can borrow, based on checked documents. stronger than pre-qualification."><dt>Pre-approval <span class="gc">Buying</span></dt><dd>A lender's written estimate of what you can borrow, based on checked documents. Stronger than pre-qualification.</dd></div><div class="gt" id="principal" data-cat="Loans" data-txt="principal the amount you borrowed, not counting interest."><dt>Principal <span class="gc">Loans</span></dt><dd>The amount you borrowed, not counting interest.</dd></div><div class="gt" id="property-tax" data-cat="Buying" data-txt="property tax a yearly tax charged by your local government, usually a percentage of assessed value. rates vary widely by location."><dt>Property tax <span class="gc">Buying</span></dt><dd>A yearly tax charged by your local government, usually a percentage of assessed value. Rates vary widely by location.</dd></div></div><div class="gsec" id="LR"><div class="gh">R</div><div class="gt" id="refinance" data-cat="Loans" data-txt="refinance replacing your mortgage with a new one, usually to lower the rate or change the term. it costs money, so check the break-even."><dt>Refinance <span class="gc">Loans</span></dt><dd>Replacing your mortgage with a new one, usually to lower the rate or change the term. It costs money, so check the break-even. <a class="gtl no-print" href="index-refinance">Refinance Break-Even →</a></dd></div></div><div class="gsec" id="LS"><div class="gh">S</div><div class="gt" id="self-sufficiency-test" data-cat="Investing" data-txt="self-sufficiency test for fha loans on 3–4 unit homes: 75% of the market rent from all units must cover the full monthly payment."><dt>Self-sufficiency test <span class="gc">Investing</span></dt><dd>For FHA loans on 3–4 unit homes: 75% of the market rent from all units must cover the full monthly payment. <a class="gtl no-print" href="index-househack">House Hack Calculator →</a></dd></div></div><div class="gsec" id="LT"><div class="gh">T</div><div class="gt" id="title-insurance" data-cat="Buying" data-txt="title insurance insurance that protects you and your lender if someone later challenges ownership of the property."><dt>Title insurance <span class="gc">Buying</span></dt><dd>Insurance that protects you and your lender if someone later challenges ownership of the property.</dd></div></div><div class="gsec" id="LU"><div class="gh">U</div><div class="gt" id="underwriting" data-cat="Buying" data-txt="underwriting the lender&#x27;s review of your finances, the loan and the home before final approval."><dt>Underwriting <span class="gc">Buying</span></dt><dd>The lender's review of your finances, the loan and the home before final approval.</dd></div></div><div class="gsec" id="LV"><div class="gh">V</div><div class="gt" id="va-loan" data-cat="Loans" data-txt="va loan a mortgage backed by the department of veterans affairs for eligible veterans and service members, often with no down payment and no monthly mortgage insurance, but with a funding fee."><dt>VA loan <span class="gc">Loans</span></dt><dd>A mortgage backed by the Department of Veterans Affairs for eligible veterans and service members, often with no down payment and no monthly mortgage insurance, but with a funding fee.</dd></div><div class="gt" id="vacancy-rate" data-cat="Investing" data-txt="vacancy rate the share of rental income lost to empty units or unpaid rent."><dt>Vacancy rate <span class="gc">Investing</span></dt><dd>The share of rental income lost to empty units or unpaid rent.</dd></div></div></dl><p id="none" class="hint" style="display:none;">No matching terms.</p></div>
+  <div class="card" style="margin-top:16px;"><div class="flag info" style="margin-top:0;">Plain-English explanations for general information, not legal or financial advice. Definitions and limits can differ by lender and loan program.</div>
+  <div data-asof-block style="font-size:11px;color:#94a3b8;line-height:1.6;margin:12px 0 4px;"></div>
+  <div class="next-links no-print"><a href="first-time-buyer-checklist">Home buyer checklist →</a><a href="index-affordability">What can I afford? →</a><a href="index-multifamily">Multifamily tool →</a></div></div>
+</div>
+
+<div class="repro-other-tools no-print">
+  <div class="repro-other-lbl">Home-buyer tools</div>
+  <div class="repro-other-grid">
+    <a href="index-affordability" class="repro-tool-link">🏠 Home Affordability</a>
+    <a href="index-rentvsbuy" class="repro-tool-link">⚖️ Rent vs. Own</a>
+    <a href="index-savedown" class="repro-tool-link">🎯 Save for a Down Payment</a>
+    <a href="index-househack" class="repro-tool-link">🏘️ House Hack Calculator</a>
+    <a href="index-refinance" class="repro-tool-link">🔁 Refinance Break-Even</a>
+  </div>
+</div>
+
+<footer class="repro-footer">
+  <div class="repro-ft-inner">
+    <div class="repro-ft-grid">
+      <div class="repro-ft-brand">
+        <a href="index" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+          <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
+        </a>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
+        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Tools</div>
+        <div class="repro-ft-links">
+          <a href="index-multifamily">Multifamily</a>
+          <a href="index-mixeduse">Commercial/NNN</a>
+          <a href="index-land">Land Dev</a>
+          <a href="index-affordability">Affordability</a>
+          <a href="index-rentvsbuy">Rent vs. Own</a>
+          <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
+        </div>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Learn</div>
+        <div class="repro-ft-links">
+          <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
+          <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
+          <a href="land-development-proforma-guide">Land Dev Guide</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
+          <a href="case-study-nnn-retail">NNN Case Study</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Company</div>
+        <div class="repro-ft-links" style="margin-bottom:18px;">
+          <a href="about">About</a>
+          <a href="green-impact">Green &amp; Community</a>
+          <a href="privacy">Privacy</a>
+          <a href="terms">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="repro-ft-bot">
+      <span>&copy; 2026 REProforma. Not financial advice - REProforma is a real estate financial modeling platform developed by Dhruv Pratapagiri.</span>
+      <div style="display:flex;gap:16px;"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.getElementById('repro-mob-btn'),mm=document.getElementById('repro-mob-menu');
+  if(mb&&mm)mb.addEventListener('click',function(){mm.style.display=mm.style.display==='block'?'none':'block';});
+  function closeAll(){document.querySelectorAll('.repro-ddp').forEach(function(p){p.classList.remove('open');});}
+  [['rddT','rddTm','rddTb'],['rddL','rddLm','rddLb']].forEach(function(ids){
+    var w=document.getElementById(ids[0]),p=document.getElementById(ids[1]),b=document.getElementById(ids[2]);
+    if(!w||!p)return;var t;
+    w.addEventListener('mouseenter',function(){clearTimeout(t);p.classList.add('open');});
+    w.addEventListener('mouseleave',function(){t=setTimeout(function(){p.classList.remove('open');},180);});
+    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open'),hov=window.matchMedia&&matchMedia('(hover:hover)').matches;closeAll();if(!o||hov)p.classList.add('open');});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.repro-ddr'))closeAll();});
+})();
+</script>
+<script src="site-assumptions.js"></script>
+<script>
+document.querySelectorAll('[data-conf]').forEach(e=>e.textContent='$'+window.REPRO_ASSUMPTIONS.limits.conforming.toLocaleString('en-US'));
+let cat='All';
+function setCat(c){cat=c;document.querySelectorAll('.chip[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));filt();}
+function filt(){
+  const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('.gt').forEach(t=>{const ok=(cat==='All'||t.dataset.cat===cat)&&(!q||t.dataset.txt.includes(q));t.style.display=ok?'':'none';if(ok)n++;});
+  document.querySelectorAll('.gsec').forEach(s=>{s.style.display=[...s.querySelectorAll('.gt')].some(t=>t.style.display!=='none')?'':'none';});
+  document.getElementById('none').style.display=n?'none':'';
+}
+function loadDemo(){document.getElementById('q').value='pmi';filt();}
+function resetAll(){document.getElementById('q').value='';setCat('All');}
+</script>
+</body>
+</html>

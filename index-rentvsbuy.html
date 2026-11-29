@@ -85,6 +85,9 @@ a{text-decoration:none;color:inherit;}
   .g2,.g3{display:block!important;}
   .g2>*,.g3>*{margin-bottom:12px;}
 }
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.f{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
 </style>
 <style>
 @media(max-width:768px){
@@ -170,6 +173,8 @@ a{text-decoration:none;color:inherit;}
 
 <!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
 <!-- Get your ID from analytics.google.com → Admin → Data Streams → Web Stream -->
+<script src="site-assumptions.js"></script>
+<script src="repro-engine.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -203,6 +208,9 @@ a{text-decoration:none;color:inherit;}
           <a class="repro-ddi" href="index-affordability">Home Affordability</a>
           <a class="repro-ddi cur" href="index-rentvsbuy">Rent vs. Own</a>
           <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+          <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+          <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div class="repro-ddr" id="rddL">
@@ -215,6 +223,8 @@ a{text-decoration:none;color:inherit;}
           <div class="repro-sep"></div>
           <div class="repro-dds">Resources</div>
           <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+          <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+          <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
           <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
           <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
           <div class="repro-sep"></div>
@@ -235,11 +245,16 @@ a{text-decoration:none;color:inherit;}
     <a href="index-affordability" class="repro-mob-item">Affordability</a>
     <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
     <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
     <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
     <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
     <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
     <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
     <a href="about" class="repro-mob-item">About</a>
@@ -281,9 +296,9 @@ a{text-decoration:none;color:inherit;}
     <div class="card" style="border-top:3px solid #1d4ed8;">
       <div class="ch"><div class="ci" style="background:#dbeafe;">🏘️</div><span class="ct" style="color:#1d4ed8;">Renting</span></div>
       <div class="f"><label class="lb">Current Monthly Rent ($)</label><div class="p"><span>$</span><input class="inp" id="rent" type="number" placeholder="2,200"></div></div>
-      <div class="f"><label class="lb">Annual Rent Increase (%)</label><div class="s"><input class="inp" id="ri" type="number" step="0.1" placeholder="3.0"><span>%</span></div></div>
+      <div class="f"><label class="lb">Annual Rent Increase (%)</label><div class="s"><input class="inp" id="ri" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">How much your rent goes up each year. 3% is typical; check your lease history.</p></div>
       <div class="f"><label class="lb">Monthly Renter's Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="rins" type="number" placeholder="25"></div></div>
-      <div class="f"><label class="lb">Investment Return on Down Payment (%) <span style="font-weight:400;text-transform:none;font-size:10px;">if invested instead</span></label><div class="s"><input class="inp" id="inv" type="number" step="0.1" placeholder="7.0"><span>%</span></div></div>
+      <div class="f"><label class="lb">Investment Return on Down Payment (%) <span style="font-weight:400;text-transform:none;font-size:10px;">if invested instead</span></label><div class="s"><input class="inp" id="inv" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint">If you rent, you could invest your down payment instead. Long-run stock-market averages are often quoted near 7%, but nothing is guaranteed — try 4% to see a cautious case.</p></div>
     </div>
 
     <!-- Owning -->
@@ -291,36 +306,38 @@ a{text-decoration:none;color:inherit;}
       <div class="ch"><div class="ci" style="background:#dcfce7;">🏠</div><span class="ct" style="color:#15803d;">Owning</span></div>
       <div class="f"><label class="lb">Home Purchase Price ($)</label><div class="p"><span>$</span><input class="inp" id="hp" type="number" placeholder="450,000"></div></div>
       <div class="f"><label class="lb">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dpv" type="number" placeholder="90,000"></div></div>
+      <div class="f"><label class="lb">Credit Score <span style="font-weight:400;text-transform:none;font-size:10px;">sets your mortgage-insurance cost</span></label><select class="inp" id="fico"><option value="780">760+ (excellent)</option><option value="750" selected>740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">660–679</option><option value="640">640–659</option><option value="620">620–639</option></select><p class="hint">Only matters if you put down less than 20% (conventional loan). Private mortgage insurance (PMI) is added until you reach 20% equity.</p></div>
       <div class="f"><label class="lb">Mortgage Interest Rate (%)</label><div class="s"><input class="inp" id="mr" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
       <div class="f"><label class="lb">Loan Term</label>
         <select class="inp" id="mt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select></div>
       <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="ptax" type="number" step="0.01" placeholder="0.55"><span>%</span></div></div>
       <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="hins" type="number" placeholder="2,000"></div></div>
       <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoav" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lb">Annual Maintenance (% of value)</label><div class="s"><input class="inp" id="mnt" type="number" step="0.1" placeholder="1.0"><span>%</span></div></div>
-      <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div></div>
+      <div class="f"><label class="lb">Annual Maintenance (% of value)</label><div class="s"><input class="inp" id="mnt" type="number" step="0.1" placeholder="1.0"><span>%</span></div><p class="hint">Repairs and upkeep each year. A common rule of thumb is 1% of the home's value (older homes: 1.5–2%).</p></div>
+      <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Lender, title and other fees you pay when you buy. Usually 2–5% of the price.</p></div>
     </div>
 
     <!-- Analysis Parameters -->
     <div class="card">
       <div class="ch"><div class="ci" style="background:#fef3c7;">📊</div><span class="ct">Analysis Parameters</span></div>
-      <div class="f"><label class="lb">Home Appreciation (%/yr)</label><div class="s"><input class="inp" id="app" type="number" step="0.1" placeholder="3.5"><span>%</span></div></div>
-      <div class="f"><label class="lb">Your Tax Bracket (%)</label>
-        <select class="inp" id="txbkt">
-          <option value="10">10% — up to $11.9k (Single) / $23.9k (MFJ) 2025</option>
-          <option value="12">12% — up to $48.5k (Single) / $96.9k (MFJ) 2025</option>
-          <option value="22" selected>22% — up to $103.4k (Single) / $206.7k (MFJ) 2025</option>
-          <option value="24">24% — up to $197.3k (Single) / $394.6k (MFJ) 2025</option>
-          <option value="32">32% — up to $250.5k (Single) / $501k (MFJ) 2025</option>
-          <option value="35">35% — up to $626.4k (Single) / $751.6k (MFJ) 2025</option>
-          <option value="37">37% — over $626.4k (Single) / $751.6k (MFJ) 2025</option>
-        </select></div>
+      <div class="f"><label class="lb">Home Appreciation (%/yr)</label><div class="s"><input class="inp" id="app" type="number" step="0.1" placeholder="3.5"><span>%</span></div><p class="hint">How fast you expect the home's value to rise each year. Long-run U.S. averages are roughly 3–4%, but local markets differ and prices can fall.</p></div>
+      <div class="f"><label class="lb">Selling Costs When You Leave (%)</label><div class="s"><input class="inp" id="scp" type="number" step="0.1" placeholder="5.5"><span>%</span></div><p class="hint">Agent commissions plus seller closing costs, as a % of the sale price. 5–6% is typical; use less if you'd sell without an agent.</p></div>
+      <div class="f"><label class="lb">Tax Filing Status</label>
+        <select class="inp" id="fs" onchange="fillBrackets()">
+          <option value="single">Single</option>
+          <option value="mfj" selected>Married filing jointly</option>
+          <option value="hoh">Head of household</option>
+        </select>
+        <p class="hint">Sets your standard deduction. Itemizing only helps if your mortgage interest + property tax beat it.</p></div>
+      <div class="f"><label class="lb">Your Federal Tax Bracket (%)</label>
+        <select class="inp" id="txbkt"></select>
+        <p class="hint" id="bktHint"></p></div>
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;color:#166534;">
         <strong>💡 Tax Benefit of Owning:</strong> Mortgage interest is tax-deductible. Your bracket determines how much the government effectively subsidizes your ownership cost. At 22%, every $1,000 in interest costs you only $780 net.
       </div>
       <div class="f"><label class="lb">How Long Do You Plan to Stay? (Years)</label><input class="inp" id="hold" type="number" placeholder="10"></div>
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12px;color:#64748b;">
-        The longer you stay, the more owning tends to win. Break-even is typically 4–7 years nationally (2025). In high price-to-rent markets (NYC, SF, LA), renting often wins for shorter holds.
+        The longer you stay, the more owning tends to win. Break-even is often in the 4–7 year range, but it depends heavily on your local price-to-rent ratio. In high price-to-rent markets (NYC, SF, LA), renting often wins for shorter holds.
       </div>
     </div>
   </div>
@@ -355,6 +372,7 @@ a{text-decoration:none;color:inherit;}
 
   <!-- Tax benefit callout -->
   <div id="taxBenCard" class="card" style="margin-bottom:18px;background:#f0fdf4;border:1px solid #bbf7d0;"></div>
+    <div data-asof-block style="font-size:11px;color:#94a3b8;line-height:1.6;margin:14px 0 6px;"></div>
 
   <div style="display:flex;gap:8px;" class="no-print">
     <a href="index-affordability" class="btn-o" style="font-size:13px;">🏠 Check Affordability →</a>
@@ -398,6 +416,7 @@ a{text-decoration:none;color:inherit;}
   <div class="repro-other-grid">
     <a href="index-affordability" class="repro-tool-link">🏠 Affordability</a>
     <a href="index-mortgage-payoff" class="repro-tool-link">📅 Mortgage Payoff</a>
+    <a href="index-savedown" class="repro-tool-link">🎯 Save for a Down Payment</a>
     <a href="index-multifamily" class="repro-tool-link">🏢 Multifamily</a>
   </div>
 </div>
@@ -411,7 +430,7 @@ a{text-decoration:none;color:inherit;}
           <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
-        <p>Free institutional-grade real estate investment tools. Browser-based. 2026 benchmarks.</p>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
         <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
       </div>
       <div>
@@ -423,6 +442,9 @@ a{text-decoration:none;color:inherit;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
         </div>
       </div>
       <div>
@@ -432,6 +454,8 @@ a{text-decoration:none;color:inherit;}
           <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
           <a href="land-development-proforma-guide">Land Dev Guide</a>
           <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
           <a href="case-study-nnn-retail">NNN Case Study</a>
           <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
         </div>
@@ -444,8 +468,6 @@ a{text-decoration:none;color:inherit;}
           <a href="privacy">Privacy</a>
           <a href="terms">Terms</a>
         </div>
-        <div class="repro-ft-lbl">Stay updated</div>
-        <div class="repro-email-row"><input type="email" class="repro-ei" placeholder="your@email.com" aria-label="Email address"><button class="repro-eb" aria-label="Subscribe">→</button></div>
       </div>
     </div>
     <div class="repro-ft-bot">
@@ -472,7 +494,23 @@ a{text-decoration:none;color:inherit;}
 </script>
 
 <script>
+const E=window.REPRO_ENGINE, AS=window.REPRO_ASSUMPTIONS;
 const $=id=>document.getElementById(id);
+// ── Tax-bracket dropdown built from the shared assumptions (site-assumptions.js) ──
+function fillBrackets(){
+  const fs=$('fs').value, sel=$('txbkt'), prev=sel.value||'22';
+  const k=n=>'$'+(Math.round(n/100)/10)+'k';
+  const S=AS.tax.brackets.single, M=AS.tax.brackets.mfj;
+  sel.innerHTML=S.map((row,i)=>{
+    const rate=row[0];
+    const label = S[i+1] ? `${rate}% — up to ${k(S[i+1][1])} (Single) / ${k(M[i+1][1])} (MFJ)` : `${rate}% — over ${k(row[1])} (Single) / ${k(M[i][1])} (MFJ)`;
+    return `<option value="${rate}"${String(rate)===prev?' selected':''}>${label}</option>`;
+  }).join('');
+  $('bktHint').textContent = fs==='hoh'
+    ? `Taxable income after deductions, ${AS.taxYear} brackets. Head-of-household brackets sit between the Single and MFJ columns — check IRS.gov for your exact range.`
+    : `Taxable income (after deductions), ${AS.taxYear} brackets.`;
+}
+fillBrackets();
 const num=id=>parseFloat($(id)?.value)||0;
 const set=(id,v)=>{if($(id))$(id).value=v;};
 const fmt=v=>'$'+Math.round(v).toLocaleString();
@@ -504,17 +542,17 @@ function calc(){
   const loan=homePrice-dp, moRate=rate/12, n=term*12;
   const moPI=loan&&moRate?loan*moRate/(1-Math.pow(1+moRate,-n)):0;
   const closingCosts=homePrice*closingPct;
-  const pmi=dp/homePrice<0.20?loan*0.005/12:0;
+  const ficoSel=parseInt($('fico').value)||740, ltv0=loan/homePrice;
+  const pmiRate=E.pmiPct(ltv0,ficoSel)/100;          // annual rate by LTV band + credit score (MGIC card)
+  const pmi=ltv0>0.80?loan*pmiRate/12:0;
 
-  // Standard deduction 2025 (MFJ assumption — can't know filing status precisely)
-  // Single: $15,000 | MFJ: $30,000
-  // We use MFJ as it's more common for homebuyers
-  const stdDeduction=30000; // 2025 MFJ standard deduction
-  // SALT cap: $40,000 (raised from $10,000 under One Big Beautiful Bill Act, 2025-2029)
-  const saltCap=40000;
+  // Standard deduction, SALT cap and brackets come from site-assumptions.js (tax year per AS.taxYear)
+  const filing=$('fs').value, bracketPct=num('txbkt');
+  const stdDeduction=E.stdDeduction(filing);
+  const saltCapNow=E.saltCap(E.magiFromBracket(filing,bracketPct));
 
   _data=[]; let cumRent=0, cumOwn=closingCosts+dp;
-  let loanBal=loan, homeVal=homePrice, cumTaxSave=0;
+  let loanBal=loan, homeVal=homePrice, cumTaxSave=0, cumPT=0, cumMaint=0, cumPMIpaid=0, cumPI=0;
   let curRent=monthlyRent;
 
   // Renter invests the cash the buyer put down + paid in closing costs — money the
@@ -533,30 +571,26 @@ function calc(){
 
     // ── OWN side — mortgage ────────────────────────────────────────
     homeVal*=(1+appreciation);
-    let yrInt=0,yrPrin=0;
+    let yrInt=0,yrPrin=0,pmiMonths=0;
     for(let m=0;m<12;m++){
+      if(loanBal/homePrice>0.80) pmiMonths++;   // PMI is charged until the loan is at 80% of the purchase price
       if(loanBal>0){
         const ip=loanBal*moRate, pp=Math.min(moPI-ip,loanBal);
         yrInt+=ip; yrPrin+=pp; loanBal-=pp;
       }
     }
 
-    // ── Tax deduction (2025 rules) ─────────────────────────────────
-    // Mortgage interest deduction (up to $750k loan)
-    const deductibleMortgageInt=Math.min(yrInt, loan>750000?yrInt*(750000/loan):yrInt);
-    // Property tax (SALT, now $40k cap per OBBBA 2025)
+    // ── Tax deduction (rules for AS.taxYear) ───────────────────────
     const propTaxAmt=homeVal*txRate;
-    const deductiblePropTax=Math.min(propTaxAmt,saltCap);
-    // Total itemizable deductions
-    const totalItemizable=deductibleMortgageInt+deductiblePropTax;
-    // Only benefits taxpayer if itemized > standard deduction
-    const itemizingBenefit=Math.max(0,totalItemizable-stdDeduction)*taxBracket;
+    const ib=E.itemizingBenefit({interest:yrInt,loan:loan,propTax:propTaxAmt,filing:filing,bracketPct:bracketPct});
+    const itemizingBenefit=ib.benefit;
     cumTaxSave+=itemizingBenefit;
 
     const yrMaintAmt=homeVal*maintPct;
-    const yrOwnBase=moPI*12+homeVal*txRate+homeIns*12+hoaM*12+yrMaintAmt+(loanBal/homePrice>0.80?pmi*12:0);
+    const yrOwnBase=moPI*12+homeVal*txRate+homeIns*12+hoaM*12+yrMaintAmt+pmi*pmiMonths;
     const yrOwnNet=yrOwnBase-itemizingBenefit;
     cumOwn+=yrOwnNet;
+    cumPI+=moPI*12; cumPT+=homeVal*txRate; cumMaint+=yrMaintAmt; cumPMIpaid+=pmi*pmiMonths;
 
     // ── Renter invests the down payment/closing costs, PLUS any month-to-month
     // cash-flow savings vs. owning (standard rent-vs-buy methodology — e.g. NYT
@@ -578,13 +612,13 @@ function calc(){
     // since contributions are savings, not spending, and shouldn't be double-counted)
     const netRent=cumRent-(rentInvest-renterContrib);
 
-    _data.push({yr,cumRent:Math.round(cumRent),cumOwn:Math.round(cumOwn),netOwn:Math.round(netOwn),netRent:Math.round(netRent),homeVal:Math.round(homeVal),equity:Math.round(equity),loanBal:Math.round(Math.max(0,loanBal)),yrInt:Math.round(yrInt),taxSave:Math.round(itemizingBenefit),cumTaxSave:Math.round(cumTaxSave),rentInvest:Math.round(rentInvest),renterContrib:Math.round(renterContrib),cumCashFlowInvested:Math.round(cumCashFlowInvested)});
+    _data.push({yr,cumPI:Math.round(cumPI),cumPT:Math.round(cumPT),cumMaint:Math.round(cumMaint),cumPMI:Math.round(cumPMIpaid),cumRent:Math.round(cumRent),cumOwn:Math.round(cumOwn),netOwn:Math.round(netOwn),netRent:Math.round(netRent),homeVal:Math.round(homeVal),equity:Math.round(equity),loanBal:Math.round(Math.max(0,loanBal)),yrInt:Math.round(yrInt),taxSave:Math.round(itemizingBenefit),cumTaxSave:Math.round(cumTaxSave),rentInvest:Math.round(rentInvest),renterContrib:Math.round(renterContrib),cumCashFlowInvested:Math.round(cumCashFlowInvested)});
   }
 
   const hd=_data[holdYears-1]||_data[_data.length-1];
 
   // Add selling costs when owner exits (agent commissions + closing ≈ 5-6%)
-  const sellCostsPct=0.055; // 5.5% typical (3% buyer agent + 2.5% seller costs)
+  const sellCostsPct=(isNaN(parseFloat($('scp').value))?5.5:Math.max(0,Math.min(15,parseFloat($('scp').value))))/100; // default 5.5% (agent commissions + seller closing costs)
   const exitSellCosts=Math.round(hd.homeVal*sellCostsPct);
   const netOwnAfterSale=hd.netOwn+exitSellCosts; // selling costs added to total own cost
 
@@ -616,12 +650,13 @@ function calc(){
 
   $('ownCost').innerHTML=
     crr('Down Payment + Closing Costs',fmt(Math.round(dp+closingCosts)))+
-    crr('Total Mortgage Payments',fmt(Math.round(moPI*12*holdYears)))+
-    crr('Property Taxes',fmt(Math.round(homePrice*txRate*holdYears)))+
-    crr('Maintenance + Insurance + HOA',fmt(Math.round((homeIns*12+hoaM*12+homePrice*maintPct)*holdYears)))+
-    `<div class="cr" style="background:#f0fdf4;border-radius:6px;"><span style="color:#15803d;font-weight:600;">✅ Tax Savings (itemized deductions)</span><span style="color:#15803d;font-weight:700;">-${fmt(hd.cumTaxSave)}</span></div>`+
-    `<div class="cr" style="background:#fef3c7;border-radius:6px;"><span style="color:#b45309;">⚠️ Selling Costs at Exit (~5.5%)</span><span style="color:#b45309;">+${fmt(exitSellCosts)}</span></div>`+
-    crr('Equity Built',`+${fmt(hd.equity)}`,false,'#15803d')+
+    crr('Mortgage Payments (principal + interest)',fmt(hd.cumPI))+
+    (hd.cumPMI>0?crr('Mortgage Insurance (PMI)',fmt(hd.cumPMI)):'')+
+    crr('Property Taxes (rise with home value)',fmt(hd.cumPT))+
+    crr('Insurance + HOA + Maintenance',fmt(Math.round(hd.cumMaint+(homeIns*12+hoaM*12)*holdYears)))+
+    `<div class="cr" style="background:#f0fdf4;border-radius:6px;"><span style="color:#15803d;font-weight:600;">✅ Tax Savings (itemized deductions)</span><span style="color:#15803d;font-weight:700;">${hd.cumTaxSave>0?'-'+fmt(hd.cumTaxSave):'$0 (standard deduction is better)'}</span></div>`+
+    `<div class="cr" style="background:#fef3c7;border-radius:6px;"><span style="color:#b45309;">⚠️ Selling Costs at Exit (~${(sellCostsPct*100).toFixed(1).replace(/\.0$/,'')}%)</span><span style="color:#b45309;">+${fmt(exitSellCosts)}</span></div>`+
+    crr('− Home Equity You Keep (value − loan)',`-${fmt(hd.equity)}`,false,'#15803d')+
     crr('Net True Cost of Owning (incl. exit costs)',fmt(netOwnAfterSale),true,'#15803d');
 
   $('breakEven').innerHTML=beYr
@@ -630,15 +665,15 @@ function calc(){
         <div style="flex:1;min-width:200px;">
           <p style="font-size:14px;font-weight:600;margin-bottom:6px;">After year ${beYr}, owning becomes the cheaper option.</p>
           <p style="font-size:13px;color:#64748b;">${holdYears>=beYr?'✅ You plan to stay past break-even — owning likely makes sense.':'⚠️ You plan to leave before break-even — renting may be smarter financially.'}</p>
-          <p style="font-size:11px;color:#94a3b8;margin-top:6px;">Note: Break-even includes ~5.5% selling costs. Typical break-even is 4–7 years nationally (2025).</p>
+          <p style="font-size:11px;color:#94a3b8;margin-top:6px;">Note: Break-even includes ~${(sellCostsPct*100).toFixed(1).replace(/\.0$/,'')}% selling costs. Break-even is often 4–7 years, but varies a lot by market.</p>
         </div>
       </div>`
     :`<p style="color:#64748b;font-size:13px;">Renting remains cheaper throughout the analysis period, even after including investment returns on the down payment. This can happen when home prices are high relative to rents (price-to-rent ratio &gt;20×).</p>`;
 
   $('taxBenCard').innerHTML=`
-    <p style="font-size:13px;font-weight:700;color:#166534;margin-bottom:8px;">💡 2025 Tax Law Update — Your ${pct(taxBracket*100,0)} Bracket</p>
+    <p style="font-size:13px;font-weight:700;color:#166534;margin-bottom:8px;">💡 ${AS.taxYear} Tax Rules — Your ${pct(taxBracket*100,0)} Bracket (${{single:'Single',mfj:'Married filing jointly',hoh:'Head of household'}[filing]})</p>
     <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:7px;padding:10px;margin-bottom:10px;font-size:12px;color:#854d0e;">
-      <strong>⚡ 2025 Tax Change:</strong> SALT deduction cap raised from $10,000 to $40,000 under the One Big Beautiful Bill Act (2025–2029). This significantly improves tax benefits for homeowners in high-tax states. However, you only benefit if total itemized deductions exceed the standard deduction ($30,000 MFJ / $15,000 single in 2025).
+      <strong>⚡ How the deduction works:</strong> you only save tax if mortgage interest plus state &amp; local taxes (capped at ${fmt(saltCapNow)} for you in ${AS.taxYear}) add up to more than your standard deduction of <strong>${fmt(stdDeduction)}</strong>. ${AS.tax.saltNote} Most homeowners take the standard deduction and get no tax benefit from the mortgage.
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
       <div style="background:white;padding:12px;border-radius:8px;border:1px solid #bbf7d0;">
@@ -654,7 +689,7 @@ function calc(){
         <p style="font-size:20px;font-weight:700;color:#15803d;">${fmt(hd.cumTaxSave)}</p>
       </div>
     </div>
-    <p style="font-size:11px;color:#475569;margin-top:10px;">Tax benefit only applies when itemized deductions (mortgage interest + up to $40k SALT + other) exceed the standard deduction. Roughly 10% of Americans itemize. At your <strong>${pct(taxBracket*100,0)} bracket</strong>, each $1 of deductible interest saves you <strong>${pct(taxBracket*100,0)} in taxes</strong>.</p>`;
+    <p style="font-size:11px;color:#475569;margin-top:10px;">Tax benefit only applies when itemized deductions (mortgage interest + property tax up to the SALT cap) exceed the standard deduction. State income tax and charitable gifts also count toward itemizing but are not modeled here, so the benefit shown is conservative. At your <strong>${pct(taxBracket*100,0)} bracket</strong>, each $1 of deductible interest saves you <strong>${pct(taxBracket*100,0)} in taxes</strong>.</p>`;
 
   let tbody='';
   for(let i=0;i<Math.min(holdYears,_data.length);i++){
@@ -734,12 +769,12 @@ function loadDemo(){
   set('rent','2400'); set('ri','3.5'); set('rins','28'); set('inv','7');
   set('hp','480000'); set('dpv','96000'); set('mr','6.875'); $('mt').value='30';
   set('ptax','0.52'); set('hins','2200'); set('hoav','250'); set('mnt','1.0');
-  set('cc','2.5'); set('app','4.0'); $('txbkt').value='22'; set('hold','10');
+  set('cc','2.5'); set('app','4.0'); set('scp','5.5'); $('fico').value='750'; $('txbkt').value='22'; set('hold','10');
   calc();
 }
 function resetAll(){
-  ['rent','ri','rins','inv','hp','dpv','mr','ptax','hins','hoav','mnt','cc','app','hold'].forEach(id=>{const e=$(id);if(e)e.value='';});
-  $('mt').value='30'; $('txbkt').value='22'; _data=[];
+  ['rent','ri','rins','inv','hp','dpv','mr','ptax','hins','hoav','mnt','cc','app','hold','scp'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  $('mt').value='30'; $('fico').value='750'; $('fs').value='mfj'; fillBrackets(); $('txbkt').value='22'; _data=[];
   ['verdict','rentCost','ownCost','breakEven','taxBenCard','timelineBody'].forEach(id=>{if($(id))$(id).innerHTML='';});
   sw('ti');
 }
