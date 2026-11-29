@@ -10,3 +10,5 @@ Run before every upload:
   python3 tests/newcalc-tests.py   # House Hack, Refinance, Save-for-down-payment pages vs independent math
   python3 tests/learn-tests.py     # first-time buyer checklist (progress, persistence, links) + glossary (search, filters, links)
   python3 tests/summary-tests.py   # Affordability one-page lender summary prints on exactly 1 page (PDF render)
+  python3 tests/ga-tests.py        # GA4 events on the 3 new calculators + summary_printed (stubbed gtag, no-gtag safety)
+  python3 tests/green-tests.py     # Affordability energy card: savings/EEM math, FHA 2-point stretch, VA/FHA caps, green_calc events

@@ -425,6 +425,16 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:6px;">
+    <div class="sec">🌱 Energy Efficiency <span style="font-weight:400;text-transform:none;letter-spacing:0;">— optional: what lower utility bills and an Energy Efficient Mortgage could mean</span></div>
+    <div class="g3" style="gap:14px;">
+      <div class="f"><label class="lb">Monthly Utility Bill ($)</label><div class="p"><span>$</span><input class="inp" id="gbill" type="number" placeholder="e.g. 250"></div><p class="hint">Electric, gas and water for a typical home like this. Ask the seller or listing agent for 12 months of bills.</p></div>
+      <div class="f"><label class="lb">Expected Utility Savings (%)</label><div class="s"><input class="inp" id="gpct" type="number" step="1" placeholder="e.g. 10"><span>%</span></div><p class="hint">ENERGY STAR says certified new homes are at least 10% more efficient than code-built homes. Your savings depend on the climate and the house.</p></div>
+      <div class="f"><label class="lb">Energy Upgrades to Finance ($)</label><div class="p"><span>$</span><input class="inp" id="gcost" type="number" placeholder="optional"></div><p class="hint">Insulation, windows, a heat pump and similar upgrades rolled into an FHA or VA Energy Efficient Mortgage.</p></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#475569;cursor:pointer;margin-top:8px;"><input type="checkbox" id="gstretch" style="margin-top:2px;"> <span>FHA loan on a home that meets FHA's Energy Efficient Homes standards — lenders may stretch the qualifying ratios by 2 points. Ask your lender whether the home qualifies.</span></label>
+  </div>
+
   <div style="text-align:center;margin:18px 0 8px;">
     <button class="btn-b" onclick="calc()" style="padding:13px 40px;font-size:15px;">Calculate Affordability →</button>
   </div>
@@ -451,6 +461,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
 <!-- RESULTS -->
 <div id="tr" class="tp">
   <div id="warnBox"></div>
+  <div id="greenBox"></div>
   <div id="summaryCards" class="g4" style="margin-bottom:18px;"></div>
 
   <!-- Price ranges -->
@@ -669,13 +680,17 @@ function calc(){
   const dp=num('dp'), rate=num('ir')/100, term=parseInt($('lt').value)||30;
   const txRate=num('tr2')/100, insAnn=num('ins'), moHOA=num('hoa');
   const pgm=$('loanPgm').value, score=parseInt($('fico').value)||740, vaUse=$('vaFirstUse')?.value||'first';
-  const dti=PGM_DTI[pgm];
+  const dtiBase=PGM_DTI[pgm];
+  // FHA Energy Efficient Homes: qualifying ratios may be stretched by 2 percentage points (FHA loans only)
+  const gStretch=pgm==='fha'&&!!($('gstretch')&&$('gstretch').checked);
+  const dti=gStretch?{front:dtiBase.front==null?null:dtiBase.front+0.02,back:dtiBase.back+0.02}:dtiBase;
   if(!annInc||!rate){alert('Please enter your income and interest rate.');return;}
   const moRate=rate/12, n=term*12, moIns=insAnn/12;
   const ctx={dp,rate,term,txRate,insAnn,hoa:moHOA,pgm,score,vaUse};
 
   // three lender-style price tiers (each is the largest price whose FULL payment — incl. PMI / MIP / fees — fits)
   const std=E.maxPrice(ctx,moInc,moDebts,dti.front,dti.back);
+  const std0=gStretch?E.maxPrice(ctx,moInc,moDebts,dtiBase.front,dtiBase.back):null;
   const cons=E.maxPrice(ctx,moInc,moDebts,0.28,0.36);
   const strT=pgm==='conv'?E.maxPrice(ctx,moInc,moDebts,0.35,0.50):std;
   const maxP=std.price;
@@ -706,6 +721,39 @@ function calc(){
   // ── Warnings ────────────────────────────────────────────────────
   const wc={bad:['#fef2f2','#b91c1c','⛔'],warn:['#fffbeb','#b45309','⚠️'],info:['#eff6ff','#1d4ed8','ℹ️']};
   $('warnBox').innerHTML=flags.map(f=>{const c=wc[f.level]||wc.info;return `<div style="background:${c[0]};border-left:4px solid ${c[1]};border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:12px;color:${c[1]};line-height:1.5;">${c[2]} ${f.text}</div>`;}).join('');
+
+  // ── Energy efficiency (optional) ────────────────────────────────
+  const gBill=num('gbill'), gPctIn=num('gpct'), gCost=num('gcost');
+  const gSave=(gBill>0&&gPctIn>0)?gBill*gPctIn/100:0;
+  const gBoost=(gStretch&&std0)?Math.max(0,std.price-std0.price):0;
+  const gUsed=gSave>0||gCost>0||$('gstretch').checked;
+  if(!gUsed){ $('greenBox').innerHTML=''; }
+  else{
+    const gr=(l,v,c)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px;"><span>${l}</span><span style="font-weight:600;color:${c||'#1e293b'};text-align:right;">${v}</span></div>`;
+    const gn=t=>`<p style="font-size:12px;color:#64748b;line-height:1.55;margin-top:8px;">${t}</p>`;
+    let g='<p style="font-size:13px;font-weight:600;margin-bottom:6px;">🌱 Energy Efficiency</p>';
+    if(gSave>0) g+=gr('Estimated utility savings',fmt(gSave)+' / mo','#15803d')+gr('Per year',fmt(gSave*12))+gr('Over 10 years (if prices stay flat)',fmt(gSave*120));
+    if($('gstretch').checked){
+      if(pgm==='fha') g+=gr('FHA energy-efficient-home ratio limits',pct(dti.front*100,0)+' / '+pct(dti.back*100,0))+gr('Added buying power',gBoost>0?'+'+fmt(gBoost):'$0',gBoost>0?'#15803d':'#64748b')+(gBoost>0?'':gn(std.limitedBy==='downpayment'?'Your down payment, not your income ratios, is what limits the price here, so the stretch adds nothing.':'The stretch did not change the maximum price with these numbers.'));
+      else g+=gn('The 2-point ratio stretch applies to FHA loans only. Switch the loan program to FHA to include it.');
+    }
+    if(gCost>0){
+      const add=E.pmt(gCost,moRate,n);
+      g+=gr('Upgrades financed',fmt(gCost))+gr('Added monthly payment (principal &amp; interest)',fmt(add));
+      if(gSave>0){
+        const net=gSave-add;
+        g+=gr('Savings minus added payment',(net>=0?'+':'−')+fmt(Math.abs(net))+' / mo',net>=0?'#15803d':'#b91c1c')+gr('Simple payback on the upgrades',(gCost/(gSave*12)).toFixed(1)+' years');
+      } else g+=gn('Enter your monthly utility bill and expected savings % to see whether the upgrades pay for themselves.');
+      if(pgm==='fha'){const cap=0.05*maxP; g+=gn(`FHA limits the financed energy package to the lesser of the cost-effective package from a home energy assessment or 5% of the home's adjusted value (also capped by area and conforming limits). 5% of your maximum price is about ${fmt(cap)}; your lender's EEM calculator gives the exact cap.`+(gCost>cap?' <strong style="color:#b45309;">Your upgrade amount is above that.</strong>':''));}
+      else if(pgm==='va') g+=gn('VA Energy Efficient Mortgages are generally limited to $6,000 of improvements, and up to $3,000 is the simplest to get approved.'+(gCost>6000?' <strong style="color:#b45309;">Your upgrade amount is above $6,000.</strong>':''));
+      else g+=gn('FHA and VA have Energy Efficient Mortgage programs. Conventional lenders have their own energy-loan options — ask yours. They are not modeled here.');
+    }
+    g+=gn('Estimates only. Future utility savings are not counted as income in the numbers above, and financed upgrades add to your loan (the maximum price above does not include them). An FHA EEM requires a home energy assessment, which also gives a real savings estimate.');
+    $('greenBox').innerHTML=`<div class="card" style="margin-bottom:16px;border-left:4px solid #15803d;">${g}</div>`;
+  }
+  { const _m=window._gaMethod||'manual';
+    gaEvent('calculate',{tool:'affordability',method:_m});
+    if(gUsed) gaEvent('green_calc',{tool:'affordability',method:_m,eem_used:(gCost>0||gStretch),utility_savings_mo:Math.round(gSave),green_boost:Math.round(gBoost)}); }
 
   // ── KPI Cards ───────────────────────────────────────────────────
   const loanSub = pgm==='fha' ? `+${fmt(P.upfront)} upfront MIP (financed)`
@@ -841,9 +889,11 @@ function renderCash(){
 
 
 // ── One-page lender summary ─────────────────────────────────────────
+function gaEvent(action, params){ try{ if(window.gtag) gtag('event', action, params); }catch(e){} }
 function printSummary(){
   if(!_result){ calc(); }
   if(!_result){return;}
+  gaEvent('summary_printed',{tool:'affordability'});
   const D=_result, PGM={conv:'Conventional',fha:'FHA',va:'VA'}[D.pgm]||D.pgm;
   const esc=t=>String(t).replace(/</g,'&lt;');
   const T=D.tiers, row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
@@ -959,15 +1009,18 @@ function loadDemo(){
   set('tr2','0.95');set('ins','1650');set('hoa','0');
   $('loanPgm').value='conv';onPgmChange();$('fico').value='750';
   set('thp','8300');set('sav','115000');
-  liveDP();calc();
+  set('gbill','250');set('gpct','10');set('gcost','');$('gstretch').checked=false;
+  liveDP();window._gaMethod='demo';try{calc();}finally{window._gaMethod='manual';}
+  gaEvent('demo_loaded',{tool:'affordability'});
 }
 function resetAll(){
-  ['ai','ci2','oi','car','sl','cc','cs','od','dp','ir','tr2','ins','hoa','thp','sav','ccp','mov','emm'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  ['ai','ci2','oi','car','sl','cc','cs','od','dp','ir','tr2','ins','hoa','thp','sav','ccp','mov','emm','gbill','gpct','gcost'].forEach(id=>{const e=$(id);if(e)e.value='';});
+  $('gstretch').checked=false;
   $('fico').value='750';$('cmf').value='35';$('cashFor').value='comfort';
   $('lt').value='30';$('loanPgm').value='conv';onPgmChange();
   if($('dpHint'))$('dpHint').textContent='';
   if($('debtTotal'))$('debtTotal').textContent='';
-  ['warnBox','comfortNote','cashCard','summaryCards','priceRanges','payD','dtiD','rateTable'].forEach(id=>{if($(id))$(id).innerHTML='';});
+  ['warnBox','greenBox','comfortNote','cashCard','summaryCards','priceRanges','payD','dtiD','rateTable'].forEach(id=>{if($(id))$(id).innerHTML='';});
   _result=null;sw('ti');
 }
 
@@ -1001,6 +1054,7 @@ function confirmSave(){
     deals.unshift(deal);
     if(deals.length>20)deals=deals.slice(0,20);
     localStorage.setItem('reproforma_deals',JSON.stringify(deals));
+    gaEvent('deal_saved',{tool:'affordability'});
     document.getElementById('saveModal').style.display='none';
     var t=document.getElementById('saveToast');
     if(t){t.textContent='✓ Saved: '+name;t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}

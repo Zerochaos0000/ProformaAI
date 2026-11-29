@@ -567,5 +567,32 @@ function resetAll(){['hp','dn','ir','tx','hi','ho','ro','ou','vc','mt','ut','cr'
   });
 })();
 </script>
+<script id="ga-events">
+/* GA4 events — see GA4_Event_Reference.md. Silent no-op if gtag is missing. */
+function gaEvent(action, params){ try{ if(window.gtag) gtag('event', action, params); }catch(e){} }
+(function(){
+  var TOOL='house_hack', timer=null;
+  function valid(){ try{ return !!(typeof _hh!=='undefined'&&_hh!==null); }catch(e){ return false; } }
+  /* "calculate" = the user finished editing and a valid result is showing (1.5s after the last change) */
+  function queue(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){ if(valid()) gaEvent('calculate',{tool:TOOL,method:'manual'}); },1500);
+  }
+  var grid=document.querySelector('.calc-grid');
+  if(grid){ grid.addEventListener('input',queue); grid.addEventListener('change',queue); }
+  var _demo=window.loadDemo;
+  if(typeof _demo==='function'){
+    window.loadDemo=function(){
+      clearTimeout(timer);
+      var r=_demo.apply(this,arguments);
+      gaEvent('demo_loaded',{tool:TOOL});
+      gaEvent('calculate',{tool:TOOL,method:'demo'});
+      return r;
+    };
+  }
+  var _sd=window.setDp;
+  if(typeof _sd==='function'){ window.setDp=function(){ var r=_sd.apply(this,arguments); queue(); return r; }; }
+})();
+</script>
 </body>
 </html>
