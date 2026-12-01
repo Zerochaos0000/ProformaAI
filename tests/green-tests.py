@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     S(pg,'#loanPgm','fha'); pg.evaluate('onPgmChange()'); F(pg,'#gcost','90000'); CALC(pg)
     ck('FHA over-cap warning','above that' in box(pg),box(pg))
     # 8. demo + reset + tracking
-    pg.evaluate('window.__ev=[]'); (_ti(pg),pg.click('text=Demo')); pg.wait_for_timeout(400)
+    pg.evaluate('window.__ev=[]'); (_ti(pg),pg.click('[onclick="loadDemo()"]')); pg.wait_for_timeout(400)
     ev=[list(x) for x in pg.evaluate('window.__ev')]; names=[e[0] for e in ev]
     ck('demo events',names.count('demo_loaded')==1 and ['calculate',{'tool':'affordability','method':'demo'}] in ev,ev)
     ck('demo green_calc marked demo',any(e[0]=='green_calc' and e[1]['method']=='demo' for e in ev),ev)

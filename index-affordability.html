@@ -364,10 +364,11 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
       <div class="f"><label class="lb">Other Monthly Income ($)</label><div class="p"><span>$</span><input class="inp" id="oi" type="number" placeholder="0" oninput="liveDP()"></div></div>
       <div class="f"><label class="lb">Loan Program</label>
         <select class="inp" id="loanPgm" onchange="onPgmChange()">
-          <option value="conv">Conventional (28% front / 43–50% back)</option>
-          <option value="fha">FHA Loan (31% front / 43% back)</option>
-          <option value="va">VA Loan (no front-end / 41% back)</option>
+          <option value="conv">Conventional (28% front* / 43–50% back*)</option>
+          <option value="fha">FHA Loan (31% front* / 43% back*)</option>
+          <option value="va">VA Loan (no front-end* / 41% back*)</option>
         </select>
+        <p class="hint">* Front ratio = your housing payment ÷ your gross (before-tax) income. Back ratio = housing payment plus all your other monthly debts ÷ gross income.</p>
       </div>
       <div id="pgmNote" style="background:#eff6ff;border-radius:7px;padding:10px;font-size:11px;color:#1d4ed8;line-height:1.5;margin-top:4px;">
         Conventional: Best for 680+ credit, 20% down. Up to 50% back-end DTI with automated underwriting (DU/LP).
@@ -418,7 +419,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
       <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div><p class="hint">Use the rate on your lender quote. Weekly national averages: <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac</a></p></div>
       <div class="f"><label class="lb">Loan Term</label>
         <select class="inp" id="lt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
-      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">National avg ~1.0–1.5% · varies by state</p></div>
+      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
       <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="ins" type="number" placeholder="1,800"></div></div>
       <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoa" type="number" placeholder="0"></div></div>
     </div>
@@ -427,12 +428,12 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
   <div class="card" style="margin-bottom:6px;">
     <div class="sec">🧾 Comfort &amp; Cash Needed <span style="font-weight:400;text-transform:none;letter-spacing:0;">— optional, but makes the answer far more useful</span></div>
     <div class="g3" style="gap:14px;">
-      <div class="f"><label class="lb">Monthly Take-Home Pay ($)</label><div class="p"><span>$</span><input class="inp" id="thp" type="number" placeholder="leave blank to estimate"></div><p class="hint">Pay after taxes &amp; payroll deductions, both borrowers combined. Blank = we estimate 75% of gross.</p></div>
+      <div class="f"><label class="lb">Monthly Take-Home Pay ($)</label><div class="p"><span>$</span><input class="inp" id="thp" type="number" placeholder="Optional"></div><p class="hint">Pay after taxes &amp; payroll deductions, both borrowers combined. Optional: if you leave it empty, we assume 75% of gross pay.</p></div>
       <div class="f"><label class="lb">Comfortable Housing Share</label>
         <select class="inp" id="cmf"><option value="30">30% of take-home (roomy)</option><option value="35" selected>35% of take-home (balanced)</option><option value="40">40% of take-home (tight)</option></select>
         <p class="hint">What share of take-home pay you're happy to put into the house payment.</p></div>
       <div class="f"><label class="lb">Cash Savings Available ($)</label><div class="p"><span>$</span><input class="inp" id="sav" type="number" placeholder="optional"></div><p class="hint">Everything you could put toward the purchase, including the down payment.</p></div>
-      <div class="f"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="ccp" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Typically 2–5% of the price.</p></div>
+      <div class="f"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="ccp" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
       <div class="f"><label class="lb">Moving &amp; First Repairs ($)</label><div class="p"><span>$</span><input class="inp" id="mov" type="number" placeholder="3,000"></div></div>
       <div class="f"><label class="lb">Emergency Fund (months)</label><div class="s"><input class="inp" id="emm" type="number" step="1" placeholder="3"><span>mo</span></div><p class="hint">Months of housing + debt payments kept in reserve.</p></div>
     </div>

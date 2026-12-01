@@ -318,7 +318,7 @@ select.inp,input.inp{box-sizing:border-box;}
       <p style="font-size:13px;color:#64748b;margin-top:3px;">True 10–30 year cost comparison including tax savings, equity, opportunity cost &amp; appreciation.</p>
     </div>
     <div style="flex-wrap:wrap;display:flex;gap:8px;" class="no-print">
-      <button class="btn-o" onclick="loadDemo()">📋 Demo (Denver CO)</button>
+      <button class="btn-o" onclick="loadDemo()">📋 Try an example</button>
       <button class="btn-o" onclick="resetAll()">↺ Reset</button>
       <button style="background:#15803d;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="exportXLS()">⬇ Excel</button>
       <button id="shareBtn" type="button" title="Copy a link that re-opens this page with your numbers filled in. The numbers are stored in the link itself, not on a server." style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="REPRO_SHARE.copy()">🔗 Copy link</button>
@@ -358,11 +358,11 @@ select.inp,input.inp{box-sizing:border-box;}
       <div class="f"><label class="lb">Mortgage Interest Rate (%)</label><div class="s"><input class="inp" id="mr" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
       <div class="f"><label class="lb">Loan Term</label>
         <select class="inp" id="mt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select></div>
-      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="ptax" type="number" step="0.01" placeholder="0.55"><span>%</span></div></div>
+      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="ptax" type="number" step="0.01" placeholder="0.55"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
       <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="hins" type="number" placeholder="2,000"></div></div>
       <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoav" type="number" placeholder="0"></div></div>
       <div class="f"><label class="lb">Annual Maintenance (% of value)</label><div class="s"><input class="inp" id="mnt" type="number" step="0.1" placeholder="1.0"><span>%</span></div><p class="hint">Repairs and upkeep each year. A common rule of thumb is 1% of the home's value (older homes: 1.5–2%).</p></div>
-      <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Lender, title and other fees you pay when you buy. Usually 2–5% of the price.</p></div>
+      <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Lender, title and other fees you pay when you buy. Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
     </div>
 
     <!-- Analysis Parameters -->
@@ -409,6 +409,7 @@ select.inp,input.inp{box-sizing:border-box;}
     <div class="card" style="border-top:3px solid #15803d;">
       <p style="font-size:13px;font-weight:700;color:#15803d;margin-bottom:12px;">🏠 True Cost of Owning</p>
       <div id="ownCost"></div>
+      <p class="hint" style="margin-top:10px;">Not counted in these numbers: things money doesn't measure. Owning can mean a yard or garage, control over your monthly payment and your space, and no landlord deciding on rent increases. Renting has its own non-money benefits, such as flexibility to move and no repair bills.</p>
     </div>
   </div>
 
@@ -710,6 +711,7 @@ function calc(){
     crr('Insurance + HOA + Maintenance',fmt(Math.round(hd.cumMaint+(homeIns*12+hoaM*12)*holdYears)))+
     `<div class="cr" style="background:#f0fdf4;border-radius:6px;"><span style="color:#15803d;font-weight:600;">✅ Tax Savings (itemized deductions)</span><span style="color:#15803d;font-weight:700;">${hd.cumTaxSave>0?'-'+fmt(hd.cumTaxSave):'$0 (standard deduction is better)'}</span></div>`+
     `<div class="cr" style="background:#fef3c7;border-radius:6px;"><span style="color:#b45309;">⚠️ Selling Costs at Exit (~${(sellCostsPct*100).toFixed(1).replace(/\.0$/,'')}%)</span><span style="color:#b45309;">+${fmt(exitSellCosts)}</span></div>`+
+    `<div class="cr" style="background:#eff6ff;border-radius:6px;"><span style="color:#1d4ed8;">📈 For reference: home value after ${holdYears} year${holdYears===1?'':'s'} (${num('app')}%/yr)</span><span style="color:#1d4ed8;font-weight:600;">${fmt(hd.homeVal)}</span></div>`+
     crr('− Home Equity You Keep (value − loan)',`-${fmt(hd.equity)}`,false,'#15803d')+
     crr('Net True Cost of Owning (incl. exit costs)',fmt(netOwnAfterSale),true,'#15803d');
 

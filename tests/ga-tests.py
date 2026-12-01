@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         pg.goto(W+name+'.html',wait_until='domcontentloaded'); pg.wait_for_timeout(300)
         pg.evaluate(STUB)
         # demo -> demo_loaded + calculate(method=demo), once each
-        pg.click('text=Demo'); pg.wait_for_timeout(200)
+        pg.click('[onclick="loadDemo()"]'); pg.wait_for_timeout(200)
         e=ev(pg); names=[x[0] for x in e]
         ck(name+' demo_loaded once',names.count('demo_loaded')==1,e)
         ck(name+' demo_loaded param',['demo_loaded',{'tool':tool}] in [list(x) for x in e],e)
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         ck(name+' no page errors',not errs,errs)
         # works with gtag missing
         pg.evaluate('window.gtag=undefined'); errs.clear()
-        pg.click('text=Demo'); pg.wait_for_timeout(200); pg.fill('#'+fields[0][0],fields[0][1]); pg.wait_for_timeout(1800)
+        pg.click('[onclick="loadDemo()"]'); pg.wait_for_timeout(200); pg.fill('#'+fields[0][0],fields[0][1]); pg.wait_for_timeout(1800)
         ck(name+' safe without gtag',not errs,errs)
         pg.close()
     # affordability: lender summary event

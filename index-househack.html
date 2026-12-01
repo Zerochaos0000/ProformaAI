@@ -377,7 +377,7 @@ select.inp{height:38px;}
         </div>
         <div class="g2">
           <div class="f"><label class="lb">Loan Term</label><select class="inp" id="tm" onchange="upd()"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
-          <div class="f"><label class="lb">Property Tax (% / yr)</label><div class="s"><input class="inp" id="tx" type="number" step="0.01" placeholder="1.0" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb">Property Tax (% / yr)</label><div class="s"><input class="inp" id="tx" type="number" step="0.01" placeholder="1.0" oninput="upd()"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
         </div>
         <div class="g2">
           <div class="f"><label class="lb">Insurance ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="hi" type="number" placeholder="2,400" oninput="upd()"></div><p class="hint">Landlord-style policies on multi-unit homes often cost more.</p></div>
@@ -399,7 +399,7 @@ select.inp{height:38px;}
           <div class="f"><label class="lb">Utilities You Pay ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ut" type="number" placeholder="0" oninput="upd()"></div><p class="hint">Water, trash, shared electric — whatever you cover for the building.</p></div>
           <div class="f"><label class="lb">Rent You Pay Today ($/mo)</label><div class="p"><span>$</span><input class="inp" id="cr" type="number" placeholder="optional" oninput="upd()"></div><p class="hint">For a side-by-side comparison.</p></div>
         </div>
-        <div class="f" style="max-width:260px;"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div></div>
+        <div class="f" style="max-width:260px;"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
       </div>
     </div>
 

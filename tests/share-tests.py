@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     for name,tool in PAGES.items():
         pg,errs=newpage(b,W+name+'.html')
-        pg.click('text=Demo'); pg.wait_for_timeout(500)
+        pg.click('[onclick="loadDemo()"]'); pg.wait_for_timeout(500)
         before=norm(pg.evaluate('document.body.innerText'))
         url=pg.evaluate('REPRO_SHARE.build()')
         ck(name+' url has hash payload',('#in?' in url) and len(url.split('#in?')[1])>20,url[:120])
