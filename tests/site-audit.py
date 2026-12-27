@@ -25,7 +25,7 @@ sm=open(ROOT+'/sitemap.xml').read()
 for u in re.findall(r'<loc>https?://[^/]+/([^<]*)</loc>',sm):
     u=u.strip('/'); 
     if u: chk(u in names or os.path.exists(os.path.join(ROOT,u)),f'sitemap entry without page: {u}')
-TOOLS={'index-multifamily':'exportXLS','index-mixeduse':'exportExcel','index-land':'exportXLS','index-affordability':'exportXLS','index-rentvsbuy':'exportXLS','index-mortgage-payoff':'exportXLS','index-househack':None,'index-refinance':None,'index-savedown':None,'first-time-buyer-checklist':None,'glossary':None}
+TOOLS={'index-multifamily':'exportXLS','index-mixeduse':'exportExcel','index-land':'exportXLS','index-affordability':'exportXLS','index-rentvsbuy':'exportXLS','index-mortgage-payoff':'exportXLS','index-househack':None,'index-refinance':None,'index-savedown':None,'index-energy':None,'first-time-buyer-checklist':None,'glossary':None}
 BADTXT=re.compile(r'\bNaN\b|undefined|Infinity|\[object')
 with sync_playwright() as p:
     b=p.chromium.launch()

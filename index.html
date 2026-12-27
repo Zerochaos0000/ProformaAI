@@ -835,7 +835,7 @@ footer{background:#06090f;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body><nav class="nav">
   <div class="wrap nav-inner">
@@ -866,6 +866,7 @@ footer{background:#06090f;}
               <a class="ddi" href="index-househack">House Hack Calculator</a>
               <a class="ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -918,6 +919,7 @@ footer{background:#06090f;}
     <a href="index-househack" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">House Hack Calculator</a>
     <a href="index-refinance" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Mortgage Payoff</a>
+    <a href="index-energy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Home Energy Upgrades</a>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Learn</div>
     <a href="how-much-house-can-i-afford" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">FHA vs. Conventional</a>
@@ -982,7 +984,7 @@ footer{background:#06090f;}
         </div>
         <div class="trust-item">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-          Your data never leaves your browser
+          Your inputs aren't stored on our servers
         </div>
         <div class="trust-item">
           <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -1110,7 +1112,7 @@ footer{background:#06090f;}
         <p class="why-p">A chatbot can do math, but its answer can change from one chat to the next, and you can't see the model behind it. Here the same inputs always give the same result, and the formulas are written out on the Methodology page.</p>
         <ul class="why-pts">
           <li>Same inputs, same result, every time</li>
-          <li>CBRE H1 2026 benchmarks built in</li>
+          <li>Links to CBRE cap-rate survey data</li>
           <li>Excel export — a file you can share</li>
         </ul>
       </div>
@@ -1121,7 +1123,7 @@ footer{background:#06090f;}
         <h3 class="why-h">REProforma</h3>
         <p class="why-p">Institutional-quality analysis for individual investors, syndicators, and brokers. Real underwriting math, with no cost and no sign-up.</p>
         <ul class="why-pts">
-          <li>9 tools for investors and home buyers</li>
+          <li>10 tools for investors and home buyers</li>
           <li>Free forever · Excel export · No sign-up</li>
           <li>Save deals in browser · Resume anytime</li>
         </ul>
@@ -1165,7 +1167,7 @@ footer{background:#06090f;}
             <tr><td>DSCR &amp; Debt Yield</td><td><span class="pt">~ varies</span></td><td><span class="nx">✕</span></td><td class="hc"><span class="ck">✓</span></td></tr>
             <tr><td>Sensitivity Analysis</td><td><span class="pt">~ varies</span></td><td><span class="nx">✕</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ 4 tables</td></tr>
             <tr><td>Excel Export</td><td><span class="pt">~ varies</span></td><td><span class="pt">~ varies</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ formatted</td></tr>
-            <tr><td>Current Benchmarks</td><td><span class="pt">~ varies</span></td><td><span class="pt">~ varies</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ CBRE H1 2026</td></tr>
+            <tr><td>Current Benchmarks</td><td><span class="pt">~ varies</span></td><td><span class="pt">~ varies</span></td><td class="hc" style="color:var(--green);font-weight:600;font-size:13px;">✓ CBRE survey links</td></tr>
           </tbody>
         </table>
       </div>
@@ -1177,7 +1179,7 @@ footer{background:#06090f;}
 <section style="padding:80px 0;background:var(--surface);" id="tools">
   <div class="wrap">
     <div class="fu" style="text-align:center;margin-bottom:40px;">
-      <div class="sec-lbl center" style="margin-bottom:12px;">All 9 Tools — 100% Free</div>
+      <div class="sec-lbl center" style="margin-bottom:12px;">All 10 Tools — 100% Free</div>
       <h2 class="sec-h" style="text-align:center;">From acquisition to payoff —<br>every tool you need</h2>
       <p style="font-size:14px;color:var(--muted);max-width:460px;margin:10px auto 0;">Professional-grade analysis for every stage of the investment lifecycle. No paywalls.</p>
     </div>
@@ -1299,6 +1301,18 @@ footer{background:#06090f;}
         </ul>
         <a href="index-savedown" class="tc-link">Launch tool →</a>
       </div>
+      <div class="tool-card hb">
+        <div class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.5-6.5C10.4 13.7 13 12 14 9"/></svg></div>
+        <div class="tc-badge hb">Free</div>
+        <h3>Home Energy Upgrades</h3>
+        <p class="desc">Does solar, a heat pump, insulation or new windows pay for itself? Enter your quote and expected savings to see the payback.</p>
+        <ul class="tc-feats">
+          <li>Payback and net gain over the years you own</li>
+          <li>Compare up to four upgrades side by side</li>
+          <li>Monthly cash flow if you finance it</li>
+        </ul>
+        <a href="index-energy" class="tc-link">Launch tool →</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1341,7 +1355,7 @@ footer{background:#06090f;}
         <div class="tc2-a"><div class="tc2-av">FW</div><div><div class="tc2-name">Fred J. Wigley</div><div class="tc2-role">Member, Industrial Storage 1</div></div></div>
       </div>
       <div class="tc2 fu d1">
-        <p class="tc2-q">RE Proforma runs entirely in your browser, so your data never leaves your computer. Analyze real estate deals in seconds instead of spending hours building Excel spreadsheets, and export your results to Excel or PDF whenever you need to share or refine the model.</p>
+        <p class="tc2-q">REProforma runs its calculations in your browser, so the numbers you enter are not stored on our servers. Analyze real estate deals in seconds instead of spending hours building Excel spreadsheets, and export your results to Excel or PDF whenever you need to share or refine the model.</p>
         <div class="tc2-a"><div class="tc2-av">AJ</div><div><div class="tc2-name">Ajay Jasti</div><div class="tc2-role">Coldwell Banker Realty · New Jersey</div></div></div>
       </div>
       <div class="tc2 fu d2">
@@ -1404,7 +1418,7 @@ footer{background:#06090f;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="ft-lbl">Tools</div>
@@ -1415,6 +1429,7 @@ footer{background:#06090f;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>

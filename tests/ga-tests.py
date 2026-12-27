@@ -9,7 +9,8 @@ STUB="window.__ev=[];window.gtag=function(){var a=[].slice.call(arguments);if(a[
 def ev(p): return p.evaluate('window.__ev')
 CASES={'index-househack':('house_hack',[('hp','520000'),('ir','6.75'),('ro','2100')]),
        'index-refinance':('refinance',[('rb','320000'),('cr','7.25'),('yl','27'),('nr','6.25')]),
-       'index-savedown':('save_down_payment',[('pr','400000')])}
+       'index-savedown':('save_down_payment',[('pr','400000')]),
+       'index-energy':('home_energy_upgrades',[('u1c','9000'),('u1s','700')])}
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     for name,(tool,fields) in CASES.items():

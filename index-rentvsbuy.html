@@ -206,7 +206,7 @@ select.inp,input.inp{box-sizing:border-box;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -239,6 +239,7 @@ select.inp,input.inp{box-sizing:border-box;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -290,6 +291,7 @@ select.inp,input.inp{box-sizing:border-box;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -343,47 +345,47 @@ select.inp,input.inp{box-sizing:border-box;}
     <!-- Renting -->
     <div class="card" style="border-top:3px solid #1d4ed8;">
       <div class="ch"><div class="ci" style="background:#dbeafe;">🏘️</div><span class="ct" style="color:#1d4ed8;">Renting</span></div>
-      <div class="f"><label class="lb">Current Monthly Rent ($)</label><div class="p"><span>$</span><input class="inp" id="rent" type="number" placeholder="2,200"></div></div>
-      <div class="f"><label class="lb">Annual Rent Increase (%)</label><div class="s"><input class="inp" id="ri" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">How much your rent goes up each year. 3% is typical; check your lease history.</p></div>
-      <div class="f"><label class="lb">Monthly Renter's Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="rins" type="number" placeholder="25"></div></div>
-      <div class="f"><label class="lb">Investment Return on Down Payment (%) <span style="font-weight:400;text-transform:none;font-size:10px;">if invested instead</span></label><div class="s"><input class="inp" id="inv" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint">If you rent, you could invest your down payment instead. Long-run stock-market averages are often quoted near 7%, but nothing is guaranteed — try 4% to see a cautious case.</p></div>
+      <div class="f"><label class="lb" for="rent">Current Monthly Rent ($)</label><div class="p"><span>$</span><input class="inp" id="rent" type="number" placeholder="2,200"></div></div>
+      <div class="f"><label class="lb" for="ri">Annual Rent Increase (%)</label><div class="s"><input class="inp" id="ri" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">How much your rent goes up each year. 3% is typical; check your lease history.</p></div>
+      <div class="f"><label class="lb" for="rins">Monthly Renter's Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="rins" type="number" placeholder="25"></div></div>
+      <div class="f"><label class="lb" for="inv">Investment Return on Down Payment (%) <span style="font-weight:400;text-transform:none;font-size:10px;">if invested instead</span></label><div class="s"><input class="inp" id="inv" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint">If you rent, you could invest your down payment instead. Long-run stock-market averages are often quoted near 7%, but nothing is guaranteed — try 4% to see a cautious case.</p></div>
     </div>
 
     <!-- Owning -->
     <div class="card" style="border-top:3px solid #15803d;">
       <div class="ch"><div class="ci" style="background:#dcfce7;">🏠</div><span class="ct" style="color:#15803d;">Owning</span></div>
-      <div class="f"><label class="lb">Home Purchase Price ($)</label><div class="p"><span>$</span><input class="inp" id="hp" type="number" placeholder="450,000"></div></div>
-      <div class="f"><label class="lb">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dpv" type="number" placeholder="90,000"></div></div>
-      <div class="f"><label class="lb">Credit Score <span style="font-weight:400;text-transform:none;font-size:10px;">sets your mortgage-insurance cost</span></label><select class="inp" id="fico"><option value="780">760+ (excellent)</option><option value="750" selected>740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">660–679</option><option value="640">640–659</option><option value="620">620–639</option></select><p class="hint">Only matters if you put down less than 20% (conventional loan). Private mortgage insurance (PMI) is added until you reach 20% equity.</p></div>
-      <div class="f"><label class="lb">Mortgage Interest Rate (%)</label><div class="s"><input class="inp" id="mr" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
-      <div class="f"><label class="lb">Loan Term</label>
+      <div class="f"><label class="lb" for="hp">Home Purchase Price ($)</label><div class="p"><span>$</span><input class="inp" id="hp" type="number" placeholder="450,000"></div></div>
+      <div class="f"><label class="lb" for="dpv">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dpv" type="number" placeholder="90,000"></div></div>
+      <div class="f"><label class="lb" for="fico">Credit Score <span style="font-weight:400;text-transform:none;font-size:10px;">sets your mortgage-insurance cost</span></label><select class="inp" id="fico"><option value="780">760+ (excellent)</option><option value="750" selected>740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">660–679</option><option value="640">640–659</option><option value="620">620–639</option></select><p class="hint">Only matters if you put down less than 20% (conventional loan). Private mortgage insurance (PMI) is added until you reach 20% equity.</p></div>
+      <div class="f"><label class="lb" for="mr">Mortgage Interest Rate (%)</label><div class="s"><input class="inp" id="mr" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
+      <div class="f"><label class="lb" for="mt">Loan Term</label>
         <select class="inp" id="mt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option></select></div>
-      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="ptax" type="number" step="0.01" placeholder="0.55"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
-      <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="hins" type="number" placeholder="2,000"></div></div>
-      <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoav" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lb">Annual Maintenance (% of value)</label><div class="s"><input class="inp" id="mnt" type="number" step="0.1" placeholder="1.0"><span>%</span></div><p class="hint">Repairs and upkeep each year. A common rule of thumb is 1% of the home's value (older homes: 1.5–2%).</p></div>
-      <div class="f"><label class="lb">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Lender, title and other fees you pay when you buy. Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
+      <div class="f"><label class="lb" for="ptax">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="ptax" type="number" step="0.01" placeholder="0.55"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
+      <div class="f"><label class="lb" for="hins">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="hins" type="number" placeholder="2,000"></div></div>
+      <div class="f"><label class="lb" for="hoav">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoav" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lb" for="mnt">Annual Maintenance (% of value)</label><div class="s"><input class="inp" id="mnt" type="number" step="0.1" placeholder="1.0"><span>%</span></div><p class="hint">Repairs and upkeep each year. A common rule of thumb is 1% of the home's value (older homes: 1.5–2%).</p></div>
+      <div class="f"><label class="lb" for="cc">Closing Costs (%)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Lender, title and other fees you pay when you buy. Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
     </div>
 
     <!-- Analysis Parameters -->
     <div class="card">
       <div class="ch"><div class="ci" style="background:#fef3c7;">📊</div><span class="ct">Analysis Parameters</span></div>
-      <div class="f"><label class="lb">Home Appreciation (%/yr)</label><div class="s"><input class="inp" id="app" type="number" step="0.1" placeholder="3.5"><span>%</span></div><p class="hint">How fast you expect the home's value to rise each year. Long-run U.S. averages are roughly 3–4%, but local markets differ and prices can fall.</p></div>
-      <div class="f"><label class="lb">Selling Costs When You Leave (%)</label><div class="s"><input class="inp" id="scp" type="number" step="0.1" placeholder="5.5"><span>%</span></div><p class="hint">Agent commissions plus seller closing costs, as a % of the sale price. 5–6% is typical; use less if you'd sell without an agent.</p></div>
-      <div class="f"><label class="lb">Tax Filing Status</label>
+      <div class="f"><label class="lb" for="app">Home Appreciation (%/yr)</label><div class="s"><input class="inp" id="app" type="number" step="0.1" placeholder="3.5"><span>%</span></div><p class="hint">How fast you expect the home's value to rise each year. Long-run U.S. averages are roughly 3–4%, but local markets differ and prices can fall.</p></div>
+      <div class="f"><label class="lb" for="scp">Selling Costs When You Leave (%)</label><div class="s"><input class="inp" id="scp" type="number" step="0.1" placeholder="5.5"><span>%</span></div><p class="hint">Agent commissions plus seller closing costs, as a % of the sale price. 5–6% is typical; use less if you'd sell without an agent.</p></div>
+      <div class="f"><label class="lb" for="fs">Tax Filing Status</label>
         <select class="inp" id="fs" onchange="fillBrackets()">
           <option value="single">Single</option>
           <option value="mfj" selected>Married filing jointly</option>
           <option value="hoh">Head of household</option>
         </select>
         <p class="hint">Sets your standard deduction. Itemizing only helps if your mortgage interest + property tax beat it.</p></div>
-      <div class="f"><label class="lb">Your Federal Tax Bracket (%)</label>
+      <div class="f"><label class="lb" for="txbkt">Your Federal Tax Bracket (%)</label>
         <select class="inp" id="txbkt"></select>
         <p class="hint" id="bktHint"></p></div>
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;color:#166534;">
         <strong>💡 Tax Benefit of Owning:</strong> Mortgage interest is tax-deductible. Your bracket determines how much the government effectively subsidizes your ownership cost. At 22%, every $1,000 in interest costs you only $780 net.
       </div>
-      <div class="f"><label class="lb">How Long Do You Plan to Stay? (Years)</label><input class="inp" id="hold" type="number" placeholder="10"></div>
+      <div class="f"><label class="lb" for="hold">How Long Do You Plan to Stay? (Years)</label><input class="inp" id="hold" type="number" placeholder="10"></div>
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font-size:12px;color:#64748b;">
         The longer you stay, the more owning tends to win. Break-even is often in the 4–7 year range, but it depends heavily on your local price-to-rent ratio. In high price-to-rent markets (NYC, SF, LA), renting often wins for shorter holds.
       </div>
@@ -481,7 +483,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -492,6 +494,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>
@@ -940,11 +943,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">💾 Save this deal</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealName">Deal Name</label>
       <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealAddress">Address / Location (optional)</label>
       <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">

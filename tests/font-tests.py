@@ -6,7 +6,7 @@ fails=[];checks=[0]
 def ck(n,c,d=''):
     checks[0]+=1
     if not c: fails.append(n+' '+str(d)); print('FAIL',n,str(d)[:200])
-TOOLS=['index-multifamily','index-mixeduse','index-land','index-affordability','index-rentvsbuy','index-mortgage-payoff','index-househack','index-refinance','index-savedown']
+TOOLS=['index-multifamily','index-mixeduse','index-land','index-affordability','index-rentvsbuy','index-mortgage-payoff','index-househack','index-refinance','index-savedown','index-energy']
 SHELL=['first-time-buyer-checklist','glossary']
 READ=['about','privacy','terms','green-impact','case-study-nnn-retail','how-to-analyze-commercial-retail','how-to-underwrite-multifamily','land-development-proforma-guide','how-much-house-can-i-afford','fha-vs-conventional-loan','is-refinancing-worth-it','what-is-house-hacking','methodology']
 ALL=[os.path.basename(f)[:-5] for f in glob.glob(ROOT+'/*.html') if 'backup' not in f]

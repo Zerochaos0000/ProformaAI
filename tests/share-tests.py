@@ -6,7 +6,7 @@ def ck(n,c,d=''):
     checks[0]+=1
     if not c: fails.append(n+' '+str(d)); print('FAIL',n,str(d)[:300])
 STUB="window.__evf=function(){return (window.dataLayer||[]).filter(function(a){return a[0]==='event'}).map(function(a){return [a[1],a[2]]});};"
-PAGES={'index-affordability':'affordability','index-rentvsbuy':'rent_vs_buy','index-mortgage-payoff':'mortgage_payoff','index-househack':'house_hack','index-refinance':'refinance','index-savedown':'save_down_payment'}
+PAGES={'index-affordability':'affordability','index-rentvsbuy':'rent_vs_buy','index-mortgage-payoff':'mortgage_payoff','index-househack':'house_hack','index-refinance':'refinance','index-savedown':'save_down_payment','index-energy':'home_energy_upgrades'}
 def norm(t): return re.sub(r'\s+',' ',t).strip()
 def newpage(b,url):
     pg=b.new_page(viewport={'width':1280,'height':900}); errs=[]

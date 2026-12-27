@@ -199,7 +199,7 @@ select.inp,input.inp{box-sizing:border-box;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -232,6 +232,7 @@ select.inp,input.inp{box-sizing:border-box;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi cur" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -283,6 +284,7 @@ select.inp,input.inp{box-sizing:border-box;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -336,12 +338,12 @@ select.inp,input.inp{box-sizing:border-box;}
     <!-- Loan Details -->
     <div class="card">
       <div class="ch"><div class="ci" style="background:#dbeafe;">🏦</div><span class="ct">Your Mortgage</span></div>
-      <div class="f"><label class="lb">Original Loan Amount ($)</label><div class="p"><span>$</span><input class="inp" id="la" type="number" placeholder="380,000"></div></div>
-      <div class="f"><label class="lb">Current Balance ($) <span style="font-weight:400;text-transform:none;font-size:10px;">on your latest statement</span></label><div class="p"><span>$</span><input class="inp" id="bal" type="number" placeholder="blank = estimate for me"></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">New loan? Leave blank. Already paying? Enter the balance from your statement, or leave blank and we'll estimate it from the months paid.</p></div>
-      <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
-      <div class="f"><label class="lb">Original Loan Term</label>
+      <div class="f"><label class="lb" for="la">Original Loan Amount ($)</label><div class="p"><span>$</span><input class="inp" id="la" type="number" placeholder="380,000"></div></div>
+      <div class="f"><label class="lb" for="bal">Current Balance ($) <span style="font-weight:400;text-transform:none;font-size:10px;">on your latest statement</span></label><div class="p"><span>$</span><input class="inp" id="bal" type="number" placeholder="blank = estimate for me"></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">New loan? Leave blank. Already paying? Enter the balance from your statement, or leave blank and we'll estimate it from the months paid.</p></div>
+      <div class="f"><label class="lb" for="ir">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div></div>
+      <div class="f"><label class="lb" for="lt">Original Loan Term</label>
         <select class="inp" id="lt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
-      <div class="f"><label class="lb">Months Already Paid</label><input class="inp" id="mp" type="number" placeholder="0"><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Payments made so far (0 for a new loan). 5 years = 60.</p></div>
+      <div class="f"><label class="lb" for="mp">Months Already Paid</label><input class="inp" id="mp" type="number" placeholder="0"><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Payments made so far (0 for a new loan). 5 years = 60.</p></div>
       <!-- Live preview -->
       <div id="livePrev" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:10px;margin-top:6px;font-size:12px;color:#64748b;display:none;">
         <div style="display:flex;justify-content:space-between;margin-bottom:3px;"><span>Monthly Payment:</span><span id="lpmt" style="font-weight:600;color:#1e293b;"></span></div>
@@ -356,19 +358,19 @@ select.inp,input.inp{box-sizing:border-box;}
       <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;margin-bottom:14px;">
         <p style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:6px;">🎯 Have a goal? Start here</p>
         <p style="font-size:11px;color:#64748b;margin-bottom:8px;">“I want to be mortgage-free in ___ years from today.” We'll find the extra monthly payment that gets you there.</p>
-        <div style="display:flex;gap:8px;"><input class="inp" id="goalYrs" type="number" step="0.5" min="1" placeholder="e.g. 15" style="flex:1;"><button class="btn-o" type="button" onclick="findGoal()" style="white-space:nowrap;">Find my payment</button></div>
+        <div style="display:flex;gap:8px;"><input class="inp" id="goalYrs" aria-label="Target payoff time in years" type="number" step="0.5" min="1" placeholder="e.g. 15" style="flex:1;"><button class="btn-o" type="button" onclick="findGoal()" style="white-space:nowrap;">Find my payment</button></div>
         <div id="goalOut" style="margin-top:8px;font-size:12px;line-height:1.5;"></div>
       </div>
-      <div class="f"><label class="lb">Extra Monthly Payment ($)</label><div class="p"><span>$</span><input class="inp" id="em" type="number" placeholder="0" oninput="livePrev()"></div></div>
-      <div class="f"><label class="lb">Extra Annual Payment ($) <span style="font-weight:400;text-transform:none;font-size:10px;">e.g. year-end bonus</span></label><div class="p"><span>$</span><input class="inp" id="ea" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lb">One-Time Lump Sum ($)</label><div class="p"><span>$</span><input class="inp" id="ls" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lb">Apply Lump Sum in Month #</label><input class="inp" id="lm" type="number" placeholder="1" value="1"></div>
-      <div class="f" style="margin-top:12px;"><label class="lb">Expected Investment Return (%) <span style="font-weight:400;text-transform:none;font-size:10px;">for the invest-instead comparison</span></label><div class="s"><input class="inp" id="invR" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Stock returns are not guaranteed and are reduced by taxes and fees. Paying down the loan earns a certain return equal to your mortgage rate.</p></div>
+      <div class="f"><label class="lb" for="em">Extra Monthly Payment ($)</label><div class="p"><span>$</span><input class="inp" id="em" type="number" placeholder="0" oninput="livePrev()"></div></div>
+      <div class="f"><label class="lb" for="ea">Extra Annual Payment ($) <span style="font-weight:400;text-transform:none;font-size:10px;">e.g. year-end bonus</span></label><div class="p"><span>$</span><input class="inp" id="ea" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lb" for="ls">One-Time Lump Sum ($)</label><div class="p"><span>$</span><input class="inp" id="ls" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lb" for="lm">Apply Lump Sum in Month #</label><input class="inp" id="lm" type="number" placeholder="1" value="1"></div>
+      <div class="f" style="margin-top:12px;"><label class="lb" for="invR">Expected Investment Return (%) <span style="font-weight:400;text-transform:none;font-size:10px;">for the invest-instead comparison</span></label><div class="s"><input class="inp" id="invR" type="number" step="0.1" placeholder="7.0"><span>%</span></div><p class="hint" style="font-size:11px;color:#94a3b8;margin-top:3px;">Stock returns are not guaranteed and are reduced by taxes and fees. Paying down the loan earns a certain return equal to your mortgage rate.</p></div>
       <!-- Biweekly option -->
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin-top:12px;">
         <p style="font-size:12px;font-weight:700;color:#166534;margin-bottom:6px;">📅 Biweekly Payment Simulation</p>
         <p style="font-size:11px;color:#64748b;margin-bottom:8px;">Biweekly payments = 26 half-payments/yr = 13 full payments/yr (1 extra). Saves ~3–7 years on a 30yr mortgage.</p>
-        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#166534;cursor:pointer;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#166534;cursor:pointer;" for="biweekly">
           <input type="checkbox" id="biweekly" style="accent-color:#15803d;"> Simulate biweekly payments (adds ~1/12 monthly payment extra/mo)
         </label>
       </div>
@@ -440,7 +442,7 @@ select.inp,input.inp{box-sizing:border-box;}
 <!-- AMORTIZATION -->
 <div id="ta" class="tp">
   <div class="card" style="overflow-x:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><p style="font-size:13px;font-weight:600;">Accelerated Amortization Schedule</p><label style="font-size:12px;color:#64748b;cursor:pointer;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="yrView" onchange="toggleYrView()" style="accent-color:#0043ce;"> Yearly summary</label></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><p style="font-size:13px;font-weight:600;">Accelerated Amortization Schedule</p><label style="font-size:12px;color:#64748b;cursor:pointer;display:flex;align-items:center;gap:6px;" for="yrView"><input type="checkbox" id="yrView" onchange="toggleYrView()" style="accent-color:#0043ce;"> Yearly summary</label></div>
     <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:600px;">
       <thead>
         <tr style="background:#f8fafc;">
@@ -488,7 +490,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -499,6 +501,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>
@@ -964,11 +967,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">💾 Save this deal</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealName">Deal Name</label>
       <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealAddress">Address / Location (optional)</label>
       <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">

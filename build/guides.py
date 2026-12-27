@@ -138,7 +138,7 @@ def g_afford():
 
 <h2>A worked example</h2>
 <p>Take a household earning {d(a['inc'])} a year ({d(a['moInc'])} a month), with {d(a['debts'])} a month in other debts, {d(a['dp'])} saved for a down payment, a 740 credit score, a 30-year loan at an example rate of {pc(a['rate'],2)}, property tax of 1.1% of the price and {d(1800)} a year for insurance.</p>
-{ex('What this household could be approved for',[
+{ex('What this household might qualify for (estimates)',[
  ['*Conventional loan, lender limit',d(conv['price']),d(conv['pay']['total'])],
  ['FHA loan, lender limit',d(fha['price']),d(fha['pay']['total'])],
  ['Comfortable price (35% of estimated take-home pay)',d(cm['price']),d(cm['pay']['total'])]],
@@ -277,6 +277,17 @@ def g_hack():
 <li><strong>Loan limits:</strong> FHA limits are higher for multi-unit homes. For 2026 the standard limits are {d(L['fhaMultiFloor']['2'])} for two units, {d(L['fhaMultiFloor']['3'])} for three and {d(L['fhaMultiFloor']['4'])} for four (more in high-cost counties).</li>
 </ul>
 
+<h2 id="estimate-rent">How to estimate the rent</h2>
+<p>The rent you expect is the number the whole calculation leans on, so it is worth a few minutes of checking. No single source is perfect, so use more than one:</p>
+<ul>
+<li><strong>Look at similar units nearby.</strong> Search current listings for places with the same number of bedrooms, a similar condition and the same part of town. Listing sites such as Zillow and Apartments.com are a good start. Those are asking rents, so watch how long a listing stays up. A unit that sits for weeks is probably priced too high.</li>
+<li><strong>Try a rent-estimate tool, but only as a starting point.</strong> Many listing and rent-data sites give an estimate, and some limit how many you can run for free. They can be far off for a specific building, so compare more than one.</li>
+<li><strong>Ask a local property manager.</strong> They know what units like yours actually rent for, and many will give a rough number if you ask.</li>
+<li><strong>Remember what the lender will use.</strong> For two- to four-unit loans, the appraisal includes the appraiser's own market-rent estimate, and the lender relies on that, not on your number. Treat yours as a planning figure.</li>
+<li><strong>Plan with the low end.</strong> If a deal only works at the top of the range, it is risky. Try a lower rent in the calculator and see what happens to your net cost.</li>
+</ul>
+<p>REProforma is not paid by, and does not endorse, any of these sites or tools.</p>
+
 <h2>Two worked examples</h2>
 <p>Both use FHA with 3.5% down, an example rate of 6.75%, a 740 credit score, {d(2400)} a year for insurance, 1.1% property tax, {pc(H['vacancyPct'],0)} vacancy, {pc(H['maintPct'],0)} of the price a year for maintenance, and $150 a month of utilities you pay.</p>
 {ex('What it costs to live there',[
@@ -324,7 +335,7 @@ def g_method():
 
 <h2 id="principles">How the numbers are produced</h2>
 <ul>
-<li><strong>Your inputs stay on your device.</strong> The math runs in your browser. Nothing you type is sent to a server. See the <a href="privacy">privacy page</a>.</li>
+<li><strong>Your inputs are not stored on our servers.</strong> The math runs in your browser and what you type is not uploaded. We do use anonymous analytics to count visits and tool usage, and the <a href="privacy">privacy page</a> lists exactly what is sent.</li>
 <li><strong>One shared engine.</strong> Affordability, Rent vs. Own, House Hack, Refinance and Save for a Down Payment use the same payment, insurance and limit functions (<code>repro-engine.js</code>), with every rate and limit kept in one file (<code>site-assumptions.js</code>).</li>
 <li><strong>Dated assumptions.</strong> Pages that use them show an "Assumptions as of" line. Current stamp: <strong>{A['asOf']}</strong> (tax year 2026, 2026 loan limits).</li>
 <li><strong>Tested.</strong> More than 2,600 automated checks recompute results independently and compare them with what the pages show.</li>
@@ -341,7 +352,7 @@ def g_method():
 <div class="formula">housing payment ≤ income × front-end ratio<br>housing payment + other debts ≤ income × back-end ratio</div>
 <p>Ratios used: conventional {pc(A_DTI('conv','front'),0)} / {pc(A_DTI('conv','back'),0)}, FHA {pc(A_DTI('fha','front'),0)} / {pc(A_DTI('fha','back'),0)}, VA no front-end limit / {pc(A_DTI('va','back'),0)}. A price is also capped by the minimum down payment for the loan type (your down payment ÷ the minimum percent). Several price tiers are shown: a conservative 28/36 price, the standard lender limit, a stretch tier for conventional loans, and a "comfortable" price, where the payment is a chosen share of take-home pay (default 35%, with take-home estimated at {pc(PL['takeHomeShare']*100,0)} of gross unless you enter it). The comfortable price never exceeds the lender limit.</p>
 <p>Cash to close adds the down payment, closing costs ({pc(PL['closingCostPct'],0)} of the price by default), {PL['prepaidInsMonths']} months of prepaid insurance and {PL['prepaidTaxMonths']} months of property-tax deposit, moving and repairs ({d(PL['movingRepairs'])}) and an emergency fund ({PL['emergencyMonths']} months of housing costs).</p>
-<p><strong>Energy efficiency (optional).</strong> Utility savings = monthly bill × expected savings %. Financed upgrades are added to the loan and their extra payment is netted against the savings. The FHA energy-efficient stretch raises both ratio limits by 2 percentage points; the tool reports how much extra price that allows.</p>
+<p><strong>Energy efficiency (optional).</strong> Utility savings = monthly bill × expected savings %. Financed upgrades are added to the loan and their extra payment is netted against the savings. The FHA energy-efficient stretch raises both ratio limits by 2 percentage points; the tool reports how much extra price that allows.</p><p><strong>Home energy upgrades.</strong> For each upgrade: net cost = cost − rebates you enter (no federal credit is assumed; the 25C and 25D credits ended for property placed in service after December 31, 2025). Savings in year <em>t</em> = year-1 savings × (1 + energy price increase)<sup>t−1</sup> × (1 − yearly output decline)<sup>t−1</sup>, and they stop when the upgrade's expected life ends. Payback is the point where running savings equal net cost. Net after N years = savings over those N years − net cost; with a loan it is savings − loan payments − the loan balance still owed. Defaults: price increase 2.0% a year (EIA residential electricity rose about 3.5% a year from 2016 to 2025, so this is cautious); solar output decline 0.5% a year (NREL median). Costs and savings are never filled in for you. Resale value, comfort, repairs and replacement cost are not counted.</p>
 
 <h2 id="insurance">Mortgage insurance, fees and limits</h2>
 <ul>

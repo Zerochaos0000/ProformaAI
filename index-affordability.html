@@ -221,7 +221,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -254,6 +254,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -305,6 +306,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -359,10 +361,10 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
     <!-- Income -->
     <div class="card">
       <div class="sec">💰 Income</div>
-      <div class="f"><label class="lb">Annual Gross Income ($)</label><div class="p"><span>$</span><input class="inp" id="ai" type="number" placeholder="95,000" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Co-Borrower Annual Income ($) <span style="font-weight:400;text-transform:none;">optional</span></label><div class="p"><span>$</span><input class="inp" id="ci2" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Other Monthly Income ($)</label><div class="p"><span>$</span><input class="inp" id="oi" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Loan Program</label>
+      <div class="f"><label class="lb" for="ai">Annual Gross Income ($)</label><div class="p"><span>$</span><input class="inp" id="ai" type="number" placeholder="95,000" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="ci2">Co-Borrower Annual Income ($) <span style="font-weight:400;text-transform:none;">optional</span></label><div class="p"><span>$</span><input class="inp" id="ci2" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="oi">Other Monthly Income ($)</label><div class="p"><span>$</span><input class="inp" id="oi" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="loanPgm">Loan Program</label>
         <select class="inp" id="loanPgm" onchange="onPgmChange()">
           <option value="conv">Conventional (28% front* / 43–50% back*)</option>
           <option value="fha">FHA Loan (31% front* / 43% back*)</option>
@@ -374,7 +376,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
         Conventional: Best for 680+ credit, 20% down. Up to 50% back-end DTI with automated underwriting (DU/LP).
       </div>
       <div class="f" style="margin-top:10px;">
-        <label class="lb">Credit Score</label>
+        <label class="lb" for="fico">Credit Score</label>
         <select class="inp" id="fico">
           <option value="780">760 or higher</option>
           <option value="750" selected>740 – 759</option>
@@ -390,7 +392,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
         <p class="hint">Your score sets the PMI price and which programs you can use. It also changes the rate you are offered — enter the rate from your actual quote below.</p>
       </div>
       <div id="vaUseRow" class="f" style="display:none;margin-top:10px;">
-        <label class="lb">VA Funding Fee — Usage</label>
+        <label class="lb" for="vaFirstUse">VA Funding Fee — Usage</label>
         <select class="inp" id="vaFirstUse">
           <option value="first">First-time use (lower fee)</option>
           <option value="subsequent">Subsequent use (higher fee)</option>
@@ -403,50 +405,50 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
     <!-- Debts -->
     <div class="card">
       <div class="sec">💳 Monthly Debts</div>
-      <div class="f"><label class="lb">Car Payment(s) ($)</label><div class="p"><span>$</span><input class="inp" id="car" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Student Loan ($)</label><div class="p"><span>$</span><input class="inp" id="sl" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Credit Card Min. Payments ($)</label><div class="p"><span>$</span><input class="inp" id="cc" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Child Support / Alimony ($)</label><div class="p"><span>$</span><input class="inp" id="cs" type="number" placeholder="0" oninput="liveDP()"></div></div>
-      <div class="f"><label class="lb">Other Monthly Debts ($)</label><div class="p"><span>$</span><input class="inp" id="od" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="car">Car Payment(s) ($)</label><div class="p"><span>$</span><input class="inp" id="car" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="sl">Student Loan ($)</label><div class="p"><span>$</span><input class="inp" id="sl" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="cc">Credit Card Min. Payments ($)</label><div class="p"><span>$</span><input class="inp" id="cc" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="cs">Child Support / Alimony ($)</label><div class="p"><span>$</span><input class="inp" id="cs" type="number" placeholder="0" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="od">Other Monthly Debts ($)</label><div class="p"><span>$</span><input class="inp" id="od" type="number" placeholder="0" oninput="liveDP()"></div></div>
       <div id="debtTotal" style="background:#f8fafc;border-radius:7px;padding:8px 10px;font-size:12px;color:#64748b;margin-top:6px;"></div>
     </div>
 
     <!-- Loan Details -->
     <div class="card">
       <div class="sec">🏦 Loan Details</div>
-      <div class="f"><label class="lb">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dp" type="number" placeholder="60,000" oninput="liveDP()"></div></div>
+      <div class="f"><label class="lb" for="dp">Down Payment ($)</label><div class="p"><span>$</span><input class="inp" id="dp" type="number" placeholder="60,000" oninput="liveDP()"></div></div>
       <div id="dpHint" style="font-size:11px;color:#94a3b8;margin:-6px 0 8px;line-height:1.4;"></div>
-      <div class="f"><label class="lb">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div><p class="hint">Use the rate on your lender quote. Weekly national averages: <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac</a></p></div>
-      <div class="f"><label class="lb">Loan Term</label>
+      <div class="f"><label class="lb" for="ir">Interest Rate (%)</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75"><span>%</span></div><p class="hint">Use the rate on your lender quote. Weekly national averages: <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac</a></p></div>
+      <div class="f"><label class="lb" for="lt">Loan Term</label>
         <select class="inp" id="lt"><option value="30">30 Years</option><option value="20">20 Years</option><option value="15">15 Years</option><option value="10">10 Years</option></select></div>
-      <div class="f"><label class="lb">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
-      <div class="f"><label class="lb">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="ins" type="number" placeholder="1,800"></div></div>
-      <div class="f"><label class="lb">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoa" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lb" for="tr2">Annual Property Tax Rate (%)</label><div class="s"><input class="inp" id="tr2" type="number" step="0.01" placeholder="1.20"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
+      <div class="f"><label class="lb" for="ins">Annual Home Insurance ($)</label><div class="p"><span>$</span><input class="inp" id="ins" type="number" placeholder="1,800"></div></div>
+      <div class="f"><label class="lb" for="hoa">Monthly HOA ($)</label><div class="p"><span>$</span><input class="inp" id="hoa" type="number" placeholder="0"></div></div>
     </div>
   </div>
 
   <div class="card" style="margin-bottom:6px;">
     <div class="sec">🧾 Comfort &amp; Cash Needed <span style="font-weight:400;text-transform:none;letter-spacing:0;">— optional, but makes the answer far more useful</span></div>
     <div class="g3" style="gap:14px;">
-      <div class="f"><label class="lb">Monthly Take-Home Pay ($)</label><div class="p"><span>$</span><input class="inp" id="thp" type="number" placeholder="Optional"></div><p class="hint">Pay after taxes &amp; payroll deductions, both borrowers combined. Optional: if you leave it empty, we assume 75% of gross pay.</p></div>
-      <div class="f"><label class="lb">Comfortable Housing Share</label>
+      <div class="f"><label class="lb" for="thp">Monthly Take-Home Pay ($)</label><div class="p"><span>$</span><input class="inp" id="thp" type="number" placeholder="Optional"></div><p class="hint">Pay after taxes &amp; payroll deductions, both borrowers combined. Optional: if you leave it empty, we assume 75% of gross pay.</p></div>
+      <div class="f"><label class="lb" for="cmf">Comfortable Housing Share</label>
         <select class="inp" id="cmf"><option value="30">30% of take-home (roomy)</option><option value="35" selected>35% of take-home (balanced)</option><option value="40">40% of take-home (tight)</option></select>
         <p class="hint">What share of take-home pay you're happy to put into the house payment.</p></div>
-      <div class="f"><label class="lb">Cash Savings Available ($)</label><div class="p"><span>$</span><input class="inp" id="sav" type="number" placeholder="optional"></div><p class="hint">Everything you could put toward the purchase, including the down payment.</p></div>
-      <div class="f"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="ccp" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
-      <div class="f"><label class="lb">Moving &amp; First Repairs ($)</label><div class="p"><span>$</span><input class="inp" id="mov" type="number" placeholder="3,000"></div></div>
-      <div class="f"><label class="lb">Emergency Fund (months)</label><div class="s"><input class="inp" id="emm" type="number" step="1" placeholder="3"><span>mo</span></div><p class="hint">Months of housing + debt payments kept in reserve.</p></div>
+      <div class="f"><label class="lb" for="sav">Cash Savings Available ($)</label><div class="p"><span>$</span><input class="inp" id="sav" type="number" placeholder="optional"></div><p class="hint">Everything you could put toward the purchase, including the down payment.</p></div>
+      <div class="f"><label class="lb" for="ccp">Closing Costs (% of price)</label><div class="s"><input class="inp" id="ccp" type="number" step="0.1" placeholder="3.0"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
+      <div class="f"><label class="lb" for="mov">Moving &amp; First Repairs ($)</label><div class="p"><span>$</span><input class="inp" id="mov" type="number" placeholder="3,000"></div></div>
+      <div class="f"><label class="lb" for="emm">Emergency Fund (months)</label><div class="s"><input class="inp" id="emm" type="number" step="1" placeholder="3"><span>mo</span></div><p class="hint">Months of housing + debt payments kept in reserve.</p></div>
     </div>
   </div>
 
   <div class="card" style="margin-bottom:6px;">
     <div class="sec">🌱 Energy Efficiency <span style="font-weight:400;text-transform:none;letter-spacing:0;">— optional: what lower utility bills and an Energy Efficient Mortgage could mean</span></div>
     <div class="g3" style="gap:14px;">
-      <div class="f"><label class="lb">Monthly Utility Bill ($)</label><div class="p"><span>$</span><input class="inp" id="gbill" type="number" placeholder="e.g. 250"></div><p class="hint">Electric, gas and water for a typical home like this. Ask the seller or listing agent for 12 months of bills.</p></div>
-      <div class="f"><label class="lb">Expected Utility Savings (%)</label><div class="s"><input class="inp" id="gpct" type="number" step="1" placeholder="e.g. 10"><span>%</span></div><p class="hint">ENERGY STAR says certified new homes are at least 10% more efficient than code-built homes. Your savings depend on the climate and the house.</p></div>
-      <div class="f"><label class="lb">Energy Upgrades to Finance ($)</label><div class="p"><span>$</span><input class="inp" id="gcost" type="number" placeholder="optional"></div><p class="hint">Insulation, windows, a heat pump and similar upgrades rolled into an FHA or VA Energy Efficient Mortgage.</p></div>
+      <div class="f"><label class="lb" for="gbill">Monthly Utility Bill ($)</label><div class="p"><span>$</span><input class="inp" id="gbill" type="number" placeholder="e.g. 250"></div><p class="hint">Electric, gas and water for a typical home like this. Ask the seller or listing agent for 12 months of bills.</p></div>
+      <div class="f"><label class="lb" for="gpct">Expected Utility Savings (%)</label><div class="s"><input class="inp" id="gpct" type="number" step="1" placeholder="e.g. 10"><span>%</span></div><p class="hint">ENERGY STAR says certified new homes are at least 10% more efficient than code-built homes. Your savings depend on the climate and the house.</p></div>
+      <div class="f"><label class="lb" for="gcost">Energy Upgrades to Finance ($)</label><div class="p"><span>$</span><input class="inp" id="gcost" type="number" placeholder="optional"></div><p class="hint">Insulation, windows, a heat pump and similar upgrades rolled into an FHA or VA Energy Efficient Mortgage.</p></div>
     </div>
-    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#475569;cursor:pointer;margin-top:8px;"><input type="checkbox" id="gstretch" style="margin-top:2px;"> <span>FHA loan on a home that meets FHA's Energy Efficient Homes standards — lenders may stretch the qualifying ratios by 2 points. Ask your lender whether the home qualifies.</span></label>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#475569;cursor:pointer;margin-top:8px;" for="gstretch"><input type="checkbox" id="gstretch" style="margin-top:2px;"> <span>FHA loan on a home that meets FHA's Energy Efficient Homes standards — lenders may stretch the qualifying ratios by 2 points. Ask your lender whether the home qualifies.</span></label>
   </div>
 
   <div style="text-align:center;margin:18px 0 8px;">
@@ -488,7 +490,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
   <div class="card" style="margin-bottom:16px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
       <p style="font-size:13px;font-weight:600;">💵 How much cash do you need in the bank?</p>
-      <select class="inp" id="cashFor" onchange="renderCash()" style="width:auto;min-width:210px;font-size:12px;padding:6px 10px;">
+      <select class="inp" id="cashFor" aria-label="Show the cash needed at which price" onchange="renderCash()" style="width:auto;min-width:210px;font-size:12px;padding:6px 10px;">
         <option value="comfort" selected>At the comfortable price</option>
         <option value="std">At the lender-standard price</option>
         <option value="stretch">At the maximum-stretch price</option>
@@ -499,11 +501,11 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
 
   <div class="g2" style="margin-bottom:16px;">
     <div class="card">
-      <p style="font-size:13px;font-weight:600;margin-bottom:12px;">Monthly Payment Breakdown</p>
+      <p style="font-size:13px;font-weight:600;margin-bottom:2px;">Monthly Payment Breakdown</p><p class="hint" id="payLbl" style="margin-bottom:10px;"></p>
       <div id="payD"></div>
     </div>
     <div class="card">
-      <p style="font-size:13px;font-weight:600;margin-bottom:12px;">Debt-to-Income Analysis</p>
+      <p style="font-size:13px;font-weight:600;margin-bottom:2px;">Debt-to-Income Analysis</p><p class="hint" id="dtiLbl" style="margin-bottom:10px;"></p>
       <div id="dtiD"></div>
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;">
         <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin-bottom:8px;">DTI Reference</p>
@@ -543,7 +545,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
 <!-- BREAKDOWN -->
 <div id="tb" class="tp">
   <div class="g2">
-    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:14px;">Monthly Payment Composition</p><div style="position:relative;height:280px;"><canvas id="cpie"></canvas></div></div>
+    <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:2px;">Monthly Payment Composition</p><p class="hint" id="pieLbl" style="margin-bottom:12px;"></p><div style="position:relative;height:280px;"><canvas id="cpie"></canvas></div></div>
     <div class="card"><p style="font-size:13px;font-weight:600;margin-bottom:14px;">Buying Power at Different Loan Rates</p><div style="position:relative;height:280px;"><canvas id="cbar"></canvas></div></div>
   </div>
   <div class="card" style="margin-top:16px;">
@@ -576,7 +578,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -587,6 +589,7 @@ select.inp,input.inp{box-sizing:border-box;height:33px;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>
@@ -795,7 +798,7 @@ function calc(){
   const ranges=[
     {l:'🟢 Comfortable',p:comfort,d:`Payment ≈ ${money0(PC.total)}/mo · ≤ ${pct(cmfPct*100,0)} of ${thEntered>0?'your':'estimated'} take-home pay`,c:'#15803d',bg:'#f0fdf4'},
     {l:'🟡 Lender standard',p:maxP,d:`Payment ≈ ${money0(P.total)}/mo · ${pgm==='conv'?'28/43':'31/43'}% DTI`.replace('31/43%',pgm==='va'?'41% back-end':'31/43%'),c:'#b45309',bg:'#fefce8'},
-    {l:'🔴 Maximum stretch',p:strT.price,d:`Payment ≈ ${money0(PS.total)}/mo · ${pgm==='conv'?'35/50% DTI · approved but tight':'same cap as standard for this program'}`,c:'#b91c1c',bg:'#fef2f2'},
+    {l:'🔴 Maximum stretch',p:strT.price,d:`Payment ≈ ${money0(PS.total)}/mo · ${pgm==='conv'?'35/50% DTI · estimated high end':'same cap as standard for this program'}`,c:'#b91c1c',bg:'#fef2f2'},
   ];
   $('priceRanges').innerHTML=ranges.map(r=>`<div class="range-bar" style="background:${r.bg};border-color:${r.c}30;">
     <div style="font-size:12px;font-weight:700;color:${r.c};margin-bottom:4px;">${r.l}</div>
@@ -804,7 +807,7 @@ function calc(){
   </div>`).join('');
   const gapP=maxP-comfort, gapM=P.total-PC.total;
   $('comfortNote').innerHTML = gapP>1000
-    ? `<strong>A lender's maximum is not a budget.</strong> You may be approved for about <strong>${money0(gapP)}</strong> more than is comfortable — roughly <strong>${money0(gapM)}/mo</strong> extra. Take-home pay is what actually pays the mortgage${thEntered>0?'':' (we estimated it at '+Math.round(AS.planning.takeHomeShare*100)+'% of your gross income — enter your real take-home above for a better answer)'}.`
+    ? `<strong>A lender's maximum is not a budget.</strong> A lender may allow about <strong>${money0(gapP)}</strong> more than is comfortable — roughly <strong>${money0(gapM)}/mo</strong> extra. Take-home pay is what actually pays the mortgage${thEntered>0?'':' (we estimated it at '+Math.round(AS.planning.takeHomeShare*100)+'% of your gross income — enter your real take-home above for a better answer)'}.`
     : `Your comfortable budget and the lender maximum are about the same, so there is little extra stretch built in.`;
 
   // ── Payment Breakdown ─────────────────────────────────────────────
@@ -843,6 +846,7 @@ function calc(){
       Take-home ${thEntered>0?'':'(estimated) '}: <strong>${fmt(takeHome)}</strong> · Left after housing &amp; debts: <strong style="color:#15803d;">${fmt(Math.max(0,takeHome-moTotal-moDebts))}</strong>
     </div>`;
 
+  { const _t='At the lender-standard price of '+fmt(maxP)+'. The cash box above can show other prices.'; ['payLbl','dtiLbl','pieLbl'].forEach(i=>{ if($(i)) $(i).textContent=_t; }); }
   renderCash();
 
   // ── Charts ─────────────────────────────────────────────────────────
@@ -897,6 +901,7 @@ function renderCash(){
       :`⛔ You are about <strong>${money0(-gap2)}</strong> short of the cash needed at closing. Consider a lower price, a bigger savings runway, or down-payment assistance.`}</div>`;
   }
   $('cashCard').innerHTML=
+    row('Monthly payment at this price',fmt(tier.pay.total),'Loan, taxes, insurance'+(tier.pay.pmi||tier.pay.mip?' and mortgage insurance':''))+
     row('Down payment',fmt(c.downPayment),'Your input')+
     row('Closing costs ('+pct(closingPct,1)+' of price)',fmt(c.closing),'Lender fees, title, appraisal, taxes &amp; recording — see your Loan Estimate')+
     row('Prepaid insurance &amp; tax escrow',fmt(c.prepaidIns+c.prepaidTax),AS.planning.prepaidInsMonths+' months insurance + '+AS.planning.prepaidTaxMonths+' months property tax')+
@@ -1090,11 +1095,11 @@ document.getElementById('saveModal')?.addEventListener('click',function(e){if(e.
     <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">💾 Save this deal</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealName">Deal Name</label>
       <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealAddress">Address / Location (optional)</label>
       <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">

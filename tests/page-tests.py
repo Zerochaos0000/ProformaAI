@@ -1,7 +1,7 @@
 """Browser tests: python3 tests/page-tests.py   (needs playwright + local copies of chart.js / xlsx in /tmp/cdn)"""
 import sys,os; sys.path.insert(0,os.path.dirname(__file__))
 from pw import *
-PAGES=['index','about','privacy','terms','green-impact','case-study-nnn-retail','land-development-checklist','how-to-underwrite-multifamily','how-to-analyze-commercial-retail','land-development-proforma-guide','index-multifamily','index-mixeduse','index-land','index-affordability','index-rentvsbuy','index-mortgage-payoff','index-househack','index-refinance','index-savedown','first-time-buyer-checklist','glossary']
+PAGES=['index','about','privacy','terms','green-impact','case-study-nnn-retail','land-development-checklist','how-to-underwrite-multifamily','how-to-analyze-commercial-retail','land-development-proforma-guide','index-multifamily','index-mixeduse','index-land','index-affordability','index-rentvsbuy','index-mortgage-payoff','index-househack','index-refinance','index-savedown','index-energy','first-time-buyer-checklist','glossary']
 bad=0
 def chk(c,m):
     global bad

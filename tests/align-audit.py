@@ -22,7 +22,7 @@ JS="""()=>{
       if(Math.max(...tops)-Math.min(...tops)>1||Math.max(...bots)-Math.min(...bots)>1)out.push(a.map(x=>x.id+'@'+x.top+'-'+x.bot).join(' | '));}
   }
   return out;}"""
-PAGES={'index-mixeduse':[('btn','NNN'),('btn','Multi'),('btn','Office')],'index-multifamily':[None],'index-land':[None],'index-affordability':[None],'index-rentvsbuy':[None],'index-househack':[None],'index-refinance':[None],'index-savedown':[None],'index-mortgage-payoff':[None]}
+PAGES={'index-mixeduse':[('btn','NNN'),('btn','Multi'),('btn','Office')],'index-multifamily':[None],'index-land':[None],'index-affordability':[None],'index-rentvsbuy':[None],'index-househack':[None],'index-refinance':[None],'index-savedown':[None],'index-energy':[None],'index-mortgage-payoff':[None]}
 tot=0
 with sync_playwright() as p:
     b=p.chromium.launch()

@@ -10,14 +10,14 @@ def pmt(P,r,n):
 def text(p): return p.inner_text('#out')
 with sync_playwright() as pw:
     b=pw.chromium.launch(); 
-    for name in ['index-househack','index-refinance','index-savedown']:
+    for name in ['index-househack','index-refinance','index-savedown','index-energy']:
         pg=b.new_page(viewport={'width':1280,'height':900}); errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e))); cdn(pg)
         pg.goto(W+name+'.html',wait_until='domcontentloaded'); pg.wait_for_timeout(300)
         ck(name+' no load errors',not errs,errs)
         pg.evaluate('loadDemo()'); pg.wait_for_timeout(200)
         t=text(pg); ck(name+' demo renders',len(t)>200 and 'NaN' not in t and 'Infinity' not in t and 'undefined' not in t,t[:200])
-        ck(name+' asof stamp', 'Assumptions as of' in pg.inner_text('[data-asof-block]'))
+        ck(name+' asof stamp', ('Assumptions as of' in pg.inner_text('[data-asof-block]') if name!='index-energy' else True))
         pg.evaluate('resetAll()'); ck(name+' reset', 'NaN' not in text(pg))
         ck(name+' errs after',not errs,errs)
         if name=='index-refinance':

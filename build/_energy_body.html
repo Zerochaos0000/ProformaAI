@@ -1,0 +1,126 @@
+<div style="background:linear-gradient(to right,#f0fdf4,white);border-bottom:1px solid #e2e8f0;padding:24px 0;">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+    <div>
+      <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;display:inline-block;margin-bottom:6px;">Free · No Sign-Up</span>
+      <span aria-hidden="true" style="font-size:24px;">🌱</span>
+      <h1 style="font-size:24px;font-weight:700;color:#0043ce;">Home Energy Upgrades</h1>
+      <p style="font-size:13px;color:#64748b;margin-top:3px;max-width:660px;">Does solar, a heat pump, insulation or new windows pay for itself? Enter the cost from your quote and the savings you expect. See the payback, the total over the years you'll own, and what it costs each month if you finance it.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+      <button class="btn-o" onclick="loadDemo()">📋 Try an example</button>
+      <button class="btn-o" onclick="resetAll()">↺ Reset</button>
+      <button id="shareBtn" type="button" onclick="REPRO_SHARE.copy()" title="Copy a link that re-opens this page with your numbers filled in. The numbers are stored in the link itself, not on a server." style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;">🔗 Copy link</button>
+      <button style="background:#1e293b;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="window.print()">🖨 Print/PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding:22px 16px 40px;">
+  <div class="calc-grid">
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="ch"><div class="ci" style="background:#dcfce7;">🌱</div><span class="ct">Your Upgrades</span></div>
+        <p class="hint" style="margin:-4px 0 12px;font-size:12px;">Fill in one upgrade, or up to four to compare. Get real numbers from contractor quotes or a home energy audit. This tool does not guess prices. If you would replace an old system anyway, enter only the <strong>extra</strong> cost of the efficient version.</p>
+        <div style="">
+        <div class="f"><label class="lb" for="u1t">Upgrade 1: Type</label><select class="inp" id="u1t" onchange="presetChange(1);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u1c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u1c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u1i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u1i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u1s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u1s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u1l">Expected Life (years)</label><div class="s"><input class="inp" id="u1l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u1d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u1d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:12px;margin-top:6px;">
+        <div class="f"><label class="lb" for="u2t">Upgrade 2: Type</label><select class="inp" id="u2t" onchange="presetChange(2);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u2c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u2c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u2i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u2i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u2s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u2s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u2l">Expected Life (years)</label><div class="s"><input class="inp" id="u2l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u2d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u2d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <details id="more" style="border-top:1px solid #f1f5f9;margin-top:10px;padding-top:10px;"><summary style="font-size:13px;font-weight:600;color:#0043ce;cursor:pointer;margin-bottom:10px;">Add more upgrades</summary>
+        <div style="">
+        <div class="f"><label class="lb" for="u3t">Upgrade 3: Type</label><select class="inp" id="u3t" onchange="presetChange(3);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u3c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u3c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u3i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u3i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u3s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u3s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u3l">Expected Life (years)</label><div class="s"><input class="inp" id="u3l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u3d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u3d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:12px;margin-top:6px;">
+        <div class="f"><label class="lb" for="u4t">Upgrade 4: Type</label><select class="inp" id="u4t" onchange="presetChange(4);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u4c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u4c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u4i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u4i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u4s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u4s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u4l">Expected Life (years)</label><div class="s"><input class="inp" id="u4l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u4d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u4d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="ch"><div class="ci" style="background:#dbeafe;">⚙️</div><span class="ct">Your Plan</span></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="yrs">Years You'll Own the Home</label><div class="s"><input class="inp" id="yrs" type="number" step="1" min="1" placeholder="10" oninput="upd()"><span>yrs</span></div><p class="hint">Savings after you sell don't count for you, unless the buyer pays more for the upgrade. That's not counted here.</p></div>
+          <div class="f"><label class="lb" for="pg">Energy Price Increase (% / yr)</label><div class="s"><input class="inp" id="pg" type="number" step="0.1" placeholder="2.0" oninput="upd()"><span>%</span></div><p class="hint">US residential electricity went from 12.6¢ (2016) to 17.2¢ per kWh (2025), about 3.5% a year (EIA data, our math). We start lower on purpose. Enter 0 for flat prices.</p></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="fin">How You'll Pay</label><select class="inp" id="fin" onchange="upd()"><option value="cash">Cash</option><option value="loan">Loan</option></select></div>
+          <div class="f"><span class="lb" style="visibility:hidden" aria-hidden="true">.</span><div style="font-size:11px;color:#94a3b8;line-height:1.45;padding-top:4px;">With a loan, the results show your monthly payment next to your monthly savings.</div></div>
+        </div>
+        <div class="g2" id="loanRow" style="display:none;">
+          <div class="f"><label class="lb" for="lr">Loan Rate (% APR)</label><div class="s"><input class="inp" id="lr" type="number" step="0.1" placeholder="from your quote" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb" for="lt">Loan Term (years)</label><div class="s"><input class="inp" id="lt" type="number" step="1" placeholder="10" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ci" style="background:#fef9c3;">📏</div><span class="ct">What Do Published Averages Say?</span></div>
+        <p class="hint" style="margin:-4px 0 12px;font-size:12px;">Not sure what savings to enter? These are averages from ENERGY STAR. Your home, climate and utility rates will differ, so treat them as a rough starting point and prefer a quote or an energy audit.</p>
+        <div class="g2">
+          <div class="f"><label class="lb" for="refHC">Yearly Heating + Cooling Cost ($)</label><div class="p"><span>$</span><input class="inp" id="refHC" type="number" placeholder="optional" oninput="ref()"></div></div>
+          <div class="f"><label class="lb" for="refAll">Yearly Total Energy Bill ($)</label><div class="p"><span>$</span><input class="inp" id="refAll" type="number" placeholder="optional" oninput="ref()"></div></div>
+        </div>
+        <div id="refOut" style="font-size:12px;color:#475569;line-height:1.6;"></div>
+        <ul style="font-size:12px;color:#475569;line-height:1.7;padding-left:18px;margin-top:8px;">
+          <li><strong>Air sealing + insulation:</strong> <a href="https://www.energystar.gov/saveathome/seal_insulate/methodology" target="_blank" rel="noopener" style="color:#0043ce;">ENERGY STAR</a> estimates an average 15% off heating and cooling costs (11% off the whole bill), from 7% to 20% by climate zone. It models a typical 1970s–80s home. Newer or already-insulated homes save less.</li>
+          <li><strong>Windows:</strong> <a href="https://www.energystar.gov/windows" target="_blank" rel="noopener" style="color:#0043ce;">ENERGY STAR</a> says certified windows can lower household energy bills by about 12% on average when replacing poor-performing ones. Its climate-zone table shows 11–12% for single-pane and 6–8% for double-pane clear glass (<a href="https://cmadmin.energystar.gov/sites/default/files/asset/document/WindowsClimateSavings_October2023.pdf" target="_blank" rel="noopener" style="color:#0043ce;">table</a>).</li>
+          <li><strong>Heat pumps:</strong> <a href="https://www.energy.gov/energysaver/heat-pump-systems" target="_blank" rel="noopener" style="color:#0043ce;">DOE</a> says a heat pump can cut electricity used for heating by up to 75% compared with electric resistance heating such as furnaces and baseboard heaters. Savings against gas or oil depend on local fuel prices, so use a quote.</li>
+          <li><strong>Solar:</strong> output depends on your roof, shade and sun. Ask installers for a production estimate, then multiply by your electric rate. Panel output slowly declines (NREL's median is about <a href="https://www.osti.gov/biblio/1045052" target="_blank" rel="noopener" style="color:#0043ce;">0.5% a year</a>), which the tool counts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card res-card"><div id="out"><p style="font-size:13px;color:#64748b;line-height:1.6;">Enter at least one upgrade's cost and the yearly savings you expect, then see how long it takes to pay back and what you come out ahead over the years you'll own the home.</p><p class="hint" style="margin-top:10px;">Not sure where to start? Tap <strong>Try an example</strong>. Those numbers are made up to show how the tool works. They are not quotes or typical prices.</p></div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <p style="font-size:13px;font-weight:600;margin-bottom:8px;">Good to know</p>
+    <ul style="font-size:13px;color:#475569;line-height:1.8;padding-left:18px;">
+      <li><strong>No federal tax credit is counted.</strong> The federal energy-efficiency and residential clean energy credits ended for projects placed in service after December 31, 2025 (<a href="https://www.irs.gov/instructions/i5695" target="_blank" rel="noopener" style="color:#0043ce;">IRS</a>). State, utility and local rebates still exist in many places. Enter them under "Rebates" only once you've confirmed you qualify.</li>
+      <li><strong>Savings are estimates.</strong> Weather, how you use energy, and your utility rates change them. Get at least three quotes and ask each contractor to show how they got the savings number.</li>
+      <li><strong>Not counted:</strong> comfort, resale value, maintenance, repairs, financing fees, and what a replacement costs when an upgrade wears out. Some of these help you and some cost you.</li>
+      <li><strong>Price changes:</strong> the tool applies one yearly increase to all savings. Gas, oil and electricity prices don't move together, so try a few values.</li>
+      <li>Thinking about a loan for this? Some programs let you finance efficiency upgrades inside a mortgage. See the energy-efficient mortgage section in the <a href="index-affordability" style="color:#0043ce;">Affordability tool</a>.</li>
+    </ul>
+    <p style="font-size:11px;color:#94a3b8;line-height:1.6;margin:12px 0 4px;">Energy assumptions last reviewed <strong>December 2026</strong>. Estimates only. Prices, incentives and rules change, so confirm with your contractor, utility and a tax professional.</p>
+    <p style="font-size:11px;color:#94a3b8;line-height:1.6;margin:4px 0;">Energy sources: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3" target="_blank" rel="noopener">EIA residential electricity prices</a> · <a href="https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php" target="_blank" rel="noopener">EIA Short-Term Energy Outlook</a> · <a href="https://www.osti.gov/biblio/1045052" target="_blank" rel="noopener">NREL solar degradation review</a> · <a href="https://www.energystar.gov/saveathome/seal_insulate/methodology" target="_blank" rel="noopener">ENERGY STAR</a> · <a href="https://www.energy.gov/energysaver/heat-pump-systems" target="_blank" rel="noopener">DOE Energy Saver</a>.</p>
+    <div class="next-links no-print"><a href="index-affordability">What can I afford? →</a><a href="index-househack">House hack calculator →</a><a href="green-impact">Green &amp; Community Impact →</a></div>
+  </div>
+</div>
+

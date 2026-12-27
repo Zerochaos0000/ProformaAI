@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Home Energy Upgrades Calculator — Solar, Heat Pump, Insulation Payback | REProforma</title>
+<meta name="description" content="Free home energy upgrade calculator. Enter the cost and expected savings for solar, a heat pump, insulation or windows to see payback, savings over the years you own, and monthly cash flow if you finance it. No federal tax credit assumed.">
+<link rel="canonical" href="https://reproforma.com/index-energy">
+<meta property="og:title" content="Home Energy Upgrades Calculator — Solar, Heat Pump, Insulation Payback | REProforma">
+<meta property="og:description" content="Free home energy upgrade calculator. Enter the cost and expected savings for solar, a heat pump, insulation or windows to see payback, savings over the years you own, and monthly cash flow if you finance it. No federal tax credit assumed.">
+<meta property="og:url" content="https://reproforma.com/index-energy">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://reproforma.com/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Home Energy Upgrades",
+  "url": "https://reproforma.com/index-energy",
+  "description": "Free home energy upgrade calculator. Enter the cost and expected savings for solar, a heat pump, insulation or windows to see payback, savings over the years you own, and monthly cash flow if you finance it. No federal tax credit assumed.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Geist',sans-serif;background:#f8fafc;color:#1e293b;}
+a{text-decoration:none;color:inherit;}
+.nav-dd{display:none;position:absolute;left:0;top:100%;background:white;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid #f1f5f9;z-index:50;min-width:220px;padding:6px 0;}
+.nav-dd.open{display:block;}.nav-wrap{position:relative;}
+.nav-btn{font-size:13px;background:none;border:none;cursor:pointer;padding:20px 0;color:#525252;font-family:'Geist',sans-serif;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 16px;font-size:13px;color:#374151;text-decoration:none;border-left:2px solid transparent;}
+.nav-item:hover,.nav-item.cur{background:#eff6ff;color:#0043ce;border-left-color:#0043ce;}
+.nav-lbl{padding:6px 16px 3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#9ca3af;}
+.nav-div{height:1px;background:#f1f5f9;margin:4px 16px;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr;}}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr;}}
+.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:20px;}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f1f5f9;}
+.ci{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.ct{font-size:14px;font-weight:600;}
+.f{margin-bottom:10px;}
+.lb{display:block;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
+.inp{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;font-family:'Geist',sans-serif;color:#1e293b;background:white;outline:none;}
+.inp:focus{border-color:#0043ce;box-shadow:0 0 0 3px rgba(0,67,206,.08);}
+.p{position:relative;}.p span{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.p .inp{padding-left:18px;}
+.s{position:relative;}.s span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:12px;color:#94a3b8;pointer-events:none;}.s .inp{padding-right:22px;}
+.tab-bar{display:flex;border-bottom:1px solid #e2e8f0;background:white;overflow-x:auto;}
+.tb{padding:12px 18px;font-size:13px;font-weight:500;color:#64748b;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;white-space:nowrap;font-family:'Geist',sans-serif;}
+.tb.on{color:#0043ce;border-bottom-color:#0043ce;font-weight:600;}
+.tp{display:none;}.tp.on{display:block;}
+.btn-b{background:#0043ce;color:white;border:none;border-radius:8px;padding:11px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;}
+.btn-o{background:white;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;font-family:'Geist',sans-serif;}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid #f8fafc;font-size:13px;}
+.sr:last-child{border-bottom:none;}
+.sr:hover{background:#fafbff;}
+@media print{
+  header,.no-print,button{display:none!important;}
+  body{font-size:11pt;background:white!important;}
+  .tp{display:none!important;}
+  #tr,#ts{display:block!important;}
+  .tab-bar{display:none!important;}
+  .card{border:1px solid #ccc!important;break-inside:avoid;}
+  .g2,.g3{display:block!important;}
+  .g2>*,.g3>*{margin-bottom:12px;}
+}
+/* even input rows: when a label wraps to two lines, keep the paired boxes bottom-aligned */
+.f{display:flex;flex-direction:column;justify-content:flex-end;}
+select.inp,input.inp{box-sizing:border-box;}
+</style>
+<style>
+@media(max-width:768px){
+  .ft-grid{grid-template-columns:1fr 1fr!important;}
+}
+@media(max-width:480px){
+  .ft-grid{grid-template-columns:1fr!important;}
+}
+</style>
+<style id="repro-nav-footer">
+/* ── REProforma Nav + Footer (shared design system, light) ── */
+:root{
+  --repro-blue:#2563eb;--repro-blue-l:#3b82f6;--repro-blue-bg:#e9f0ff;
+  --repro-border:#e2e6ee;--repro-ink:#0a0c12;--repro-ink2:#1a1e29;--repro-muted:#677085;--repro-off:#f0f2f7;
+  --repro-dark:#0f172a;--repro-dark2:#111827;--repro-green:#16a34a;
+  --repro-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --repro-shadow-lg:0 14px 36px rgba(16,24,40,.12);
+  --repro-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --repro-sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+/* NAV */
+.repro-nav{position:sticky;top:0;z-index:9999;height:64px;background:rgba(246,247,250,.86);
+  backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--repro-border);}
+.repro-nav-inner{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:100%;gap:16px;}
+.repro-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;text-decoration:none;}
+.repro-wm{font-family:var(--repro-sans);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1;}
+.repro-wm .r{color:var(--repro-blue);}.repro-wm .p{color:var(--repro-blue);font-weight:400;}
+.repro-nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.repro-nl{font-size:14px;font-weight:500;color:#464e60;padding:7px 13px;border-radius:10px;cursor:pointer;border:none;background:none;
+  font-family:var(--repro-sans);display:inline-flex;align-items:center;gap:4px;transition:color .15s,background .15s;white-space:nowrap;text-decoration:none;}
+.repro-nl:hover{color:var(--repro-ink);background:#e8ebf2;}
+.repro-nl.on{color:var(--repro-ink);background:#e8ebf2;font-weight:600;}
+.repro-cta{background:#2563eb;color:#fff;font-family:var(--repro-sans);font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;border:none;cursor:pointer;
+  flex-shrink:0;transition:background .15s;white-space:nowrap;text-decoration:none;display:inline-block;margin-left:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 4px 12px rgba(37,99,235,.28);}
+.repro-cta:hover{background:#1d4ed8;}
+/* DROPDOWN */
+.repro-ddr{position:relative;display:inline-block;}
+.repro-ddp{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--repro-border);border-radius:14px;
+  box-shadow:var(--repro-shadow-lg);padding:8px;min-width:216px;z-index:10000;}
+.repro-ddp.right{left:auto;right:0;}
+.repro-ddp.open{display:block;}
+.repro-dds{font-family:var(--repro-mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-ink2);padding:6px 10px 3px;}
+.repro-ddi{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--repro-ink2);transition:background .1s,color .1s;text-decoration:none;}
+.repro-ddi:hover{background:var(--repro-blue-bg);color:var(--repro-blue);}
+.repro-ddi.cur{background:var(--repro-blue-bg);color:var(--repro-blue);font-weight:600;}
+.repro-sep{height:1px;background:var(--repro-border);margin:4px 0;}
+.repro-mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--repro-ink);padding:4px;}
+/* FOOTER */
+.repro-footer{background:#06090f;border-top:1px solid rgba(255,255,255,.07);padding:56px 0 32px;}
+.repro-ft-inner{max-width:1100px;margin:0 auto;padding:0 16px;}
+.repro-ft-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+.repro-ft-brand p{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;max-width:230px;margin-top:12px;}
+.repro-ft-note{font-size:12px;color:rgba(255,255,255,.34);margin-top:8px;line-height:1.5;}
+.repro-ft-brand p.repro-ft-note{font-size:12px;margin-top:8px;line-height:1.5;color:rgba(255,255,255,.34);}
+.repro-ft-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;}
+.repro-ft-links{display:flex;flex-direction:column;gap:8px;}
+.repro-ft-links a{font-size:13px;color:rgba(255,255,255,.58);transition:color .15s;text-decoration:none;}
+.repro-ft-links a:hover{color:#fff;}
+.repro-ft-bot{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.42);}
+.repro-ft-bot a{color:rgba(255,255,255,.5);text-decoration:none;}.repro-ft-bot a:hover{color:#fff;}
+.repro-email-row{display:flex;margin-top:14px;}
+.repro-ei{flex:1;padding:8px 10px;border-radius:8px 0 0 8px;border:1px solid rgba(255,255,255,.14);border-right:none;background:rgba(255,255,255,.05);font-size:13px;color:#fff;outline:none;min-width:0;font-family:var(--repro-sans);}
+.repro-ei::placeholder{color:rgba(255,255,255,.4);}
+.repro-eb{background:#2563eb;color:#fff;border:none;padding:8px 14px;border-radius:0 8px 8px 0;font-size:13px;font-weight:600;cursor:pointer;}
+.repro-eb:hover{background:#1d4ed8;}
+/* OTHER TOOLS SECTION */
+.repro-other-tools{max-width:1100px;margin:0 auto;padding:40px 16px 0;border-top:1px solid var(--repro-border);margin-top:40px;}
+.repro-other-lbl{font-family:var(--repro-mono);font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--repro-muted);margin-bottom:14px;}
+.repro-other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.repro-tool-link{background:var(--repro-off);border:1px solid var(--repro-border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--repro-ink2);font-weight:500;text-decoration:none;transition:box-shadow .15s,border-color .15s;}
+.repro-tool-link:hover{box-shadow:0 4px 16px rgba(16,24,40,.08);border-color:#c3d5fb;color:var(--repro-blue);}
+/* MOBILE NAV */
+.repro-mob-menu{display:none;background:#fff;border-top:1px solid var(--repro-border);padding:14px 18px 18px;box-shadow:0 4px 12px rgba(16,24,40,.08);}
+.repro-mob-home{display:block;padding:8px 0;font-size:14px;font-weight:700;color:var(--repro-blue);border-bottom:1px solid var(--repro-border);margin-bottom:10px;text-decoration:none;}
+.repro-mob-section{font-family:var(--repro-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--repro-muted);padding:10px 0 4px;}
+.repro-mob-item{display:block;padding:7px 0;font-size:13px;color:var(--repro-ink2);text-decoration:none;}
+.repro-mob-cta{display:block;margin-top:12px;padding:11px;text-align:center;font-size:13px;font-weight:700;color:#fff;background:#2563eb;border-radius:10px;text-decoration:none;}
+@media(max-width:640px){.repro-nav-links,.repro-cta{display:none;}.repro-mob-btn{display:flex;}.repro-ft-grid{grid-template-columns:1fr;}.repro-other-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.repro-ft-grid{grid-template-columns:1fr 1fr;}.repro-ft-brand{grid-column:1/-1;}}
+</style>
+
+<!-- Google Analytics GA4 — replace G-LH8SQ9TVZ8 with your Measurement ID -->
+<!-- Get your ID from analytics.google.com → Admin → Data Streams → Web Stream -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LH8SQ9TVZ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LH8SQ9TVZ8', {
+    page_title: document.title,
+    page_location: window.location.href.split('#')[0]
+  });
+</script>
+
+<style>
+/* shared styles for the newer calculators and content pages */
+.g2,.g3{align-items:start!important;}
+.f{justify-content:flex-start!important;}
+/* label / input / hint rows line up across each pair, even when a label or hint wraps */
+@supports (grid-template-rows:subgrid){
+ .g2{row-gap:0!important;}
+ .g2>.f{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);justify-content:stretch!important;row-gap:0;align-content:start;margin-bottom:12px;}
+ .g2>.f>.hint{margin-top:3px;}
+ .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .g2>.f>*{width:100%!important;min-width:0;box-sizing:border-box;}
+ .g2>.f>select,.g2>.f>.inp{width:100%!important;}
+}
+.inp{height:38px;box-sizing:border-box;}
+select.inp{height:38px;}
+.calc-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start;}
+.res-card{position:sticky;top:78px;}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr;}.res-card{position:static;}}
+.hint{font-size:11px;color:#94a3b8;margin-top:3px;line-height:1.45;}
+.big-n{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+.flag{border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:8px;}
+.flag.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;}
+.flag.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.flag.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;}
+.flag.info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{text-align:left;padding:7px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#475569;border-bottom:2px solid #e2e8f0;}
+.tbl th.r,.tbl td.r{text-align:right;}
+.tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;}
+.chip{display:inline-block;border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;color:#475569;cursor:pointer;margin:0 4px 0 0;font-family:inherit;}
+.chip:hover{border-color:#0043ce;color:#0043ce;}
+.sec-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin:14px 0 6px;}
+.next-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.next-links a{font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;}
+.next-links a:hover{background:#dbeafe;}
+@media print{
+  .calc-grid{display:block!important;}
+  .res-card{position:static!important;}
+  .repro-nav,.repro-footer,.repro-other-tools,.no-print{display:none!important;}
+  .card{break-inside:avoid;margin-bottom:12px;}
+}
+
+/* two-column dropdown (Tools / Learn) */
+.ddcols,.repro-ddcols{display:grid;grid-template-columns:repeat(2,max-content);column-gap:30px;padding:8px 10px 6px;}
+.ddc,.repro-ddc{min-width:190px;}
+.ddp .dds,.repro-ddp .repro-dds{font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--blue);padding:6px 10px 7px;margin:0 0 5px;border-bottom:1.5px solid var(--blue-bdr,#c3d5fb);}
+.repro-ddp .repro-dds{color:var(--repro-blue);border-bottom-color:var(--repro-border);}
+
+/* three-column menu: equal-height columns, panel right-aligned under its button */
+.ddcols,.repro-ddcols{grid-template-columns:repeat(3,max-content)!important;column-gap:26px!important;}
+.ddc,.repro-ddc{min-width:0!important;}
+
+/* narrow desktop widths: menu spans the screen instead of clipping */
+@media(max-width:1000px){
+  #ddTm,#rddTm,#ddLm,#rddLm{position:fixed!important;left:8px!important;right:8px!important;top:64px!important;width:auto!important;min-width:0!important;transform:none!important;}
+  .ddcols,.repro-ddcols{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:14px!important;}
+}
+@media(max-width:760px){
+  .ddcols,.repro-ddcols{grid-template-columns:minmax(0,1fr)!important;}
+}
+</style>
+
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+</head>
+<body>
+
+<nav class="repro-nav">
+  <div class="repro-nav-inner">
+    <a href="/" class="repro-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+      <span class="repro-wm"><span class="r">RE</span><span class="p">Proforma</span></span>
+    </a>
+    <div class="repro-nav-links" id="repro-nav-links">
+      <a href="/" class="repro-nl">Home</a>
+      <div class="repro-ddr" id="rddT">
+        <button class="repro-nl on" id="rddTb">Tools <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="repro-ddp" id="rddTm">
+          <div class="repro-ddcols">
+            <div class="repro-ddc">
+              <div class="repro-dds">Investment Analysis</div>
+              <a class="repro-ddi" href="index-multifamily">Multifamily Acquisition</a>
+              <a class="repro-ddi" href="index-mixeduse">Commercial &amp; NNN Retail</a>
+              <a class="repro-ddi" href="index-land">Land Development</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Buying a Home</div>
+              <a class="repro-ddi" href="index-savedown">Down Payment Savings</a>
+              <a class="repro-ddi" href="index-affordability">Home Affordability</a>
+              <a class="repro-ddi" href="index-rentvsbuy">Rent vs. Own</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Owning a Home</div>
+              <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
+              <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
+              <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi cur" href="index-energy">Home Energy Upgrades</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="repro-ddr" id="rddL">
+        <button class="repro-nl" id="rddLb">Learn <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button>
+        <div class="repro-ddp right" id="rddLm" style="min-width:240px;">
+          <div class="repro-ddcols">
+            <div class="repro-ddc">
+              <div class="repro-dds">Home Buyer Guides</div>
+              <a class="repro-ddi" href="how-much-house-can-i-afford">How Much House Can I Afford?</a>
+              <a class="repro-ddi" href="fha-vs-conventional-loan">FHA vs. Conventional Loan</a>
+              <a class="repro-ddi" href="is-refinancing-worth-it">Is Refinancing Worth It?</a>
+              <a class="repro-ddi" href="what-is-house-hacking">What Is House Hacking?</a>
+              <a class="repro-ddi" href="first-time-buyer-checklist">First-Time Buyer Checklist</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Investor Guides</div>
+              <a class="repro-ddi" href="how-to-underwrite-multifamily">Multifamily Underwriting Guide</a>
+              <a class="repro-ddi" href="how-to-analyze-commercial-retail">Commercial Analysis Guide</a>
+              <a class="repro-ddi" href="land-development-proforma-guide">Land Development Guide</a>
+              <a class="repro-ddi" href="land-development-checklist">Land Development Checklist</a>
+            </div>
+            <div class="repro-ddc">
+              <div class="repro-dds">Reference</div>
+              <a class="repro-ddi" href="glossary">Real Estate Glossary</a>
+              <a class="repro-ddi" href="methodology">Methodology</a>
+              <a class="repro-ddi" href="case-study-nnn-retail">Case Study: NNN Retail</a>
+              <a class="repro-ddi" href="green-impact">Green &amp; Community Impact</a>
+              <a class="repro-ddi" href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE Cap Rates H1 2026 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="about" class="repro-nl">About</a>
+    </div>
+    <a href="about" class="repro-cta">Let's talk</a>
+    <button class="repro-mob-btn" id="repro-mob-btn" aria-label="Menu"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <div class="repro-mob-menu" id="repro-mob-menu">
+    <a href="/" class="repro-mob-home">Home</a>
+    <div class="repro-mob-section">Tools</div>
+    <a href="index-multifamily" class="repro-mob-item">Multifamily</a>
+    <a href="index-mixeduse" class="repro-mob-item">Commercial/NNN</a>
+    <a href="index-land" class="repro-mob-item">Land Development</a>
+    <a href="index-savedown" class="repro-mob-item">Down Payment Savings</a>
+    <a href="index-affordability" class="repro-mob-item">Affordability</a>
+    <a href="index-rentvsbuy" class="repro-mob-item">Rent vs. Own</a>
+    <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
+    <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
+    <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
+    <div class="repro-mob-section">Learn</div>
+    <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
+    <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
+    <a href="is-refinancing-worth-it" class="repro-mob-item">Is Refinancing Worth It?</a>
+    <a href="what-is-house-hacking" class="repro-mob-item">What Is House Hacking?</a>
+    <a href="how-to-underwrite-multifamily" class="repro-mob-item">Multifamily Underwriting Guide</a>
+    <a href="how-to-analyze-commercial-retail" class="repro-mob-item">Commercial Analysis Guide</a>
+    <a href="land-development-proforma-guide" class="repro-mob-item">Land Development Guide</a>
+    <a href="land-development-checklist" class="repro-mob-item">Land Dev Checklist</a>
+    <a href="first-time-buyer-checklist" class="repro-mob-item">Home Buyer Checklist</a>
+    <a href="glossary" class="repro-mob-item">Glossary</a>
+    <a href="methodology" class="repro-mob-item">Methodology</a>
+    <a href="case-study-nnn-retail" class="repro-mob-item">Case Study: NNN Retail</a>
+    <a href="green-impact" class="repro-mob-item">Green &amp; Community Impact</a>
+    <a href="about" class="repro-mob-item">About</a>
+    <a href="about" class="repro-mob-cta">Let's talk</a>
+  </div>
+</nav>
+
+<div style="background:linear-gradient(to right,#f0fdf4,white);border-bottom:1px solid #e2e8f0;padding:24px 0;">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+    <div>
+      <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;display:inline-block;margin-bottom:6px;">Free · No Sign-Up</span>
+      <span aria-hidden="true" style="font-size:24px;">🌱</span>
+      <h1 style="font-size:24px;font-weight:700;color:#0043ce;">Home Energy Upgrades</h1>
+      <p style="font-size:13px;color:#64748b;margin-top:3px;max-width:660px;">Does solar, a heat pump, insulation or new windows pay for itself? Enter the cost from your quote and the savings you expect. See the payback, the total over the years you'll own, and what it costs each month if you finance it.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+      <button class="btn-o" onclick="loadDemo()">📋 Try an example</button>
+      <button class="btn-o" onclick="resetAll()">↺ Reset</button>
+      <button id="shareBtn" type="button" onclick="REPRO_SHARE.copy()" title="Copy a link that re-opens this page with your numbers filled in. The numbers are stored in the link itself, not on a server." style="background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Geist',sans-serif;">🔗 Copy link</button>
+      <button style="background:#1e293b;color:white;border:none;border-radius:8px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;" onclick="window.print()">🖨 Print/PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding:22px 16px 40px;">
+  <div class="calc-grid">
+    <div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="ch"><div class="ci" style="background:#dcfce7;">🌱</div><span class="ct">Your Upgrades</span></div>
+        <p class="hint" style="margin:-4px 0 12px;">Fill in one upgrade, or up to four to compare. Get real numbers from contractor quotes or a home energy audit. This tool does not guess prices. If you would replace an old system anyway, enter only the <strong>extra</strong> cost of the efficient version.</p>
+        <div style="">
+        <div class="f"><label class="lb" for="u1t">Upgrade 1: Type</label><select class="inp" id="u1t" onchange="presetChange(1);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u1c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u1c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u1i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u1i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u1s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u1s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u1l">Expected Life (years)</label><div class="s"><input class="inp" id="u1l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u1d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u1d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:12px;margin-top:6px;">
+        <div class="f"><label class="lb" for="u2t">Upgrade 2: Type</label><select class="inp" id="u2t" onchange="presetChange(2);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u2c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u2c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u2i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u2i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u2s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u2s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u2l">Expected Life (years)</label><div class="s"><input class="inp" id="u2l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u2d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u2d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <details id="more" style="border-top:1px solid #f1f5f9;margin-top:10px;padding-top:10px;"><summary style="font-size:13px;font-weight:600;color:#0043ce;cursor:pointer;margin-bottom:10px;">Add more upgrades</summary>
+        <div style="">
+        <div class="f"><label class="lb" for="u3t">Upgrade 3: Type</label><select class="inp" id="u3t" onchange="presetChange(3);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u3c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u3c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u3i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u3i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u3s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u3s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u3l">Expected Life (years)</label><div class="s"><input class="inp" id="u3l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u3d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u3d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        <div style="border-top:1px solid #f1f5f9;padding-top:12px;margin-top:6px;">
+        <div class="f"><label class="lb" for="u4t">Upgrade 4: Type</label><select class="inp" id="u4t" onchange="presetChange(4);upd()"><option value="">Choose a type</option><option value="solar">Rooftop solar</option><option value="heatpump">Heat pump (heating & cooling)</option><option value="insulation">Insulation & air sealing</option><option value="windows">Windows</option><option value="other">Other upgrade</option></select></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u4c">Total Cost ($)</label><div class="p"><span>$</span><input class="inp" id="u4c" type="number" placeholder="from your quote" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u4i">Rebates &amp; Incentives ($)</label><div class="p"><span>$</span><input class="inp" id="u4i" type="number" placeholder="0" oninput="upd()"></div></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="u4s">Savings in Year 1 ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="u4s" type="number" placeholder="from quote or audit" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="u4l">Expected Life (years)</label><div class="s"><input class="inp" id="u4l" type="number" step="1" placeholder="20" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+        <div class="f"><label class="lb" for="u4d">Yearly Output Decline (%)</label><div class="s"><input class="inp" id="u4d" type="number" step="0.1" placeholder="0" oninput="upd()"><span>%</span></div></div>
+        </div>
+        </details>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="ch"><div class="ci" style="background:#dbeafe;">⚙️</div><span class="ct">Your Plan</span></div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="yrs">Years You'll Own the Home</label><div class="s"><input class="inp" id="yrs" type="number" step="1" min="1" placeholder="10" oninput="upd()"><span>yrs</span></div><p class="hint">Savings after you sell don't count for you, unless the buyer pays more for the upgrade. That's not counted here.</p></div>
+          <div class="f"><label class="lb" for="pg">Energy Price Increase (% / yr)</label><div class="s"><input class="inp" id="pg" type="number" step="0.1" placeholder="2.0" oninput="upd()"><span>%</span></div><p class="hint">US residential electricity went from 12.6¢ (2016) to 17.2¢ per kWh (2025), about 3.5% a year (EIA data, our math). We start lower on purpose. Enter 0 for flat prices.</p></div>
+        </div>
+        <div class="g2">
+          <div class="f"><label class="lb" for="fin">How You'll Pay</label><select class="inp" id="fin" onchange="upd()"><option value="cash">Cash</option><option value="loan">Loan</option></select></div>
+          <div class="f"><span class="lb" style="visibility:hidden" aria-hidden="true">.</span><div style="font-size:11px;color:#94a3b8;line-height:1.45;padding-top:4px;">With a loan, the results show your monthly payment next to your monthly savings.</div></div>
+        </div>
+        <div class="g2" id="loanRow" style="display:none;">
+          <div class="f"><label class="lb" for="lr">Loan Rate (% APR)</label><div class="s"><input class="inp" id="lr" type="number" step="0.1" placeholder="from your quote" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb" for="lt">Loan Term (years)</label><div class="s"><input class="inp" id="lt" type="number" step="1" placeholder="10" oninput="upd()"><span>yrs</span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ch"><div class="ci" style="background:#fef9c3;">📏</div><span class="ct">What Do Published Averages Say?</span></div>
+        <p class="hint" style="margin:-4px 0 12px;">Not sure what savings to enter? These are averages from ENERGY STAR. Your home, climate and utility rates will differ, so treat them as a rough starting point and prefer a quote or an energy audit.</p>
+        <div class="g2">
+          <div class="f"><label class="lb" for="refHC">Yearly Heating + Cooling Cost ($)</label><div class="p"><span>$</span><input class="inp" id="refHC" type="number" placeholder="optional" oninput="ref()"></div></div>
+          <div class="f"><label class="lb" for="refAll">Yearly Total Energy Bill ($)</label><div class="p"><span>$</span><input class="inp" id="refAll" type="number" placeholder="optional" oninput="ref()"></div></div>
+        </div>
+        <div id="refOut" style="font-size:12px;color:#475569;line-height:1.6;"></div>
+        <ul style="font-size:12px;color:#475569;line-height:1.7;padding-left:18px;margin-top:8px;">
+          <li><strong>Air sealing + insulation:</strong> <a href="https://www.energystar.gov/saveathome/seal_insulate/methodology" target="_blank" rel="noopener" style="color:#0043ce;">ENERGY STAR</a> estimates an average 15% off heating and cooling costs (11% off the whole bill), from 7% to 20% by climate zone. It models a typical 1970s–80s home. Newer or already-insulated homes save less.</li>
+          <li><strong>Windows:</strong> <a href="https://www.energystar.gov/windows" target="_blank" rel="noopener" style="color:#0043ce;">ENERGY STAR</a> says certified windows can lower household energy bills by about 12% on average when replacing poor-performing ones. Its climate-zone table shows 11–12% for single-pane and 6–8% for double-pane clear glass (<a href="https://cmadmin.energystar.gov/sites/default/files/asset/document/WindowsClimateSavings_October2023.pdf" target="_blank" rel="noopener" style="color:#0043ce;">table</a>).</li>
+          <li><strong>Heat pumps:</strong> <a href="https://www.energy.gov/energysaver/heat-pump-systems" target="_blank" rel="noopener" style="color:#0043ce;">DOE</a> says a heat pump can cut electricity used for heating by up to 75% compared with electric resistance heating such as furnaces and baseboard heaters. Savings against gas or oil depend on local fuel prices, so use a quote.</li>
+          <li><strong>Solar:</strong> output depends on your roof, shade and sun. Ask installers for a production estimate, then multiply by your electric rate. Panel output slowly declines (NREL's median is about <a href="https://www.osti.gov/biblio/1045052" target="_blank" rel="noopener" style="color:#0043ce;">0.5% a year</a>), which the tool counts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card res-card"><div id="out"><p style="font-size:13px;color:#64748b;line-height:1.6;">Enter at least one upgrade's cost and the yearly savings you expect, then see how long it takes to pay back and what you come out ahead over the years you'll own the home.</p><p class="hint" style="margin-top:10px;">Not sure where to start? Tap <strong>Try an example</strong>. Those numbers are made up to show how the tool works. They are not quotes or typical prices.</p></div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <p style="font-size:13px;font-weight:600;margin-bottom:8px;">Good to know</p>
+    <ul style="font-size:13px;color:#475569;line-height:1.8;padding-left:18px;">
+      <li><strong>No federal tax credit is counted.</strong> The federal energy-efficiency and residential clean energy credits ended for projects placed in service after December 31, 2025 (<a href="https://www.irs.gov/instructions/i5695" target="_blank" rel="noopener" style="color:#0043ce;">IRS</a>). State, utility and local rebates still exist in many places. Enter them under "Rebates" only once you've confirmed you qualify.</li>
+      <li><strong>Savings are estimates.</strong> Weather, how you use energy, and your utility rates change them. Get at least three quotes and ask each contractor to show how they got the savings number.</li>
+      <li><strong>Not counted:</strong> comfort, resale value, maintenance, repairs, financing fees, and what a replacement costs when an upgrade wears out. Some of these help you and some cost you.</li>
+      <li><strong>Price changes:</strong> the tool applies one yearly increase to all savings. Gas, oil and electricity prices don't move together, so try a few values.</li>
+      <li>Thinking about a loan for this? Some programs let you finance efficiency upgrades inside a mortgage. See the energy-efficient mortgage section in the <a href="index-affordability" style="color:#0043ce;">Affordability tool</a>.</li>
+    </ul>
+    <p style="font-size:11px;color:#94a3b8;line-height:1.6;margin:12px 0 4px;">Energy assumptions last reviewed <strong>December 2026</strong>. Estimates only. Prices, incentives and rules change, so confirm with your contractor, utility and a tax professional.</p>
+    <p style="font-size:11px;color:#94a3b8;line-height:1.6;margin:4px 0;">Energy sources: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_3" target="_blank" rel="noopener">EIA residential electricity prices</a> · <a href="https://www.eia.gov/outlooks/steo/report/elec_coal_renew.php" target="_blank" rel="noopener">EIA Short-Term Energy Outlook</a> · <a href="https://www.osti.gov/biblio/1045052" target="_blank" rel="noopener">NREL solar degradation review</a> · <a href="https://www.energystar.gov/saveathome/seal_insulate/methodology" target="_blank" rel="noopener">ENERGY STAR</a> · <a href="https://www.energy.gov/energysaver/heat-pump-systems" target="_blank" rel="noopener">DOE Energy Saver</a>.</p>
+    <div class="next-links no-print"><a href="index-affordability">What can I afford? →</a><a href="index-househack">House hack calculator →</a><a href="green-impact">Green &amp; Community Impact →</a></div>
+  </div>
+</div>
+
+
+<div id="learn-more" class="no-print" style="max-width:1280px;margin:0 auto;padding:6px 20px 14px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:8px;">Learn more</div><a href="how-much-house-can-i-afford" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">How much house can I afford?</a><a href="first-time-buyer-checklist" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">Buyer checklist</a><a href="methodology" style="display:inline-block;font-size:12px;font-weight:600;color:#0043ce;background:#eff6ff;border:1px solid #bfdbfe;border-radius:99px;padding:6px 12px;text-decoration:none;margin:0 8px 8px 0;">How the math works</a></div>
+<div class="repro-other-tools no-print">
+  <div class="repro-other-lbl">Other Home-Buyer Tools</div>
+  <div class="repro-other-grid">
+    <a href="index-affordability" class="repro-tool-link">🏠 Home Affordability</a>
+    <a href="index-rentvsbuy" class="repro-tool-link">⚖️ Rent vs. Own</a>
+    <a href="index-savedown" class="repro-tool-link">🎯 Down Payment Savings</a>
+    <a href="index-mortgage-payoff" class="repro-tool-link">📅 Mortgage Payoff</a>
+    <a href="first-time-buyer-checklist" class="repro-tool-link">✅ First-Time Buyer Checklist</a>
+    <a href="glossary" class="repro-tool-link">📖 Glossary</a>
+  </div>
+</div>
+
+<footer class="repro-footer">
+  <div class="repro-ft-inner">
+    <div class="repro-ft-grid">
+      <div class="repro-ft-brand">
+        <a href="/" style="display:inline-flex;align-items:center;gap:9px;line-height:1;">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" style="display:block;flex:none;overflow:visible" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563eb"/><rect x="7" y="22" width="6" height="9" rx="1.5" fill="white"/><rect x="15" y="16" width="6" height="15" rx="1.5" fill="white"/><rect x="23" y="10" width="6" height="21" rx="1.5" fill="white"/></svg>
+          <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
+        </a>
+        <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Tools</div>
+        <div class="repro-ft-links">
+          <a href="index-multifamily">Multifamily</a>
+          <a href="index-mixeduse">Commercial/NNN</a>
+          <a href="index-land">Land Dev</a>
+          <a href="index-affordability">Affordability</a>
+          <a href="index-rentvsbuy">Rent vs. Own</a>
+          <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
+          <a href="index-househack">House Hack Calculator</a>
+          <a href="index-refinance">Refinance Break-Even</a>
+          <a href="index-savedown">Down Payment Savings</a>
+        </div>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Learn</div>
+        <div class="repro-ft-links">
+          <a href="how-much-house-can-i-afford">How Much House?</a>
+          <a href="fha-vs-conventional-loan">FHA vs. Conventional</a>
+          <a href="is-refinancing-worth-it">Refinance Worth It?</a>
+          <a href="what-is-house-hacking">House Hacking</a>
+          <a href="how-to-underwrite-multifamily">Multifamily Guide</a>
+          <a href="how-to-analyze-commercial-retail">Commercial Guide</a>
+          <a href="land-development-proforma-guide">Land Dev Guide</a>
+          <a href="land-development-checklist">Land Dev Checklist</a>
+          <a href="first-time-buyer-checklist">Home Buyer Checklist</a>
+          <a href="glossary">Glossary</a>
+          <a href="methodology">Methodology</a>
+          <a href="case-study-nnn-retail">NNN Case Study</a>
+          <a href="https://www.cbre.com/insights/reports/us-cap-rate-survey-h1-2026" target="_blank" rel="noopener">CBRE H1 2026 ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="repro-ft-lbl">Company</div>
+        <div class="repro-ft-links" style="margin-bottom:18px;">
+          <a href="about">About</a>
+          <a href="green-impact">Green &amp; Community</a>
+          <a href="privacy">Privacy</a>
+          <a href="terms">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="repro-ft-bot">
+      <span>&copy; 2026 REProforma. Not financial advice - REProforma is a real estate financial modeling platform developed by Dhruv Pratapagiri.</span>
+      <div style="display:flex;gap:16px;"><a href="privacy">Privacy</a><a href="terms">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.getElementById('repro-mob-btn'),mm=document.getElementById('repro-mob-menu');
+  if(mb&&mm)mb.addEventListener('click',function(){mm.style.display=mm.style.display==='block'?'none':'block';});
+  function closeAll(){document.querySelectorAll('.repro-ddp').forEach(function(p){p.classList.remove('open');});}
+  [['rddT','rddTm','rddTb'],['rddL','rddLm','rddLb']].forEach(function(ids){
+    var w=document.getElementById(ids[0]),p=document.getElementById(ids[1]),b=document.getElementById(ids[2]);
+    if(!w||!p)return;var t;
+    w.addEventListener('mouseenter',function(){clearTimeout(t);p.classList.add('open');});
+    w.addEventListener('mouseleave',function(){t=setTimeout(function(){p.classList.remove('open');},180);});
+    if(b)b.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('open'),hov=window.matchMedia&&matchMedia('(hover:hover)').matches;closeAll();if(!o||hov)p.classList.add('open');});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.repro-ddr'))closeAll();});
+})();
+</script>
+<script src="site-assumptions.js"></script>
+<script src="repro-engine.js"></script>
+<script>
+
+const E=window.REPRO_ENGINE, AS=window.REPRO_ASSUMPTIONS, EN=AS.energy;
+const $=id=>document.getElementById(id);
+const raw=id=>{const e=$(id);return e?String(e.value).trim():''};
+const blank=id=>raw(id)==='';
+const num=id=>{const v=parseFloat(raw(id).replace(/,/g,''));return isNaN(v)?0:v};
+const fmt=n=>(n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');
+const fy=x=>x===null?'never':x<1?'under 1 year':(Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'')+' years';
+const row=(l,v,c,b)=>`<div class="sr"${b?' style="font-weight:700;background:#f8fafc;"':''}><span>${l}</span><span style="font-weight:${b?800:600};color:${c||'#1e293b'}">${v}</span></div>`;
+const flag=(lvl,t)=>`<div class="flag ${lvl}">${t}</div>`;
+const PRESETS={solar:{name:'Rooftop solar',life:EN.lifeYears.solar,decline:EN.solarDeclinePct},heatpump:{name:'Heat pump',life:EN.lifeYears.heatpump,decline:0},
+  insulation:{name:'Insulation & air sealing',life:EN.lifeYears.insulation,decline:0},windows:{name:'Windows',life:EN.lifeYears.windows,decline:0},other:{name:'Other upgrade',life:EN.lifeYears.other,decline:0}};
+const DEMO={u1t:'insulation',u1c:'3500',u1i:'500',u1s:'450',u2t:'heatpump',u2c:'9000',u2i:'1000',u2s:'700',yrs:'10',pg:'2',fin:'cash'};
+
+function presetChange(n){const p=PRESETS[$('u'+n+'t').value];$('u'+n+'l').placeholder=p?p.life:EN.lifeYears.other;$('u'+n+'d').placeholder=p?p.decline:0;}
+function read(){
+  const ups=[];
+  for(let n=1;n<=4;n++){
+    const p=PRESETS[$('u'+n+'t').value]||{name:'Upgrade',life:EN.lifeYears.other,decline:0};
+    const cost=num('u'+n+'c'),inc=num('u'+n+'i'),sav=num('u'+n+'s');
+    if(!(cost>0||sav>0))continue;
+    ups.push({label:n+'. '+p.name,cost:cost,incentive:inc,savings:sav,life:blank('u'+n+'l')?p.life:Math.max(0,num('u'+n+'l')),decline:(blank('u'+n+'d')?p.decline:num('u'+n+'d'))/100});
+  }
+  const loan=$('fin').value==='loan';
+  return {upgrades:ups,priceGrowth:(blank('pg')?EN.priceGrowthPct:num('pg'))/100,years:blank('yrs')?EN.yearsOwned:Math.max(1,num('yrs')),
+    loan:loan,financed:loan&&!blank('lr'),rate:num('lr')/100,term:blank('lt')?EN.loanTermYears:Math.max(1,num('lt'))};
+}
+function isDemo(){return Object.keys(DEMO).every(k=>raw(k)===DEMO[k])&&['u1l','u1d','u2l','u2d','u3c','u3s','u4c','u4s','lr','lt'].every(k=>raw(k)==='');}
+function ref(){
+  const hc=num('refHC'),all=num('refAll');let h='';
+  if(hc>0)h+=`<div>Air sealing + insulation: about <strong>${fmt(hc*EN.refSealInsulatePct/100)}</strong> a year on average (${fmt(hc*EN.refSealRange[0]/100)}–${fmt(hc*EN.refSealRange[1]/100)} depending on climate zone).</div>`;
+  if(all>0)h+=`<div>Replacing poor windows: about <strong>${fmt(all*EN.refWindowsPct/100)}</strong> a year on average. Single-pane: ${fmt(all*EN.refWindowSingle[0]/100)}–${fmt(all*EN.refWindowSingle[1]/100)}. Double-pane clear glass: ${fmt(all*EN.refWindowDouble[0]/100)}–${fmt(all*EN.refWindowDouble[1]/100)}.</div>`;
+  $('refOut').innerHTML=h;
+}
+function chart(R,hold,loan){
+  const pts=[{t:0,v:loan?0:-R.net}].concat(R.yearly.map(y=>({t:y.t,v:loan?y.cumFin:y.cum})));
+  const W=420,H=190,L=50,Rr=10,T=12,B=26,xs=t=>L+(W-L-Rr)*t/pts[pts.length-1].t;
+  let mn=Math.min(0,...pts.map(p=>p.v)),mx=Math.max(0,...pts.map(p=>p.v));if(mx===mn)mx=mn+1;
+  const ys=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  const path=pts.map((p,i)=>(i?'L':'M')+xs(p.t).toFixed(1)+' '+ys(p.v).toFixed(1)).join(' ');
+  const last=pts[pts.length-1].t,step=last>20?5:last>10?2:1;let ticks='';
+  for(let t=0;t<=last;t+=step)ticks+=`<text x="${xs(t).toFixed(1)}" y="${H-8}" font-size="10" fill="#64748b" text-anchor="middle">${t}</text>`;
+  const fmtK=v=>(v<0?'-':'')+'$'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(Math.abs(v)>=10000?0:1).replace(/\.0$/,'')+'k':Math.round(Math.abs(v)));
+  const end=pts[pts.length-1].v;
+  const desc=`Running total after year ${last}: ${fmt(end)}.`;
+  return `<div class="sec-t">${loan?'Savings minus loan payments, year by year':'Running total: savings minus what you paid'}</div>
+  <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${desc}" style="max-width:520px;display:block;">
+   <line x1="${L}" x2="${W-Rr}" y1="${ys(0).toFixed(1)}" y2="${ys(0).toFixed(1)}" stroke="#94a3b8" stroke-width="1"/>
+   <text x="${L-6}" y="${ys(mx)+4}" font-size="10" fill="#64748b" text-anchor="end">${fmtK(mx)}</text>
+   <text x="${L-6}" y="${ys(mn)+4}" font-size="10" fill="#64748b" text-anchor="end">${fmtK(mn)}</text>
+   ${mn<0&&mx>0?`<text x="${L-6}" y="${ys(0)+4}" font-size="10" fill="#64748b" text-anchor="end">$0</text>`:''}
+   ${hold<=last?`<line x1="${xs(hold).toFixed(1)}" x2="${xs(hold).toFixed(1)}" y1="${T}" y2="${H-B}" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="${xs(hold).toFixed(1)}" y="${T+9}" font-size="10" fill="#64748b" text-anchor="${hold>last*0.8?'end':'start'}" dx="${hold>last*0.8?-4:4}">you move out</text>`:''}
+   <path d="${path}" fill="none" stroke="#0043ce" stroke-width="2.2"/>
+   ${ticks}<text x="${(L+W-Rr)/2}" y="${H}" font-size="10" fill="#64748b" text-anchor="middle" dy="0"></text>
+  </svg><p class="hint">Horizontal axis: years from today.${loan?'':' Starts below zero by your net cost.'}</p>`;
+}
+function upd(){
+  $('loanRow').style.display=$('fin').value==='loan'?'':'none';
+  [3,4].forEach(n=>{if(raw('u'+n+'c')||raw('u'+n+'s'))$('more').open=true;});
+  [1,2,3,4].forEach(presetChange);
+  const o=read(), out=$('out');
+  if(!o.upgrades.length) return;
+  const R=E.energyUpgrades(o);
+  const ready=o.upgrades.some(u=>u.cost>0&&u.savings>0);
+  if(!ready){out.innerHTML=`<p style="font-size:13px;color:#64748b;line-height:1.6;">Enter both the cost and the yearly savings for at least one upgrade to see the payback.</p>`;return;}
+  const hold=R.hold;let h='';
+  if(isDemo())h+=flag('warn','<strong>Example numbers.</strong> These are made up to show how the tool works. They are not quotes or typical prices. Replace them with yours.');
+  if(R.payback===null) h+=`<p style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#b91c1c;margin-top:10px;">Payback</p><div class="big-n" style="color:#b91c1c;">Not within its life</div><p style="font-size:13px;color:#475569;margin-top:4px;">At these numbers the savings don't add up to the net cost of ${fmt(R.net)} before the upgrade wears out.</p>`;
+  else h+=`<p style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d4ed8;margin-top:10px;">Pays for itself in</p><div class="big-n" style="color:#0043ce;">${fy(R.payback)}</div><p style="font-size:13px;color:#475569;margin-top:4px;">Net cost <strong>${fmt(R.net)}</strong> after ${fmt(R.incentive)} in rebates, and about <strong>${fmt(R.y1)}</strong> saved in year 1${o.priceGrowth>0?', growing as prices rise':''}.</p>`;
+  const sign=R.netAfterHold>=0;
+  let rows=row('Total cost',fmt(R.cost))+row('Rebates &amp; incentives',R.incentive?'-'+fmt(R.incentive):'$0','#15803d')+row('Your net cost',fmt(R.net),'#1e293b',true)+
+    row('Savings in year 1',fmt(R.y1))+row('Payback at today\'s prices',fy(R.simplePayback))+row('Payback with your assumptions',fy(R.payback))+
+    row('Savings over '+hold+' year'+(hold>1?'s':'')+' of ownership',fmt(R.savingsHold),'#15803d');
+  if(R.financed){
+    rows+=row('Loan payments over those years','-'+fmt(R.fin.payment*Math.min(Math.round(o.term*12),hold*12)))+row('Loan balance still owed when you move out',R.fin.balanceAtHold>0?'-'+fmt(R.fin.balanceAtHold):'$0')+
+      row('Net after '+hold+' year'+(hold>1?'s':''),(sign?'+':'')+fmt(R.netAfterHold),sign?'#15803d':'#b91c1c',true);
+  } else rows+=row('Net after '+hold+' year'+(hold>1?'s':'')+' (savings − net cost)',(sign?'+':'')+fmt(R.netAfterHold),sign?'#15803d':'#b91c1c',true);
+  h+=`<div style="margin-top:12px;">${rows}</div>`;
+  if(R.financed){
+    const f=R.fin;
+    h+=`<div class="sec-t">If you finance it</div>`+row('Monthly loan payment',fmt(f.payment))+row('Monthly savings, year 1',fmt(R.y1/12))+
+      row('Cash flow each month in year 1',(f.monthlyNet>=0?'+':'')+fmt(f.monthlyNet),f.monthlyNet>=0?'#15803d':'#b91c1c',true)+row('Total interest over the loan',fmt(f.totalInterest));
+    if(f.monthlyNet<0)h+=flag('warn','The payment is higher than the savings at first, so this costs you money each month until prices rise or the loan ends. That can still be fine, but plan for it.');
+    else h+=flag('ok','The yearly savings cover the loan payment from the start. Check the loan for fees, and whether the rate is fixed.');
+  } else if(o.loan){
+    h+=flag('info','Enter your loan rate on the left to see the monthly payment and total interest. Until then, these results assume you pay cash.');
+  }
+  if(R.payback!==null&&R.payback>hold)h+=flag('warn',`This pays back in ${fy(R.payback)}, but you plan to own the home for ${hold}. You would only come out ahead if the next buyer pays more for the home because of the upgrade. That's not counted here.`);
+  if(R.ups.some(u=>u.net>0&&u.life<hold&&u.savings>0))h+=flag('info','At least one upgrade wears out before you move. Its savings stop at the end of its life, and replacement cost is not counted.');
+  if(R.ups.length>1){
+    h+=`<div class="sec-t">Each upgrade on its own</div><table class="tbl"><thead><tr><th>Upgrade</th><th class="r">Net cost</th><th class="r">Year 1</th><th class="r">Payback</th><th class="r">Net over life</th></tr></thead><tbody>`+
+      R.ups.map(u=>`<tr><td>${u.label}</td><td class="r">${fmt(u.net)}</td><td class="r">${fmt(u.savings)}</td><td class="r" style="font-weight:600;">${u.payback===null?'never':fy(u.payback)}</td><td class="r" style="font-weight:600;color:${u.lifetimeNet>=0?'#15803d':'#b91c1c'}">${u.lifetimeNet>=0?'+':''}${fmt(u.lifetimeNet)}</td></tr>`).join('')+`</tbody></table>
+      <p class="hint">"Net over life" adds up the savings until the upgrade wears out and subtracts its net cost. It ignores loans.</p>`;
+  }
+  h+=chart(R,hold,R.financed);
+  out.innerHTML=h;
+}
+function loadDemo(){resetFields();Object.keys(DEMO).forEach(k=>{$(k).value=DEMO[k];});upd();}
+function resetFields(){['u1c','u1i','u1s','u1l','u1d','u2c','u2i','u2s','u2l','u2d','u3c','u3i','u3s','u3l','u3d','u4c','u4i','u4s','u4l','u4d','yrs','pg','lr','lt','refHC','refAll'].forEach(i=>$(i).value='');
+  ['u1t','u2t','u3t','u4t'].forEach(i=>$(i).value='');$('fin').value='cash';$('refOut').innerHTML='';$('loanRow').style.display='none';}
+function resetAll(){resetFields();[1,2,3,4].forEach(presetChange);$('out').innerHTML='<p style="font-size:13px;color:#64748b;line-height:1.6;">Enter at least one upgrade\'s cost and the yearly savings you expect to see how long it takes to pay back.</p>';}
+</script>
+
+<script>
+/* centre each dropdown under its button, but keep it fully on screen */
+(function(){
+  function place(d){
+    var p=d.querySelector('.ddp,.repro-ddp'),b=d.querySelector('button');
+    if(!p||!b)return;
+    if(window.innerWidth<=1000){p.style.left='';p.style.right='';p.style.transform='';return;}
+    p.style.right='auto';p.style.transform='none';p.style.left='0px';
+    var w=p.getBoundingClientRect().width,br=b.getBoundingClientRect(),dr=d.getBoundingClientRect();
+    var left=br.left+br.width/2-w/2;
+    left=Math.max(8,Math.min(left,window.innerWidth-8-w));
+    p.style.left=(left-dr.left)+'px';
+  }
+  document.querySelectorAll('.ddr,.repro-ddr').forEach(function(d){
+    ['mouseenter','click','focusin'].forEach(function(ev){d.addEventListener(ev,function(){place(d);setTimeout(function(){place(d);},0);});});
+  });
+})();
+</script>
+<script id="ga-events">
+/* GA4 events — see GA4_Event_Reference.md. Silent no-op if gtag is missing. */
+function gaEvent(action, params){ try{ if(window.gtag) gtag('event', action, params); }catch(e){} }
+(function(){
+  var TOOL='home_energy_upgrades', timer=null;
+  function valid(){ try{ return read().upgrades.some(function(u){return u.cost>0&&u.savings>0;}); }catch(e){ return false; } }
+  /* "calculate" = the user finished editing and a valid result is showing (1.5s after the last change) */
+  function queue(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){ if(valid()) gaEvent('calculate',{tool:TOOL,method:(window._gaMethod||'manual')}); },1500);
+  }
+  var grid=document.querySelector('.calc-grid');
+  if(grid){ grid.addEventListener('input',queue); grid.addEventListener('change',queue); }
+  var _demo=window.loadDemo;
+  if(typeof _demo==='function'){
+    window.loadDemo=function(){
+      clearTimeout(timer);
+      var r=_demo.apply(this,arguments);
+      gaEvent('demo_loaded',{tool:TOOL});
+      gaEvent('calculate',{tool:TOOL,method:'demo'});
+      return r;
+    };
+  }
+})();
+</script>
+<script src="share.js" data-tool="home_energy_upgrades" data-run="upd" data-exclude="dealName,dealAddress"></script>
+</body>
+</html>

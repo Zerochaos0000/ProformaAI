@@ -236,7 +236,7 @@ select.inp{height:38px;}
 }
 </style>
 
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -269,6 +269,7 @@ select.inp{height:38px;}
               <a class="repro-ddi cur" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -320,6 +321,7 @@ select.inp{height:38px;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -363,43 +365,43 @@ select.inp{height:38px;}
       <div class="card" style="margin-bottom:16px;">
         <div class="ch"><div class="ci" style="background:#dbeafe;">🏠</div><span class="ct">The Property &amp; Loan</span></div>
         <div class="g2">
-          <div class="f"><label class="lb">Purchase Price</label><div class="p"><span>$</span><input class="inp" id="hp" type="number" placeholder="520,000" oninput="upd()"></div></div>
-          <div class="f"><label class="lb">Number of Units</label><select class="inp" id="un" onchange="upd()"><option value="2">2 units (duplex)</option><option value="3">3 units</option><option value="4">4 units</option></select></div>
+          <div class="f"><label class="lb" for="hp">Purchase Price</label><div class="p"><span>$</span><input class="inp" id="hp" type="number" placeholder="520,000" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="un">Number of Units</label><select class="inp" id="un" onchange="upd()"><option value="2">2 units (duplex)</option><option value="3">3 units</option><option value="4">4 units</option></select></div>
         </div>
         <div class="g2">
-          <div class="f"><label class="lb">Loan Type</label><select class="inp" id="pg" onchange="pgmChange()"><option value="fha">FHA (3.5% down)</option><option value="conv">Conventional</option></select></div>
-          <div class="f"><label class="lb">Down Payment (%)</label><div class="s"><input class="inp" id="dn" type="number" step="0.5" placeholder="3.5" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb" for="pg">Loan Type</label><select class="inp" id="pg" onchange="pgmChange()"><option value="fha">FHA (3.5% down)</option><option value="conv">Conventional</option></select></div>
+          <div class="f"><label class="lb" for="dn">Down Payment (%)</label><div class="s"><input class="inp" id="dn" type="number" step="0.5" placeholder="3.5" oninput="upd()"><span>%</span></div></div>
         </div>
         <p class="hint" id="dnHint" style="margin:-4px 0 8px;">Blank = the program minimum. Conventional loans on 2–4 unit homes often require more down than single-family homes — ask your lender.</p>
         <div class="g2">
-          <div class="f"><label class="lb">Credit Score</label><select class="inp" id="fi" onchange="upd()"><option value="780">760+</option><option value="750" selected>740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">660–679</option><option value="640">640–659</option><option value="620">620–639</option><option value="600">580–619</option><option value="560">500–579</option></select></div>
-          <div class="f"><label class="lb">Interest Rate</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb" for="fi">Credit Score</label><select class="inp" id="fi" onchange="upd()"><option value="780">760+</option><option value="750" selected>740–759</option><option value="720">720–739</option><option value="700">700–719</option><option value="680">680–699</option><option value="660">660–679</option><option value="640">640–659</option><option value="620">620–639</option><option value="600">580–619</option><option value="560">500–579</option></select></div>
+          <div class="f"><label class="lb" for="ir">Interest Rate</label><div class="s"><input class="inp" id="ir" type="number" step="0.01" placeholder="6.75" oninput="upd()"><span>%</span></div></div>
         </div>
         <div class="g2">
-          <div class="f"><label class="lb">Loan Term</label><select class="inp" id="tm" onchange="upd()"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
-          <div class="f"><label class="lb">Property Tax (% / yr)</label><div class="s"><input class="inp" id="tx" type="number" step="0.01" placeholder="1.0" oninput="upd()"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
+          <div class="f"><label class="lb" for="tm">Loan Term</label><select class="inp" id="tm" onchange="upd()"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+          <div class="f"><label class="lb" for="tx">Property Tax (% / yr)</label><div class="s"><input class="inp" id="tx" type="number" step="0.01" placeholder="1.0" oninput="upd()"><span>%</span></div><p class="hint">Property tax rates differ a lot by state and county. Ask a lender or Realtor for your area.</p></div>
         </div>
         <div class="g2">
-          <div class="f"><label class="lb">Insurance ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="hi" type="number" placeholder="2,400" oninput="upd()"></div><p class="hint">Landlord-style policies on multi-unit homes often cost more.</p></div>
-          <div class="f"><label class="lb">HOA ($ / mo)</label><div class="p"><span>$</span><input class="inp" id="ho" type="number" placeholder="0" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="hi">Insurance ($ / yr)</label><div class="p"><span>$</span><input class="inp" id="hi" type="number" placeholder="2,400" oninput="upd()"></div><p class="hint">Landlord-style policies on multi-unit homes often cost more.</p></div>
+          <div class="f"><label class="lb" for="ho">HOA ($ / mo)</label><div class="p"><span>$</span><input class="inp" id="ho" type="number" placeholder="0" oninput="upd()"></div></div>
         </div>
       </div>
 
       <div class="card">
         <div class="ch"><div class="ci" style="background:#dcfce7;">💵</div><span class="ct">Rent &amp; Running Costs</span></div>
         <div class="g2">
-          <div class="f"><label class="lb">Rent per Rented Unit ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ro" type="number" placeholder="2,100" oninput="upd()"></div><p class="hint">What each unit you'll rent out should bring in. Check local listings.</p></div>
-          <div class="f"><label class="lb">Your Unit's Market Rent ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ou" type="number" placeholder="same as above" oninput="upd()"></div><p class="hint">Only used for the FHA 3–4 unit test.</p></div>
+          <div class="f"><label class="lb" for="ro">Rent per Rented Unit ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ro" type="number" placeholder="2,100" oninput="upd()"></div><p class="hint">What each unit you'll rent out should bring in. Compare similar nearby listings and use the low end if unsure. <a href="what-is-house-hacking#estimate-rent" style="color:#0043ce;">How to estimate rent</a></p></div>
+          <div class="f"><label class="lb" for="ou">Your Unit's Market Rent ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ou" type="number" placeholder="same as above" oninput="upd()"></div><p class="hint">Only used for the FHA 3–4 unit test.</p></div>
         </div>
         <div class="g2">
-          <div class="f"><label class="lb">Vacancy &amp; Bad Debt (%)</label><div class="s"><input class="inp" id="vc" type="number" step="0.5" placeholder="5" oninput="upd()"><span>%</span></div><p class="hint">Share of rent you won't collect. 5–8% is common.</p></div>
-          <div class="f"><label class="lb">Repairs (% of price / yr)</label><div class="s"><input class="inp" id="mt" type="number" step="0.1" placeholder="1.0" oninput="upd()"><span>%</span></div><p class="hint">1% is a common rule of thumb; older buildings need more.</p></div>
+          <div class="f"><label class="lb" for="vc">Vacancy &amp; Bad Debt (%)</label><div class="s"><input class="inp" id="vc" type="number" step="0.5" placeholder="5" oninput="upd()"><span>%</span></div><p class="hint">Share of rent you won't collect. 5–8% is common.</p></div>
+          <div class="f"><label class="lb" for="mt">Repairs (% of price / yr)</label><div class="s"><input class="inp" id="mt" type="number" step="0.1" placeholder="1.0" oninput="upd()"><span>%</span></div><p class="hint">1% is a common rule of thumb; older buildings need more.</p></div>
         </div>
         <div class="g2">
-          <div class="f"><label class="lb">Utilities You Pay ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ut" type="number" placeholder="0" oninput="upd()"></div><p class="hint">Water, trash, shared electric — whatever you cover for the building.</p></div>
-          <div class="f"><label class="lb">Rent You Pay Today ($/mo)</label><div class="p"><span>$</span><input class="inp" id="cr" type="number" placeholder="optional" oninput="upd()"></div><p class="hint">For a side-by-side comparison.</p></div>
+          <div class="f"><label class="lb" for="ut">Utilities You Pay ($/mo)</label><div class="p"><span>$</span><input class="inp" id="ut" type="number" placeholder="0" oninput="upd()"></div><p class="hint">Water, trash, shared electric — whatever you cover for the building.</p></div>
+          <div class="f"><label class="lb" for="cr">Rent You Pay Today ($/mo)</label><div class="p"><span>$</span><input class="inp" id="cr" type="number" placeholder="optional" oninput="upd()"></div><p class="hint">For a side-by-side comparison.</p></div>
         </div>
-        <div class="f" style="max-width:260px;"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
+        <div class="f" style="max-width:260px;"><label class="lb" for="cc">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Usually 2–5% of the price, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate.</p></div>
       </div>
     </div>
 
@@ -438,7 +440,7 @@ select.inp{height:38px;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -449,6 +451,7 @@ select.inp{height:38px;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>

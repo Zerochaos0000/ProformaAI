@@ -1,7 +1,7 @@
 # REProforma — GA4 Event Reference
-*Updated for all 9 tools. Measurement ID: G-LH8SQ9TVZ8*
+*Updated for all 10 tools. Measurement ID: G-LH8SQ9TVZ8*
 
-All 9 calculator tools use consistent event names. Every tool uses the same `gaEvent(action, params)` helper (`gtag('event', action, params)` under the hood, silently no-ops if `gtag` isn't loaded).
+All 10 calculator tools use consistent event names. Every tool uses the same `gaEvent(action, params)` helper (`gtag('event', action, params)` under the hood, silently no-ops if `gtag` isn't loaded).
 
 ## Events fired by every tool
 
@@ -12,7 +12,7 @@ All 9 calculator tools use consistent event names. Every tool uses the same `gaE
 | `deal_saved` | Save Deal confirmed | `{tool: '<tool_name>'}` |
 | `green_calc` | **Only** fires alongside `calculate` when at least one green/ESG field was actually used (not on every calc) | Tool-specific, see below |
 
-`tool` values (9): `commercial_nnn`, `multifamily`, `land_development`, `affordability`, `rent_vs_buy`, `mortgage_payoff`, `house_hack`, `refinance`, `save_down_payment`
+`tool` values (10): `commercial_nnn`, `multifamily`, `land_development`, `affordability`, `rent_vs_buy`, `mortgage_payoff`, `house_hack`, `refinance`, `save_down_payment`, `home_energy_upgrades`
 
 ## The three newest tools (House Hack, Refinance, Save for a Down Payment)
 
@@ -76,7 +76,7 @@ Fires only when the Energy Efficiency card was used (a utility bill and savings 
 
 Once this is live for a few weeks, the queries that answer Maya's "collect evidence, not activities" ask:
 
-- **% of users who modeled a green scenario** = count of unique users triggering `green_calc` ÷ count of unique users triggering `calculate` (restrict `calculate` to the six tools that have green features, i.e. exclude `house_hack`, `refinance`, `save_down_payment`, or the percentage will be diluted)
+- **% of users who modeled a green scenario** = count of unique users triggering `green_calc` ÷ count of unique users triggering `calculate` (restrict `calculate` to the six tools that have green features, i.e. exclude `house_hack`, `refinance`, `save_down_payment`, `home_energy_upgrades`, or the percentage will be diluted)
 - **Aggregate utility savings modeled** = sum of `utility_savings` / `green_boost` / `utility_savings_mo` across all `green_calc` events
 - **LEED estimator adoption** = count of `leed_estimate_applied` ÷ count of `green_calc` events on those two tools
 - **Which tool drives the most green engagement** = breakdown of `green_calc` by `tool` parameter

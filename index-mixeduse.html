@@ -319,7 +319,7 @@ select.inp,input.inp{box-sizing:border-box;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -352,6 +352,7 @@ select.inp,input.inp{box-sizing:border-box;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -403,6 +404,7 @@ select.inp,input.inp{box-sizing:border-box;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -476,19 +478,19 @@ select.inp,input.inp{box-sizing:border-box;}
           <div class="icard-icon" style="background:#eff6ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0043ce" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1"/></svg></div>
           Property Details
         </div>
-        <div class="field"><label class="lbl">Property Name / Address</label><input class="inp" id="propName" type="text" placeholder="e.g. Dollar General – Milford, DE"></div>
+        <div class="field"><label class="lbl" for="propName">Property Name / Address</label><input class="inp" id="propName" type="text" placeholder="e.g. Dollar General – Milford, DE"></div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Building SF</label><div class="inp-prefix"><span>#</span><input class="inp" id="buildingSize" type="number" placeholder="9,100" oninput="liveCalc()"></div></div>
-          <div class="field"><label class="lbl">Land SF</label><div class="inp-prefix"><span>#</span><input class="inp" id="landSize" type="number" placeholder="43,560"></div></div>
+          <div class="field"><label class="lbl" for="buildingSize">Building SF</label><div class="inp-prefix"><span>#</span><input class="inp" id="buildingSize" type="number" placeholder="9,100" oninput="liveCalc()"></div></div>
+          <div class="field"><label class="lbl" for="landSize">Land SF</label><div class="inp-prefix"><span>#</span><input class="inp" id="landSize" type="number" placeholder="43,560"></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Year Built</label><input class="inp" id="yearBuilt" type="number" placeholder="2019"></div>
-          <div class="field"><label class="lbl"># Tenants</label><input class="inp" id="tenantCount" type="number" value="1"></div>
+          <div class="field"><label class="lbl" for="yearBuilt">Year Built</label><input class="inp" id="yearBuilt" type="number" placeholder="2019"></div>
+          <div class="field"><label class="lbl" for="tenantCount"># Tenants</label><input class="inp" id="tenantCount" type="number" value="1"></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Building Class</label>
+          <div class="field"><label class="lbl" for="buildingClass">Building Class</label>
             <select class="inp" id="buildingClass"><option value="A">Class A</option><option value="B" selected>Class B</option><option value="C">Class C</option></select></div>
-          <div class="field"><label class="lbl">Location Quality</label>
+          <div class="field"><label class="lbl" for="locationQuality">Location Quality</label>
             <select class="inp" id="locationQuality"><option value="A">Class A</option><option value="B" selected>Class B</option><option value="C">Class C</option></select></div>
         </div>
       </div>
@@ -498,14 +500,14 @@ select.inp,input.inp{box-sizing:border-box;}
           <div class="icard-icon" style="background:#f0fdf4;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#15803d" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
           Lease Structure
         </div>
-        <div class="field"><label class="lbl">Lease Type</label>
+        <div class="field"><label class="lbl" for="leaseType">Lease Type</label>
           <select class="inp" id="leaseType" onchange="onLeaseTypeChange()">
             <option value="nnn">NNN – Absolute Net (tenant pays all)</option>
             <option value="nn">NN – Double Net (LL: roof &amp; structure)</option>
             <option value="modified">Modified Gross (shared expenses)</option>
             <option value="gross">Full Gross (LL pays all OpEx)</option>
           </select></div>
-        <div class="field"><label class="lbl">Tenant Credit Quality</label>
+        <div class="field"><label class="lbl" for="tenantCredit">Tenant Credit Quality</label>
           <select class="inp" id="tenantCredit">
             <option value="ig">Investment Grade (BBB- or above)</option>
             <option value="sub">Sub-Investment Grade / Private</option>
@@ -513,7 +515,7 @@ select.inp,input.inp{box-sizing:border-box;}
           </select></div>
 
         <!-- ── Rent Escalation – expanded options ── -->
-        <div class="field"><label class="lbl">Rent Escalation</label>
+        <div class="field"><label class="lbl" for="bumpType">Rent Escalation</label>
           <select class="inp" id="bumpType" onchange="onBumpTypeChange()">
             <option value="pct10_5yr">10% every 5 years (Dollar General / NNN standard)</option>
             <option value="pct5_5yr">5% every 5 years</option>
@@ -525,21 +527,21 @@ select.inp,input.inp{box-sizing:border-box;}
 
         <!-- Shown for annual fixed % -->
         <div id="rowAnnualPct" style="display:none;">
-          <div class="field"><label class="lbl">Annual Increase (%)</label>
+          <div class="field"><label class="lbl" for="rentGrowth">Annual Increase (%)</label>
             <div class="inp-suffix"><input class="inp" id="rentGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
         </div>
 
         <!-- Shown for custom interval -->
         <div id="rowCustomInterval" style="display:none;">
           <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-            <div class="field"><label class="lbl">Bump Amount (%)</label>
+            <div class="field"><label class="lbl" for="customBumpPct">Bump Amount (%)</label>
               <div class="inp-suffix"><input class="inp" id="customBumpPct" type="number" step="0.5" value="7.5"><span>%</span></div></div>
-            <div class="field"><label class="lbl">Every N Years</label>
+            <div class="field"><label class="lbl" for="customBumpInterval">Every N Years</label>
               <input class="inp" id="customBumpInterval" type="number" value="5" min="1" max="10"></div>
           </div>
         </div>
 
-        <div class="field"><label class="lbl">Renewal Options</label><input class="inp" id="renewalOptions" type="text" placeholder="4 × 5-year"></div>
+        <div class="field"><label class="lbl" for="renewalOptions">Renewal Options</label><input class="inp" id="renewalOptions" type="text" placeholder="4 × 5-year"></div>
       </div>
     </div>
 
@@ -551,25 +553,25 @@ select.inp,input.inp{box-sizing:border-box;}
           Rent Roll &amp; Income
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Annual Base Rent</label><div class="inp-prefix"><span>$</span><input class="inp" id="annualRent" type="number" placeholder="78,000" oninput="liveCalc()"></div></div>
-          <div class="field"><label class="lbl">Rent / SF / Yr</label><div class="inp-prefix"><span>$</span><input class="inp" id="rentPerSF" type="number" readonly></div></div>
+          <div class="field"><label class="lbl" for="annualRent">Annual Base Rent</label><div class="inp-prefix"><span>$</span><input class="inp" id="annualRent" type="number" placeholder="78,000" oninput="liveCalc()"></div></div>
+          <div class="field"><label class="lbl" for="rentPerSF">Rent / SF / Yr</label><div class="inp-prefix"><span>$</span><input class="inp" id="rentPerSF" type="number" readonly></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Occupancy (%)</label><div class="inp-suffix"><input class="inp" id="occupancyRate" type="number" step="0.1" value="100"><span>%</span></div></div>
-          <div class="field"><label class="lbl" title="Years remaining on the current lease term">Lease Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
+          <div class="field"><label class="lbl" for="occupancyRate">Occupancy (%)</label><div class="inp-suffix"><input class="inp" id="occupancyRate" type="number" step="0.1" value="100"><span>%</span></div></div>
+          <div class="field"><label class="lbl" title="Years remaining on the current lease term" for="leaseRemaining">Lease Left (Yrs)</label><input class="inp" id="leaseRemaining" type="number" placeholder="12"></div>
         </div>
         <!-- Multi-tenant only -->
         <div id="multiTenantIncome" class="hidden">
           <div class="sdiv"></div>
           <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-            <div class="field"><label class="lbl" title="Probability the tenant renews at lease expiry">Renewal Prob.</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
-            <div class="field"><label class="lbl">Downtime (Months)</label><input class="inp" id="downtimeMonths" type="number" step="0.1" value="4"></div>
+            <div class="field"><label class="lbl" title="Probability the tenant renews at lease expiry" for="renewalProb">Renewal Prob.</label><div class="inp-suffix"><input class="inp" id="renewalProb" type="number" step="0.1" value="75"><span>%</span></div></div>
+            <div class="field"><label class="lbl" for="downtimeMonths">Downtime (Months)</label><input class="inp" id="downtimeMonths" type="number" step="0.1" value="4"></div>
           </div>
         </div>
         <div class="sdiv"></div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">CAM Reimb ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="camReimb" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Other Income ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherIncome" type="number" value="0"></div></div>
+          <div class="field"><label class="lbl" for="camReimb">CAM Reimb ($/SF/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="camReimb" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="otherIncome">Other Income ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherIncome" type="number" value="0"></div></div>
         </div>
       </div>
 
@@ -581,17 +583,17 @@ select.inp,input.inp{box-sizing:border-box;}
         </div>
         <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Leave Tenant Sales at $0 to disable. Common on restaurant &amp; anchor tenant leases — tenant pays base rent + a % of gross sales above a breakpoint.</p>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl" title="Tenant gross sales per square foot per year">Tenant Sales ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tenantSalesPSF" type="number" step="1" placeholder="0" oninput="onPctRentChange()"></div></div>
-          <div class="field"><label class="lbl" title="Annual growth in tenant sales">Sales Growth (%)</label><div class="inp-suffix"><input class="inp" id="salesGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" title="Tenant gross sales per square foot per year" for="tenantSalesPSF">Tenant Sales ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tenantSalesPSF" type="number" step="1" placeholder="0" oninput="onPctRentChange()"></div></div>
+          <div class="field"><label class="lbl" title="Annual growth in tenant sales" for="salesGrowth">Sales Growth (%)</label><div class="inp-suffix"><input class="inp" id="salesGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
         </div>
-        <div class="field"><label class="lbl">Percentage Rent Rate</label><div class="inp-suffix"><input class="inp" id="pctRentRate" type="number" step="0.1" value="6.0" oninput="onPctRentChange()"><span>%</span></div><p class="hint">Typical range: 4–8% of sales over breakpoint (restaurants/retail)</p></div>
-        <div class="field"><label class="lbl">Breakpoint Type</label>
+        <div class="field"><label class="lbl" for="pctRentRate">Percentage Rent Rate</label><div class="inp-suffix"><input class="inp" id="pctRentRate" type="number" step="0.1" value="6.0" oninput="onPctRentChange()"><span>%</span></div><p class="hint">Typical range: 4–8% of sales over breakpoint (restaurants/retail)</p></div>
+        <div class="field"><label class="lbl" for="breakpointType">Breakpoint Type</label>
           <select class="inp" id="breakpointType" onchange="onPctRentChange()">
             <option value="natural">Natural (Base Rent ÷ Pct Rate)</option>
             <option value="fixed">Fixed $ Breakpoint</option>
           </select></div>
         <div id="rowFixedBreakpoint" style="display:none;">
-          <div class="field"><label class="lbl">Fixed Breakpoint ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="fixedBreakpoint" type="number" placeholder="0"></div></div>
+          <div class="field"><label class="lbl" for="fixedBreakpoint">Fixed Breakpoint ($/yr)</label><div class="inp-prefix"><span>$</span><input class="inp" id="fixedBreakpoint" type="number" placeholder="0"></div></div>
         </div>
         <div id="pctRentPreview" class="loan-preview" style="display:none;">
           <div class="loan-row"><span>Breakpoint (Yr 1)</span><span id="pctRentBreakpointDisp">—</span></div>
@@ -606,20 +608,20 @@ select.inp,input.inp{box-sizing:border-box;}
           <span id="expenseNote" class="ml-1 text-xs font-normal normal-case text-gray-400">NNN → $0</span>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">RE Taxes</label><div class="inp-prefix"><span>$</span><input class="inp" id="realEstateTaxes" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Insurance</label><div class="inp-prefix"><span>$</span><input class="inp" id="insurance" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="realEstateTaxes">RE Taxes</label><div class="inp-prefix"><span>$</span><input class="inp" id="realEstateTaxes" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="insurance">Insurance</label><div class="inp-prefix"><span>$</span><input class="inp" id="insurance" type="number" step="0.01" value="0"></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">CAM / Maintenance</label><div class="inp-prefix"><span>$</span><input class="inp" id="camExpense" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Utilities</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilities" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="camExpense">CAM / Maintenance</label><div class="inp-prefix"><span>$</span><input class="inp" id="camExpense" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="utilities">Utilities</label><div class="inp-prefix"><span>$</span><input class="inp" id="utilities" type="number" step="0.01" value="0"></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Repairs &amp; Maint.</label><div class="inp-prefix"><span>$</span><input class="inp" id="repairsMaint" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Other OpEx</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherOpex" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="repairsMaint">Repairs &amp; Maint.</label><div class="inp-prefix"><span>$</span><input class="inp" id="repairsMaint" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="otherOpex">Other OpEx</label><div class="inp-prefix"><span>$</span><input class="inp" id="otherOpex" type="number" step="0.01" value="0"></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Mgmt Fee (% EGI)</label><div class="inp-suffix"><input class="inp" id="managementFee" type="number" step="0.1" value="0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Expense Growth</label><div class="inp-suffix"><input class="inp" id="expenseGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="managementFee">Mgmt Fee (% EGI)</label><div class="inp-suffix"><input class="inp" id="managementFee" type="number" step="0.1" value="0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="expenseGrowth">Expense Growth</label><div class="inp-suffix"><input class="inp" id="expenseGrowth" type="number" step="0.1" value="2.0"><span>%</span></div></div>
         </div>
       </div>
     </div>
@@ -631,18 +633,18 @@ select.inp,input.inp{box-sizing:border-box;}
           <div class="icard-icon" style="background:#f0f9ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#0369a1" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4"/></svg></div>
           Acquisition Costs
         </div>
-        <div class="field"><label class="lbl">Purchase Price</label><div class="inp-prefix"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="1,200,000" oninput="liveCalc()"></div></div>
+        <div class="field"><label class="lbl" for="purchasePrice">Purchase Price</label><div class="inp-prefix"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="1,200,000" oninput="liveCalc()"></div></div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Going-In Cap Rate</label><div class="inp-suffix"><input class="inp" id="goingInCap" type="number" readonly><span>%</span></div></div>
-          <div class="field"><label class="lbl">Closing Costs</label><div class="inp-suffix"><input class="inp" id="closingCosts" type="number" step="0.1" value="1.5"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="goingInCap">Going-In Cap Rate</label><div class="inp-suffix"><input class="inp" id="goingInCap" type="number" readonly><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="closingCosts">Closing Costs</label><div class="inp-suffix"><input class="inp" id="closingCosts" type="number" step="0.1" value="1.5"><span>%</span></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">TI Allowance ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tiAllowance" type="number" step="0.01" value="0"></div></div>
-          <div class="field"><label class="lbl">Leasing Comm.</label><div class="inp-suffix"><input class="inp" id="leasingComm" type="number" step="0.1" value="0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="tiAllowance">TI Allowance ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="tiAllowance" type="number" step="0.01" value="0"></div></div>
+          <div class="field"><label class="lbl" for="leasingComm">Leasing Comm.</label><div class="inp-suffix"><input class="inp" id="leasingComm" type="number" step="0.1" value="0"><span>%</span></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl" title="Capital reserves per square foot per year">Cap Reserves ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
-          <div class="field"><label class="lbl">CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalImprovements" type="number" value="0"></div></div>
+          <div class="field"><label class="lbl" title="Capital reserves per square foot per year" for="capitalReserves">Cap Reserves ($/SF)</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalReserves" type="number" step="0.01" value="0.10"></div></div>
+          <div class="field"><label class="lbl" for="capitalImprovements">CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="capitalImprovements" type="number" value="0"></div></div>
         </div>
       </div>
 
@@ -651,12 +653,12 @@ select.inp,input.inp{box-sizing:border-box;}
           <div class="icard-icon" style="background:#fdf4ff;"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#9333ea" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg></div>
           Financing
         </div>
-        <div class="field"><label class="lbl">Loan-to-Value</label><div class="inp-suffix"><input class="inp" id="loanToValue" type="number" value="65" oninput="liveCalc()"><span>%</span></div></div>
+        <div class="field"><label class="lbl" for="loanToValue">Loan-to-Value</label><div class="inp-suffix"><input class="inp" id="loanToValue" type="number" value="65" oninput="liveCalc()"><span>%</span></div></div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Interest Rate</label><div class="inp-suffix"><input class="inp" id="interestRate" type="number" step="0.01" value="6.75" oninput="liveCalc()"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Amortization (Yrs)</label><input class="inp" id="amortization" type="number" value="25" oninput="liveCalc()"></div>
+          <div class="field"><label class="lbl" for="interestRate">Interest Rate</label><div class="inp-suffix"><input class="inp" id="interestRate" type="number" step="0.01" value="6.75" oninput="liveCalc()"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="amortization">Amortization (Yrs)</label><input class="inp" id="amortization" type="number" value="25" oninput="liveCalc()"></div>
         </div>
-        <div class="field"><label class="lbl">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" value="10"></div>
+        <div class="field"><label class="lbl" for="loanTerm">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" value="10"></div>
         <div class="loan-preview">
           <div class="loan-row"><span>Loan Amount</span><span id="loanAmtDisp">—</span></div>
           <div class="loan-row"><span>Equity Required</span><span id="equityDisp">—</span></div>
@@ -678,18 +680,18 @@ select.inp,input.inp{box-sizing:border-box;}
           Investment Parameters
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Hold Period (Yrs)</label><input class="inp" id="holdPeriod" type="number" value="10"></div>
-          <div class="field"><label class="lbl">Exit Cap Rate</label><div class="inp-suffix"><input class="inp" id="terminalCapRate" type="number" step="0.01" value="7.25"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="holdPeriod">Hold Period (Yrs)</label><input class="inp" id="holdPeriod" type="number" value="10"></div>
+          <div class="field"><label class="lbl" for="terminalCapRate">Exit Cap Rate</label><div class="inp-suffix"><input class="inp" id="terminalCapRate" type="number" step="0.01" value="7.25"><span>%</span></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Sales Costs</label><div class="inp-suffix"><input class="inp" id="salesCosts" type="number" step="0.1" value="2.0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Mkt Appreciation</label><div class="inp-suffix"><input class="inp" id="marketValueGrowth" type="number" step="0.1" value="0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="salesCosts">Sales Costs</label><div class="inp-suffix"><input class="inp" id="salesCosts" type="number" step="0.1" value="2.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="marketValueGrowth">Mkt Appreciation</label><div class="inp-suffix"><input class="inp" id="marketValueGrowth" type="number" step="0.1" value="0"><span>%</span></div></div>
         </div>
         <div class="grid grid-cols-2 gap-2" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-          <div class="field"><label class="lbl">Discount Rate</label><div class="inp-suffix"><input class="inp" id="discountRate" type="number" step="0.1" value="7.0"><span>%</span></div></div>
-          <div class="field"><label class="lbl">Target IRR</label><div class="inp-suffix"><input class="inp" id="targetIRR" type="number" step="0.1" value="8.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="discountRate">Discount Rate</label><div class="inp-suffix"><input class="inp" id="discountRate" type="number" step="0.1" value="7.0"><span>%</span></div></div>
+          <div class="field"><label class="lbl" for="targetIRR">Target IRR</label><div class="inp-suffix"><input class="inp" id="targetIRR" type="number" step="0.1" value="8.0"><span>%</span></div></div>
         </div>
-        <div class="field"><label class="lbl">Year 1 CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="year1Budget" type="number" value="0"></div></div>
+        <div class="field"><label class="lbl" for="year1Budget">Year 1 CapEx Budget</label><div class="inp-prefix"><span>$</span><input class="inp" id="year1Budget" type="number" value="0"></div></div>
       </div>
 
       <div class="icard">
@@ -698,11 +700,11 @@ select.inp,input.inp{box-sizing:border-box;}
           Deal Notes &amp; Flags
         </div>
         <div style="display:flex;gap:16px;margin-bottom:10px;flex-wrap:wrap;">
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="flag1031" style="accent-color:#0043ce;"> 1031 Exchange</label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="flagCostSeg" style="accent-color:#0043ce;"> Cost Segregation</label>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;"><input type="checkbox" id="flagSLB" style="accent-color:#0043ce;"> Sale-Leaseback</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;" for="flag1031"><input type="checkbox" id="flag1031" style="accent-color:#0043ce;"> 1031 Exchange</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;" for="flagCostSeg"><input type="checkbox" id="flagCostSeg" style="accent-color:#0043ce;"> Cost Segregation</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;" for="flagSLB"><input type="checkbox" id="flagSLB" style="accent-color:#0043ce;"> Sale-Leaseback</label>
         </div>
-        <textarea class="inp" id="dealNotes" rows="4" style="resize:vertical;font-size:13px;" placeholder="Corporate NNN guarantee, market context, tenant details, broker notes..."></textarea>
+        <textarea class="inp" id="dealNotes" aria-label="Deal notes" rows="4" style="resize:vertical;font-size:13px;" placeholder="Corporate NNN guarantee, market context, tenant details, broker notes..."></textarea>
       </div>
 
       <button onclick="calculate()" class="btn-navy w-full py-3.5 text-base font-semibold no-print" style="border-radius:10px;">
@@ -821,7 +823,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -832,6 +834,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>
@@ -2091,11 +2094,11 @@ function showToast(msg){
     <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">💾 Save this deal</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give it a name to find it later. Stored in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealName">Deal Name</label>
       <input id="dealName" type="text" placeholder="e.g. My Deal Analysis" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealAddress">Address / Location (optional)</label>
       <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">

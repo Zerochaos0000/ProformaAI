@@ -4,7 +4,7 @@ Run before every upload:
   python3 tests/payoff-tests.py    # Mortgage Payoff vs an independent Python model (goal mode, invest comparison)
   python3 tests/rentvsbuy-tests.py # Rent vs Own PMI-by-credit-score + selling-cost input
   python3 tests/hero-tests.py      # homepage hero: home-buyer row, tab toggle, sample-card math
-  python3 tests/align-audit.py     # every input row in all 9 tools: paired boxes must sit at the same height
+  python3 tests/align-audit.py     # every input row in all 10 tools: paired boxes must sit at the same height
   python3 tests/site-audit.py      # whole site: links, assets, anchors, sitemap; all tools Demo + every tab + Excel export; NaN scan; mobile overflow
 
   python3 tests/newcalc-tests.py   # House Hack, Refinance, Save-for-down-payment pages vs independent math

@@ -244,7 +244,7 @@ select.inp,input.inp{box-sizing:border-box;}
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -277,6 +277,7 @@ select.inp,input.inp{box-sizing:border-box;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -328,6 +329,7 @@ select.inp,input.inp{box-sizing:border-box;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -397,75 +399,75 @@ select.inp,input.inp{box-sizing:border-box;}
       <div class="unit-sec">
         <p style="font-size:11px;font-weight:700;color:#0043ce;margin-bottom:8px;">Studio / Efficiency</p>
         <div class="g2" style="gap:8px;">
-          <div class="f"><label class="lbl"># Units</label><input class="inp" id="studioUnits" type="number" placeholder="0"></div>
-          <div class="f"><label class="lbl">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="studioRent" type="number" placeholder="0"></div></div>
+          <div class="f"><label class="lbl" for="studioUnits"># Units</label><input class="inp" id="studioUnits" type="number" placeholder="0"></div>
+          <div class="f"><label class="lbl" for="studioRent">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="studioRent" type="number" placeholder="0"></div></div>
         </div>
       </div>
       <div class="unit-sec">
         <p style="font-size:11px;font-weight:700;color:#0043ce;margin-bottom:8px;">1-Bedroom</p>
         <div class="g2" style="gap:8px;">
-          <div class="f"><label class="lbl"># Units</label><input class="inp" id="oneBedUnits" type="number" placeholder="0"></div>
-          <div class="f"><label class="lbl">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent1Bed" type="number" placeholder="0"></div></div>
+          <div class="f"><label class="lbl" for="oneBedUnits"># Units</label><input class="inp" id="oneBedUnits" type="number" placeholder="0"></div>
+          <div class="f"><label class="lbl" for="rent1Bed">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent1Bed" type="number" placeholder="0"></div></div>
         </div>
       </div>
       <div class="unit-sec">
         <p style="font-size:11px;font-weight:700;color:#0043ce;margin-bottom:8px;">2-Bedroom</p>
         <div class="g2" style="gap:8px;">
-          <div class="f"><label class="lbl"># Units</label><input class="inp" id="twoBedUnits" type="number" placeholder="0"></div>
-          <div class="f"><label class="lbl">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent2Bed" type="number" placeholder="0"></div></div>
+          <div class="f"><label class="lbl" for="twoBedUnits"># Units</label><input class="inp" id="twoBedUnits" type="number" placeholder="0"></div>
+          <div class="f"><label class="lbl" for="rent2Bed">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent2Bed" type="number" placeholder="0"></div></div>
         </div>
       </div>
       <div class="unit-sec">
         <p style="font-size:11px;font-weight:700;color:#0043ce;margin-bottom:8px;">3-Bedroom+</p>
         <div class="g2" style="gap:8px;">
-          <div class="f"><label class="lbl"># Units</label><input class="inp" id="threeBedUnits" type="number" placeholder="0"></div>
-          <div class="f"><label class="lbl">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent3Bed" type="number" placeholder="0"></div></div>
+          <div class="f"><label class="lbl" for="threeBedUnits"># Units</label><input class="inp" id="threeBedUnits" type="number" placeholder="0"></div>
+          <div class="f"><label class="lbl" for="rent3Bed">Rent/Unit/Mo ($)</label><div class="inp-p"><span>$</span><input class="inp" id="rent3Bed" type="number" placeholder="0"></div></div>
         </div>
       </div>
-      <div class="f"><label class="lbl">Property Name / Address</label><input class="inp" id="propName" type="text" placeholder="e.g. Riverside Apartments – Austin, TX"></div>
-      <div class="f"><label class="lbl">Other Income ($/yr) <span style="font-weight:400;text-transform:none;font-size:9px;">parking, laundry, storage</span></label><div class="inp-p"><span>$</span><input class="inp" id="otherIncome" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="propName">Property Name / Address</label><input class="inp" id="propName" type="text" placeholder="e.g. Riverside Apartments – Austin, TX"></div>
+      <div class="f"><label class="lbl" for="otherIncome">Other Income ($/yr) <span style="font-weight:400;text-transform:none;font-size:9px;">parking, laundry, storage</span></label><div class="inp-p"><span>$</span><input class="inp" id="otherIncome" type="number" placeholder="0"></div></div>
     </div>
 
     <!-- Income, Vacancy & Hold -->
     <div class="card">
       <p class="sec">💰 Income &amp; Hold Assumptions</p>
-      <div class="f"><label class="lbl">Vacancy Rate (%)</label><div class="inp-s"><input class="inp" id="vacancyRate" type="number" step="0.5" placeholder="5.0"><span>%</span></div><p class="hint">5–7% stabilized · 10–15% value-add</p></div>
-      <div class="f"><label class="lbl">Annual Rent Growth (%)</label><div class="inp-s"><input class="inp" id="rentGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">Yardi Matrix 2025 forecast: 2.4% A/B, 1.7% C</p></div>
-      <div class="f"><label class="lbl">Annual Expense Growth (%)</label><div class="inp-s"><input class="inp" id="expGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">2025: insurance &amp; taxes driving costs up</p></div>
-      <div class="f"><label class="lbl">Hold Period (Years)</label><input class="inp" id="holdPeriod" type="number" placeholder="5"></div>
-      <div class="f"><label class="lbl">Exit Cap Rate (%)</label><div class="inp-s"><input class="inp" id="exitCap" type="number" step="0.25" placeholder="5.50"><span>%</span></div><p class="hint">Usually 25–50 bps above going-in</p></div>
-      <div class="f"><label class="lbl">Selling Costs at Exit (%)</label><div class="inp-s"><input class="inp" id="sellCosts" type="number" step="0.25" placeholder="2.0"><span>%</span></div></div>
-      <div class="f"><label class="lbl">Discount Rate (NPV) (%)</label><div class="inp-s"><input class="inp" id="discRate" type="number" step="0.25" placeholder="7.0"><span>%</span></div></div>
-      <div class="f"><label class="lbl">Target IRR (%)</label><div class="inp-s"><input class="inp" id="targetIRR" type="number" step="0.5" placeholder="15.0"><span>%</span></div><p class="hint">Value-add: 12–18% · Core: 8–12%</p></div>
+      <div class="f"><label class="lbl" for="vacancyRate">Vacancy Rate (%)</label><div class="inp-s"><input class="inp" id="vacancyRate" type="number" step="0.5" placeholder="5.0"><span>%</span></div><p class="hint">5–7% stabilized · 10–15% value-add</p></div>
+      <div class="f"><label class="lbl" for="rentGrowth">Annual Rent Growth (%)</label><div class="inp-s"><input class="inp" id="rentGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">Yardi Matrix 2025 forecast: 2.4% A/B, 1.7% C</p></div>
+      <div class="f"><label class="lbl" for="expGrowth">Annual Expense Growth (%)</label><div class="inp-s"><input class="inp" id="expGrowth" type="number" step="0.25" placeholder="3.0"><span>%</span></div><p class="hint">2025: insurance &amp; taxes driving costs up</p></div>
+      <div class="f"><label class="lbl" for="holdPeriod">Hold Period (Years)</label><input class="inp" id="holdPeriod" type="number" placeholder="5"></div>
+      <div class="f"><label class="lbl" for="exitCap">Exit Cap Rate (%)</label><div class="inp-s"><input class="inp" id="exitCap" type="number" step="0.25" placeholder="5.50"><span>%</span></div><p class="hint">Usually 25–50 bps above going-in</p></div>
+      <div class="f"><label class="lbl" for="sellCosts">Selling Costs at Exit (%)</label><div class="inp-s"><input class="inp" id="sellCosts" type="number" step="0.25" placeholder="2.0"><span>%</span></div></div>
+      <div class="f"><label class="lbl" for="discRate">Discount Rate (NPV) (%)</label><div class="inp-s"><input class="inp" id="discRate" type="number" step="0.25" placeholder="7.0"><span>%</span></div></div>
+      <div class="f"><label class="lbl" for="targetIRR">Target IRR (%)</label><div class="inp-s"><input class="inp" id="targetIRR" type="number" step="0.5" placeholder="15.0"><span>%</span></div><p class="hint">Value-add: 12–18% · Core: 8–12%</p></div>
     </div>
 
     <!-- Operating Expenses -->
     <div class="card">
       <p class="sec">📋 Operating Expenses ($/yr)</p>
       <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Total annual amounts. Per-unit benchmarks shown in results. Target OER: 40–55% of EGI.</p>
-      <div class="f"><label class="lbl">Property Taxes</label><div class="inp-p"><span>$</span><input class="inp" id="propertyTaxes" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Insurance</label><div class="inp-p"><span>$</span><input class="inp" id="insurance" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Utilities (Common Area)</label><div class="inp-p"><span>$</span><input class="inp" id="utilities" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Repairs &amp; Maintenance</label><div class="inp-p"><span>$</span><input class="inp" id="maintenance" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Property Management</label><div class="inp-p"><span>$</span><input class="inp" id="management" type="number" placeholder="0"></div><p class="hint">Or use 6–10% of EGI as guideline</p></div>
-      <div class="f"><label class="lbl">Payroll / Staff</label><div class="inp-p"><span>$</span><input class="inp" id="staff" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Supplies / Marketing</label><div class="inp-p"><span>$</span><input class="inp" id="supplies" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Reserves &amp; Misc</label><div class="inp-p"><span>$</span><input class="inp" id="misc" type="number" placeholder="0"></div><p class="hint">~$250–500/unit/yr for older properties</p></div>
+      <div class="f"><label class="lbl" for="propertyTaxes">Property Taxes</label><div class="inp-p"><span>$</span><input class="inp" id="propertyTaxes" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="insurance">Insurance</label><div class="inp-p"><span>$</span><input class="inp" id="insurance" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="utilities">Utilities (Common Area)</label><div class="inp-p"><span>$</span><input class="inp" id="utilities" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="maintenance">Repairs &amp; Maintenance</label><div class="inp-p"><span>$</span><input class="inp" id="maintenance" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="management">Property Management</label><div class="inp-p"><span>$</span><input class="inp" id="management" type="number" placeholder="0"></div><p class="hint">Or use 6–10% of EGI as guideline</p></div>
+      <div class="f"><label class="lbl" for="staff">Payroll / Staff</label><div class="inp-p"><span>$</span><input class="inp" id="staff" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="supplies">Supplies / Marketing</label><div class="inp-p"><span>$</span><input class="inp" id="supplies" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="misc">Reserves &amp; Misc</label><div class="inp-p"><span>$</span><input class="inp" id="misc" type="number" placeholder="0"></div><p class="hint">~$250–500/unit/yr for older properties</p></div>
     </div>
 
     <!-- Acquisition & Financing -->
     <div class="card">
       <p class="sec">🏦 Acquisition &amp; Financing</p>
-      <div class="f"><label class="lbl">Purchase Price ($)</label><div class="inp-p"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Loan Amount ($)</label><div class="inp-p"><span>$</span><input class="inp" id="loanAmount" type="number" placeholder="0"></div></div>
-      <div class="f"><label class="lbl">Interest Rate (%/yr)</label><div class="inp-s"><input class="inp" id="interestRate" type="number" step="0.25" placeholder="6.50"><span>%</span></div><p class="hint">Agency (Fannie/Freddie) ~6.0–7.0% 2025</p></div>
+      <div class="f"><label class="lbl" for="purchasePrice">Purchase Price ($)</label><div class="inp-p"><span>$</span><input class="inp" id="purchasePrice" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="loanAmount">Loan Amount ($)</label><div class="inp-p"><span>$</span><input class="inp" id="loanAmount" type="number" placeholder="0"></div></div>
+      <div class="f"><label class="lbl" for="interestRate">Interest Rate (%/yr)</label><div class="inp-s"><input class="inp" id="interestRate" type="number" step="0.25" placeholder="6.50"><span>%</span></div><p class="hint">Agency (Fannie/Freddie) ~6.0–7.0% 2025</p></div>
       <div class="g2" style="gap:8px;">
-        <div class="f"><label class="lbl">Amortization (Yrs)</label><input class="inp" id="amortYears" type="number" placeholder="30"></div>
-        <div class="f"><label class="lbl">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" placeholder="10"></div>
+        <div class="f"><label class="lbl" for="amortYears">Amortization (Yrs)</label><input class="inp" id="amortYears" type="number" placeholder="30"></div>
+        <div class="f"><label class="lbl" for="loanTerm">Loan Term (Yrs)</label><input class="inp" id="loanTerm" type="number" placeholder="10"></div>
       </div>
       <div class="g2" style="gap:8px;">
-        <div class="f"><label class="lbl">Closing Costs (%)</label><div class="inp-s"><input class="inp" id="closingCostPct" type="number" step="0.25" placeholder="1.5"><span>%</span></div></div>
-        <div class="f"><label class="lbl">CapEx Budget ($)</label><div class="inp-p"><span>$</span><input class="inp" id="capexBudget" type="number" placeholder="0"></div></div>
+        <div class="f"><label class="lbl" for="closingCostPct">Closing Costs (%)</label><div class="inp-s"><input class="inp" id="closingCostPct" type="number" step="0.25" placeholder="1.5"><span>%</span></div></div>
+        <div class="f"><label class="lbl" for="capexBudget">CapEx Budget ($)</label><div class="inp-p"><span>$</span><input class="inp" id="capexBudget" type="number" placeholder="0"></div></div>
       </div>
       <!-- Live loan preview -->
       <div class="lpv">
@@ -482,12 +484,12 @@ select.inp,input.inp{box-sizing:border-box;}
       <p class="sec">🔨 Value-Add Renovation Program</p>
       <p style="font-size:10px;color:#94a3b8;margin-bottom:10px;">Optional. Leave Units to Renovate at 0 for a stabilized/no-renovation deal.</p>
       <div class="g2" style="gap:8px;">
-        <div class="f"><label class="lbl">Units to Renovate</label><input class="inp" id="renoUnits" type="number" placeholder="0"></div>
-        <div class="f"><label class="lbl">Pace (units/yr)</label><input class="inp" id="renoPacePerYear" type="number" placeholder="12"></div>
+        <div class="f"><label class="lbl" for="renoUnits">Units to Renovate</label><input class="inp" id="renoUnits" type="number" placeholder="0"></div>
+        <div class="f"><label class="lbl" for="renoPacePerYear">Pace (units/yr)</label><input class="inp" id="renoPacePerYear" type="number" placeholder="12"></div>
       </div>
       <div class="g2" style="gap:8px;">
-        <div class="f"><label class="lbl">Cost per Unit ($)</label><div class="inp-p"><span>$</span><input class="inp" id="renoCostPerUnit" type="number" placeholder="10,000"></div></div>
-        <div class="f"><label class="lbl">Rent Premium ($/mo/unit)</label><div class="inp-p"><span>$</span><input class="inp" id="renoPremium" type="number" placeholder="150"></div></div>
+        <div class="f"><label class="lbl" for="renoCostPerUnit">Cost per Unit ($)</label><div class="inp-p"><span>$</span><input class="inp" id="renoCostPerUnit" type="number" placeholder="10,000"></div></div>
+        <div class="f"><label class="lbl" for="renoPremium">Rent Premium ($/mo/unit)</label><div class="inp-p"><span>$</span><input class="inp" id="renoPremium" type="number" placeholder="150"></div></div>
       </div>
       <p class="hint">Typical value-add: $8k–15k/unit for a light interior renovation (flooring, counters, fixtures, appliances), targeting $100–250/mo premium. Renovation cost is spent as cash flow during the years the work happens — not added to Day-1 equity.</p>
       <div style="margin-top:14px;text-align:center;">
@@ -598,7 +600,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -609,6 +611,7 @@ select.inp,input.inp{box-sizing:border-box;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>
@@ -1713,11 +1716,11 @@ document.getElementById('saveModal')?.addEventListener('click', function(e){
     <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">💾 Save this deal</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;">Give this deal a name to find it later. Saved locally in your browser — no account needed.</p>
     <div style="margin-bottom:12px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Deal Name</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealName">Deal Name</label>
       <input id="dealName" type="text" placeholder="e.g. Austin 72-Unit Value-Add" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="margin-bottom:16px;">
-      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;">Address / Location (optional)</label>
+      <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;display:block;margin-bottom:4px;" for="dealAddress">Address / Location (optional)</label>
       <input id="dealAddress" type="text" placeholder="e.g. 123 Main St, Austin TX" style="width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;outline:none;">
     </div>
     <div style="display:flex;gap:10px;">

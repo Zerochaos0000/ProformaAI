@@ -236,7 +236,7 @@ select.inp{height:38px;}
 }
 </style>
 
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body>
 
@@ -269,6 +269,7 @@ select.inp{height:38px;}
               <a class="repro-ddi" href="index-househack">House Hack Calculator</a>
               <a class="repro-ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="repro-ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="repro-ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -320,6 +321,7 @@ select.inp{height:38px;}
     <a href="index-househack" class="repro-mob-item">House Hack Calculator</a>
     <a href="index-refinance" class="repro-mob-item">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" class="repro-mob-item">Mortgage Payoff</a>
+    <a href="index-energy" class="repro-mob-item">Home Energy Upgrades</a>
     <div class="repro-mob-section">Learn</div>
     <a href="how-much-house-can-i-afford" class="repro-mob-item">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" class="repro-mob-item">FHA vs. Conventional</a>
@@ -363,21 +365,21 @@ select.inp{height:38px;}
       <div class="card" style="margin-bottom:16px;">
         <div class="ch"><div class="ci" style="background:#dbeafe;">🎯</div><span class="ct">Your Goal</span></div>
         <div class="g2">
-          <div class="f"><label class="lb">Home Price You Want ($)</label><div class="p"><span>$</span><input class="inp" id="pr" type="number" placeholder="400,000" oninput="upd()"></div></div>
-          <div class="f"><label class="lb">Down Payment (%)</label><div class="s"><input class="inp" id="dp" type="number" step="0.5" placeholder="5" oninput="upd()"><span>%</span></div></div>
+          <div class="f"><label class="lb" for="pr">Home Price You Want ($)</label><div class="p"><span>$</span><input class="inp" id="pr" type="number" placeholder="400,000" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="dp">Down Payment (%)</label><div class="s"><input class="inp" id="dp" type="number" step="0.5" placeholder="5" oninput="upd()"><span>%</span></div></div>
         </div>
         <div style="margin:-4px 0 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><span class="hint" style="margin:0 4px 0 0;">Down payment quick picks:</span><button type="button" class="chip" onclick="setDp(3.5)">3.5% (FHA)</button><button type="button" class="chip" onclick="setDp(5)">5%</button><button type="button" class="chip" onclick="setDp(10)">10%</button><button type="button" class="chip" onclick="setDp(20)">20%</button></div>
         <div class="g2">
-          <div class="f"><label class="lb">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Usually 2–5%, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate. We add it to your goal.</p></div>
-          <div class="f"><label class="lb">Cash Saved So Far ($)</label><div class="p"><span>$</span><input class="inp" id="sv" type="number" placeholder="0" oninput="upd()"></div></div>
+          <div class="f"><label class="lb" for="cc">Closing Costs (% of price)</label><div class="s"><input class="inp" id="cc" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Usually 2–5%, but it varies a lot by state: some states charge transfer taxes and others don't. Ask a lender or Realtor for a local estimate. We add it to your goal.</p></div>
+          <div class="f"><label class="lb" for="sv">Cash Saved So Far ($)</label><div class="p"><span>$</span><input class="inp" id="sv" type="number" placeholder="0" oninput="upd()"></div></div>
         </div>
       </div>
       <div class="card">
         <div class="ch"><div class="ci" style="background:#dcfce7;">📈</div><span class="ct">Your Savings Plan</span></div>
-        <div class="f"><label class="lb">You Can Save Each Month ($)</label><div class="p"><span>$</span><input class="inp" id="mo" type="number" placeholder="1,000" oninput="upd()"></div></div>
+        <div class="f"><label class="lb" for="mo">You Can Save Each Month ($)</label><div class="p"><span>$</span><input class="inp" id="mo" type="number" placeholder="1,000" oninput="upd()"></div></div>
         <div class="g2">
-          <div class="f"><label class="lb">Savings Interest (% / yr)</label><div class="s"><input class="inp" id="rt" type="number" step="0.1" placeholder="4.0" oninput="upd()"><span>%</span></div><p class="hint">A high-yield savings account or CDs. Rates change — check yours. Use 0 if unsure.</p></div>
-          <div class="f"><label class="lb">Price Growth (% / yr)</label><div class="s"><input class="inp" id="pg" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Prices keep moving while you save. Long-run U.S. averages are roughly 3–4%, but local markets vary and can fall.</p></div>
+          <div class="f"><label class="lb" for="rt">Savings Interest (% / yr)</label><div class="s"><input class="inp" id="rt" type="number" step="0.1" placeholder="4.0" oninput="upd()"><span>%</span></div><p class="hint">A high-yield savings account or CDs. Rates change — check yours. Use 0 if unsure.</p></div>
+          <div class="f"><label class="lb" for="pg">Price Growth (% / yr)</label><div class="s"><input class="inp" id="pg" type="number" step="0.1" placeholder="3.0" oninput="upd()"><span>%</span></div><p class="hint">Prices keep moving while you save. Long-run U.S. averages are roughly 3–4%, but local markets vary and can fall.</p></div>
         </div>
       </div>
     </div>
@@ -417,7 +419,7 @@ select.inp{height:38px;}
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p>Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="repro-ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="repro-ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="repro-ft-lbl">Tools</div>
@@ -428,6 +430,7 @@ select.inp{height:38px;}
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>

@@ -1,0 +1,31 @@
+REProforma - update (28 Nov 2026)
+Upload EVERYTHING in this folder to the repo root (replace existing files). tests/ and build/ are optional (keep in repo).
+Required shared files: site-assumptions.js, repro-engine.js, share.js (new).
+
+NEW pages (5): how-much-house-can-i-afford, fha-vs-conventional-loan, is-refinancing-worth-it, what-is-house-hacking, methodology.
+NEW file: share.js - the "Copy link" button on the 6 home-buyer tools (Affordability, Rent vs. Own, Mortgage Payoff, House Hack, Refinance, Save-down). The numbers live after the "#" in the link, so they are never sent anywhere.
+TYPOGRAPHY: one font (Geist) everywhere; same footer and menu sizes on every page; all 10 tools share one header size, label size and button size; all reading pages (guides, About, Privacy, Terms, Green Impact) share one title and heading size. The 5 new guide pages now use the same page design as the investor guides. build/normalize_type.py records the standard sizes; tests/font-tests.py enforces them.
+CHANGED: every page (Learn menu, mobile menu, footer now list the new pages; Google Analytics no longer receives the "#" part of a URL), index.html (home-buyer guides on the homepage), the 9 calculators (a "Learn more" row), privacy.html (note about shared links), sitemap.xml (26 URLs), GA4_Event_Reference.md.
+
+Yearly refresh (each November): edit site-assumptions.js (asOf, reviewed, limits, rates), then run
+   node tests/run-tests.js
+   python3 build/guides.py      <- rewrites the 5 guide/methodology pages so their example numbers match the engine
+   python3 tests/guides-tests.py (fails if the guides are out of date)
+
+MOBILE FIXES (Nov 29): phone menu now scrolls (all 26 pages); Land tool Lot Mix box no longer squeezed; Affordability, Land, Mortgage Payoff, Multifamily, Rent vs Own get side padding on phones; larger footer/chip tap areas; home-page card footers aligned. Upload ALL changed .html files (every page changed).
+
+CLAIMS CLEAN-UP (Nov 29): green-impact.html rewritten to describe only what exists (Energy Efficiency section in the Affordability tool) and to say what is not modeled (LEED, green financing, climate/insurance risk, tree canopy). Removed unverified Deep Roots partnership/research statements. index.html: replaced the "ChatGPT hallucinates numbers" and Argus price/learning-time claims with neutral wording; comparison table uses "~ varies" for AI chatbots; "All 6 Tools" -> "All 10 Tools"; CBRE Q1 -> H1 2026; card title "Where Greener Choices Change the Money Math". Upload green-impact.html and index.html.
+Argus column and named-competitor card removed from index.html (Nov 29): table now compares AI chatbot, Zillow/Bankrate, REProforma; card is 'vs. enterprise software'.
+
+MIKE'S FEEDBACK (Dec 1): index-affordability.html (front/back ratio explanation + asterisks, removed "leave blank to estimate", closing-cost and property-tax state notes), index-rentvsbuy.html ("Try an example" button, home value after hold period shown for reference, non-money benefits note, state notes), index-househack.html and index-savedown.html (state notes). Tests updated to find the example button by its onclick. Upload those 4 files.
+
+RENT ESTIMATE (Dec 22): what-is-house-hacking.html has a new "How to estimate the rent" section (no product endorsed); index-househack.html rent hint links to it. All 26 pages got a tiny style change (anchor links no longer hide under the sticky menu), so upload every .html file.
+
+REVIEW FIXES (Dec 26) — every .html file changed, upload them all:
+- Affordability: payment breakdown / DTI / pie now say they are at the lender-standard price; cash box shows the monthly payment at the chosen price; "approved but tight" -> "estimated high end".
+- Privacy wording: "data never leaves your browser" replaced everywhere by "inputs are not stored on our servers; anonymous analytics apply"; privacy.html lists exactly what analytics receive (two events carry a rounded number).
+- Investor guide: cap-rate numbers relabelled to CBRE Q4 2025 Multifamily Underwriting Survey (that is where 4.75% / 5.26% / 5.38% / 9.36% come from) with a source link; homepage no longer says H1 2026 benchmarks are "built in".
+- Accessibility: every form field now has a label tied to it (tests/a11y-audit.py, build/a11y_labels.py).
+- "The Deep Roots Project" -> "Deep Roots Community Foundation" (about.html, green-impact.html). Confirm this is the official name.
+
+NEW TOOL (Dec 27): Home Energy Upgrades calculator (index-energy.html) — payback, savings over the years you own, and monthly cash flow if financed, for up to 4 upgrades (solar, heat pump, insulation, windows, other). Costs and savings are entered by the user (no prices guessed); no federal credit counted (25C/25D ended 12/31/2025). Reference averages link to ENERGY STAR, DOE, NREL, EIA, IRS. Linked from every Tools menu, mobile menu and footer, a new homepage card ("10 tools"), sitemap.xml. UPLOAD EVERY .html FILE plus: index-energy.html (new), site-assumptions.js, repro-engine.js, sitemap.xml. Green Impact and Methodology pages now describe it. New GA tool value: home_energy_upgrades (no numbers sent).

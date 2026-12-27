@@ -78,6 +78,22 @@
       minScore: 620
     },
 
+    /* ── Home energy upgrades calculator (planning assumptions the user can change) ────────
+       Sources: see the energy page (EIA, ENERGY STAR, DOE, NREL, IRS). Federal credits 25C/25D ended 12/31/2025. */
+    energy: {
+      reviewed: '2026-12-27',
+      priceGrowthPct: 2.0,        // yearly rise in what a unit of energy costs. EIA: US residential electricity rose ~3.5%/yr 2016–2025; we default lower
+      solarDeclinePct: 0.5,       // NREL: median PV output decline ≈ 0.5% per year
+      yearsOwned: 10,
+      lifeYears: { solar: 20, heatpump: 15, insulation: 20, windows: 20, other: 15 },   // planning figures, not guarantees (heat pump ≈15 yrs per EnergySage)
+      refSealInsulatePct: 15,     // ENERGY STAR: avg % of heating & cooling cost saved by air sealing + attic/crawl/basement insulation
+      refWindowsPct: 12,          // ENERGY STAR: avg % of household energy bills saved replacing old, drafty windows with certified ones
+      refSealRange: [7, 20],      // ENERGY STAR: range of heating & cooling savings from sealing + insulating, by climate zone
+      refWindowSingle: [11, 12],  // ENERGY STAR (Oct 2023 table): % of whole-home energy cost saved replacing single-pane windows
+      refWindowDouble: [6, 8],    // same table, replacing double-pane clear-glass windows
+      loanTermYears: 10           // planning default only; the user enters their own loan rate (no rate is assumed)
+    },
+
     /* ── Rules of thumb used in the planning tools (not law — adjustable assumptions) ───── */
     planning: {
       closingCostPct: 3.0,        // % of price (typical 2–5%)

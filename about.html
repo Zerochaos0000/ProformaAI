@@ -413,7 +413,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     page_location: window.location.href.split('#')[0]
   });
 </script>
-<style id="mobile-fix">#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
+<style id="mobile-fix">h2[id],h3[id]{scroll-margin-top:84px;}#mob-menu,.repro-mob-menu{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}@media(max-width:640px){.ft-links,.repro-ft-links{gap:0!important;}.ft-links a,.repro-ft-links a{display:block;padding:6px 0;}}@media(pointer:coarse){.chip{min-height:32px;display:inline-flex;align-items:center;}.btn-outline,.btn-green{min-height:34px;}}</style>
 </head>
 <body class="doc">
 <nav class="nav">
@@ -445,6 +445,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
               <a class="ddi" href="index-househack">House Hack Calculator</a>
               <a class="ddi" href="index-refinance">Refinance Break-Even</a>
               <a class="ddi" href="index-mortgage-payoff">Mortgage Payoff</a>
+              <a class="ddi" href="index-energy">Home Energy Upgrades</a>
             </div>
           </div>
         </div>
@@ -497,6 +498,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <a href="index-househack" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">House Hack Calculator</a>
     <a href="index-refinance" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Refinance Break-Even</a>
     <a href="index-mortgage-payoff" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Mortgage Payoff</a>
+    <a href="index-energy" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">Home Energy Upgrades</a>
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px;">Learn</div>
     <a href="how-much-house-can-i-afford" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">How Much House Can I Afford?</a>
     <a href="fha-vs-conventional-loan" style="display:block;padding:7px 0;font-size:13px;color:var(--ink2);">FHA vs. Conventional</a>
@@ -540,13 +542,13 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
     <div class="info-tile">
       <div class="info-tile-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/></svg></div>
       <div class="info-tile-title">Market Research</div>
-      <div class="info-tile-desc">CBRE Q1 2026 benchmarks for cap rates, DSCR, IRR targets, and rent growth</div>
+      <div class="info-tile-desc">CBRE survey benchmarks for cap rates, DSCR, IRR targets, and rent growth</div>
     </div>
   </div>
 
   <h2>How Our Calculations Work</h2>
-  <p>Every tool on REProforma runs entirely in your browser using JavaScript — no data is sent to any server. Inputs stay on your device and can be saved locally as "deals" for future reference.</p>
-  <p>Our underwriting models follow institutional-grade frameworks: DSCR sizing from agency lending guidelines (Fannie Mae, Freddie Mac), IRR calculations using standard discounted cash flow methodology, and cap rate benchmarks sourced from CBRE's Q1 2026 market data.</p>
+  <p>Every tool on REProforma runs its calculations in your browser using JavaScript, so the numbers you enter are not stored on our servers. Inputs can be saved locally on your device as "deals" for future reference. We use anonymous analytics to count visits and tool usage; see the <a href="privacy">privacy page</a> for exactly what is sent.</p>
+  <p>Our underwriting models follow institutional-grade frameworks: DSCR sizing from agency lending guidelines (Fannie Mae, Freddie Mac), IRR calculations using standard discounted cash flow methodology, and cap rate benchmarks referenced from CBRE's published market surveys.</p>
 
   <h2 id="recommendations">Recommendations</h2>
   <p>Shared with permission from people who have used REProforma or followed its development.</p>
@@ -562,7 +564,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
 
   <h2>Founder</h2>
   <p>REProforma was created by Dhruv Pratapagiri, a high school student with a passion for real estate, finance, technology, and community development. The platform started as a project to understand real estate investment analysis and grew into a broader platform focused on making financial tools accessible to everyday users.</p>
-  <p>Dhruv is also the founder of <a href="https://www.thedeeproots.org">The Deep Roots Project</a>, a sustainability initiative focused on environmental awareness and tree planting in local communities.</p>
+  <p>Dhruv is also the founder of <a href="https://www.thedeeproots.org">Deep Roots Community Foundation</a>, a sustainability initiative focused on environmental awareness and tree planting in local communities.</p>
 
 </div>
 <section class="contact-sec" id="contact">
@@ -590,7 +592,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <span style="font-family:'Geist',system-ui,sans-serif;font-size:16px;font-weight:800;color:white;letter-spacing:-.4px;line-height:1;">RE<span style="font-weight:400;">Proforma</span></span>
         </a>
         <p class="ft-p">Free institutional-grade real estate investment tools. Browser-based. Assumptions updated annually.</p>
-        <p class="ft-note">All calculations run locally. Your data never leaves your device.</p>
+        <p class="ft-note">Calculations run in your browser; your inputs are not stored on our servers. Anonymous usage analytics apply (see Privacy).</p>
       </div>
       <div>
         <div class="ft-lbl">Tools</div>
@@ -601,6 +603,7 @@ footer{background:#07101f;border-top:1px solid rgba(255,255,255,.07);padding:56p
           <a href="index-affordability">Affordability</a>
           <a href="index-rentvsbuy">Rent vs. Own</a>
           <a href="index-mortgage-payoff">Mortgage Payoff</a>
+          <a href="index-energy">Home Energy Upgrades</a>
           <a href="index-househack">House Hack Calculator</a>
           <a href="index-refinance">Refinance Break-Even</a>
           <a href="index-savedown">Down Payment Savings</a>

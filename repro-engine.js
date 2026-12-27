@@ -272,13 +272,72 @@
              flags: flags, cash: cash, vsRent: (o.currentRent > 0 ? o.currentRent - netCost : null) };
   }
 
+
+  /* ── Home energy upgrades: payback, savings over the years you own, and paying cash vs. financing ──────
+     o: { upgrades:[{cost, incentive, savings (year-1 $), life (years), decline (decimal per year)}],
+          priceGrowth (decimal per year), years (years you will own), financed (bool), rate (decimal APR), term (years) }
+     Savings in year t = savings × (1+priceGrowth)^(t-1) × (1−decline)^(t-1), and stop when the upgrade's life ends.
+     Nothing here counts tax credits, resale value or comfort. */
+  function energyUpgrades(o) {
+    var g = o.priceGrowth || 0, H = Math.max(1, Math.round(o.years || 10));
+    var ups = (o.upgrades || []).map(function (u) {
+      var cost = u.cost || 0, inc = u.incentive || 0;
+      return { cost: cost, incentive: inc, net: Math.max(0, cost - inc), savings: u.savings || 0,
+               life: u.life != null ? Math.max(0, u.life) : 20, decline: u.decline || 0, label: u.label || '' };
+    }).filter(function (u) { return u.cost > 0 || u.savings > 0; });
+    function sav(u, t) {
+      var f = Math.min(1, Math.max(0, u.life - (t - 1)));
+      return u.savings * Math.pow(1 + g, t - 1) * Math.pow(1 - u.decline, t - 1) * f;
+    }
+    function paybackOf(net, fn, maxT) {
+      if (net <= 0) return 0;
+      var cum = 0;
+      for (var t = 1; t <= maxT; t++) {
+        var s = fn(t);
+        if (cum + s >= net) return (t - 1) + (s > 0 ? (net - cum) / s : 0);
+        cum += s;
+      }
+      return null;
+    }
+    var maxLife = 0; ups.forEach(function (u) { if (u.life > maxLife) maxLife = u.life; });
+    var Y = Math.min(60, Math.max(H, Math.ceil(maxLife)));
+    var per = ups.map(function (u) {
+      var life = Math.ceil(u.life), tot = 0;
+      for (var t = 1; t <= life; t++) tot += sav(u, t);
+      return { label: u.label, cost: u.cost, incentive: u.incentive, net: u.net, savings: u.savings, life: u.life,
+               simplePayback: u.savings > 0 ? u.net / u.savings : (u.net > 0 ? null : 0),
+               payback: paybackOf(u.net, function (t) { return sav(u, t); }, life),
+               lifetimeSavings: tot, lifetimeNet: tot - u.net };
+    });
+    var cost = 0, inc = 0, net = 0, y1 = 0;
+    ups.forEach(function (u) { cost += u.cost; inc += u.incentive; net += u.net; y1 += u.savings; });
+    var yearly = [], cum = -net, savHold = 0;
+    var L = net, r = (o.rate || 0) / 12, n = Math.round((o.term || 10) * 12), pay = o.financed ? pmt(L, r, n) : 0;
+    var cumFin = 0, fin = { payment: pay, monthlyNet: y1 / 12 - pay, totalInterest: o.financed ? Math.max(0, pay * n - L) : 0, balanceAtHold: 0 };
+    function balAfter(k) { if (k >= n) return 0; return r ? L * Math.pow(1 + r, k) - pay * (Math.pow(1 + r, k) - 1) / r : L - pay * k; }
+    for (var t = 1; t <= Y; t++) {
+      var s = 0; ups.forEach(function (u) { s += sav(u, t); });
+      var payYr = o.financed ? pay * Math.max(0, Math.min(12, n - 12 * (t - 1))) : 0;
+      cum += s; cumFin += s - payYr;
+      if (t <= H) savHold += s;
+      yearly.push({ t: t, savings: s, cum: cum, cumFin: cumFin, payments: payYr });
+    }
+    fin.balanceAtHold = o.financed ? Math.max(0, balAfter(12 * H)) : 0;
+    var paidHold = o.financed ? pay * Math.min(n, 12 * H) : 0;
+    var netAfterHold = o.financed ? savHold - paidHold - fin.balanceAtHold : savHold - net;
+    return { ups: per, cost: cost, incentive: inc, net: net, y1: y1, simplePayback: y1 > 0 ? net / y1 : (net > 0 ? null : 0),
+             payback: paybackOf(net, function (t) { var s2 = 0; ups.forEach(function (u) { s2 += sav(u, t); }); return s2; }, Y),
+             savingsHold: savHold, netAfterHold: netAfterHold, yearly: yearly, hold: H, financed: !!o.financed, fin: fin };
+  }
+
   var E = {
     pmt: pmt, DTI: DTI, pmiPct: pmiPct, fhaMipPct: fhaMipPct, fhaMipYears: fhaMipYears, vaFeePct: vaFeePct,
     minDownPct: minDownPct, payment: payment, priceForBudget: priceForBudget, dtiBudget: dtiBudget,
     maxPrice: maxPrice, limitFlags: limitFlags, cashToClose: cashToClose,
     stdDeduction: stdDeduction, saltCap: saltCap, bracketFloor: bracketFloor, magiFromBracket: magiFromBracket,
     itemizingBenefit: itemizingBenefit,
-    refiAnalysis: refiAnalysis, saveDown: saveDown, requiredMonthly: requiredMonthly, houseHack: houseHack
+    refiAnalysis: refiAnalysis, saveDown: saveDown, requiredMonthly: requiredMonthly, houseHack: houseHack,
+    energyUpgrades: energyUpgrades
   };
   root.REPRO_ENGINE = E;
   if (typeof module !== 'undefined' && module.exports) module.exports = E;

@@ -186,6 +186,46 @@ T('refinance break-even (independent closed-form check)', () => {
   ok(W.breakEvenMonth === null, 'worse rate never breaks even');
 });
 
+T('home energy upgrades', () => {
+  const base = { upgrades: [{ cost: 10000, incentive: 0, savings: 1000, life: 20, decline: 0 }], priceGrowth: 0, years: 10, financed: false };
+  let R = E.energyUpgrades(base);
+  near(R.net, 10000, 0.001, 'net'); near(R.simplePayback, 10, 1e-9, 'simple payback'); near(R.payback, 10, 1e-9, 'payback no growth');
+  near(R.savingsHold, 10000, 0.001, 'savings over hold'); near(R.netAfterHold, 0, 0.001, 'break-even at exactly 10 yrs');
+  // rebates reduce net cost but never below zero
+  near(E.energyUpgrades({ ...base, upgrades: [{ cost: 10000, incentive: 2500, savings: 1000 }] }).net, 7500, 0.001, 'rebate');
+  near(E.energyUpgrades({ ...base, upgrades: [{ cost: 1000, incentive: 5000, savings: 100 }] }).net, 0, 0, 'net floor at 0');
+  // rising prices: closed-form geometric sum, faster payback
+  const G = E.energyUpgrades({ ...base, priceGrowth: 0.03 });
+  near(G.savingsHold, 1000 * (Math.pow(1.03, 10) - 1) / 0.03, 0.01, 'geometric savings'); ok(G.payback < 10 && G.payback > 8.5, 'payback shortens with price growth');
+  // yearly decline (solar): output falls 0.5%/yr
+  const D = E.energyUpgrades({ ...base, upgrades: [{ cost: 10000, savings: 1000, life: 20, decline: 0.005 }] });
+  near(D.savingsHold, 1000 * (1 - Math.pow(0.995, 10)) / 0.005, 0.01, 'decline sum'); ok(D.payback > 10, 'decline lengthens payback');
+  // savings stop when the life ends; fractional life counts a partial last year
+  const S = E.energyUpgrades({ ...base, years: 30, upgrades: [{ cost: 10000, savings: 1000, life: 5.5 }] });
+  near(S.ups[0].lifetimeSavings, 5500, 0.001, 'life 5.5'); ok(S.ups[0].payback === null && S.payback === null, 'never pays back inside its life');
+  near(S.netAfterHold, 5500 - 10000, 0.001, 'net after hold when life ends early');
+  // two upgrades add up
+  const M = E.energyUpgrades({ ...base, upgrades: [{ cost: 10000, savings: 1000 }, { cost: 4000, savings: 800 }] });
+  near(M.net, 14000, 0.001, 'two net'); near(M.y1, 1800, 0.001, 'two savings'); near(M.simplePayback, 14000 / 1800, 1e-9, 'combined simple payback'); ok(M.ups.length === 2, 'per-upgrade rows');
+  // blank rows are ignored
+  ok(E.energyUpgrades({ ...base, upgrades: [{ cost: 0, savings: 0 }, { cost: 5000, savings: 500 }] }).ups.length === 1, 'empty rows dropped');
+  // financing: 0% loan → payment = net / months; independent amortisation check at 8%
+  const F0 = E.energyUpgrades({ ...base, financed: true, rate: 0, term: 10 });
+  near(F0.fin.payment, 10000 / 120, 0.001, '0% payment'); near(F0.fin.monthlyNet, 1000 / 12 - 10000 / 120, 0.001, 'monthly net'); near(F0.netAfterHold, 0, 0.01, '0% loan over 10y: same as cash');
+  const F8 = E.energyUpgrades({ ...base, financed: true, rate: 0.08, term: 10 });
+  near(F8.fin.payment, E.pmt(10000, 0.08 / 12, 120), 1e-9, '8% payment'); near(F8.fin.payment, 121.33, 0.01, '8% 10y payment on 10k = 121.33');
+  near(F8.fin.totalInterest, 121.33 * 120 - 10000, 1, 'interest');
+  // balance owed if you sell early: independent recursion
+  let bal = 10000; for (let k = 0; k < 60; k++) bal = bal * (1 + 0.08 / 12) - F8.fin.payment;
+  const F8h = E.energyUpgrades({ ...base, financed: true, rate: 0.08, term: 10, years: 5 }); near(F8h.fin.balanceAtHold, bal, 0.01, 'balance after 5 years');
+  near(F8h.netAfterHold, 5000 - F8.fin.payment * 60 - bal, 0.01, 'financed net after 5y = savings − payments − payoff');
+  // loan fully repaid before the hold ends → no balance
+  near(E.energyUpgrades({ ...base, financed: true, rate: 0.08, term: 5, years: 10 }).fin.balanceAtHold, 0, 0, 'repaid');
+  // assumptions sanity
+  ok(A.energy && A.energy.priceGrowthPct >= 0 && A.energy.priceGrowthPct <= 3.5, 'default price growth is below the 2016–2025 EIA average (~3.5%)');
+  near(Math.pow(17.2 / 12.55, 1 / 9) - 1, 0.0356, 0.001, 'EIA residential electricity 12.55¢ (2016) → 17.2¢ (2025) ≈ 3.6%/yr');
+});
+
 T('time to save for a home', () => {
   // no growth, no return: months = ceil((need - savings) / monthly)
   let o = { price: 400000, downPct: 5, closingPct: 3, savings: 10000, monthly: 1500, annualReturn: 0, priceGrowth: 0 };
